@@ -13,3 +13,21 @@ git clone https://github.com/baxmipt/travel-agent.git
 cd travel-agent
 uv sync
 ```
+
+## RAG по правилам сервиса
+
+Реализация находится в `src/travel_agent/rag/`. Индексируются только документы
+`data/documents/`: правила бронирования, тарифов, отелей и туров. Поиск использует
+BM25 с русской лемматизацией; опциональный режим `hybrid` добавляет multilingual E5.
+
+```bash
+uv run travel-rag index
+uv run travel-rag search "Что считается ночным прилётом?"
+uv run travel-rag ask "Можно ли бесплатно отменить отель?"
+uv run travel-rag eval
+uv run python -m unittest discover -s tests -v
+```
+
+Команда `ask` без LLM возвращает точные выдержки с источниками. Подключение модели,
+инструмент для общего агента, семантический режим и ограничения описаны в
+[docs/rag.md](docs/rag.md).

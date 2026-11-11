@@ -7,3 +7,7 @@ wheels/
 .venv
 .env
 .DS_Store
+.rag-tools/
+.rag-python/
+.rag-cache/
+.cache/
