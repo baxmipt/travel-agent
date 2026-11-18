@@ -93,6 +93,67 @@ SELECT
     departure_time,
     arrival_time,
     CASE WHEN arrival_time < departure_time THEN 1 ELSE 0 END AS arrival_day_offset,
+    CASE WHEN stops = 0 THEN 1 ELSE 0 END AS is_direct,
     fare_type,
     notes
 FROM flights;
+
+CREATE VIEW v_hotel_stays AS
+SELECT
+    g.group_id,
+    h.hotel_id,
+    h.stars,
+    h.breakfast_included,
+    h.free_cancellation,
+    h.rating,
+    h.notes,
+    CAST(julianday(g.end_date) - julianday(g.start_date) AS INTEGER) AS nights,
+    h.price_per_night_rub * CAST(julianday(g.end_date) - julianday(g.start_date) AS INTEGER) AS hotel_total_rub
+FROM travel_groups AS g
+JOIN hotels AS h ON h.destination = g.destination;
+
+CREATE VIEW v_group_preferences AS
+SELECT
+    m.group_id,
+    g.group_comment,
+    m.traveler_id,
+    m.role_in_group,
+    t.age,
+    t.citizenship,
+    t.notes AS traveler_notes,
+    p.preference_type,
+    p.preference_value,
+    p.comment AS preference_comment
+FROM group_members AS m
+JOIN travel_groups AS g ON g.group_id = m.group_id
+JOIN travelers AS t ON t.traveler_id = m.traveler_id
+LEFT JOIN traveler_preferences AS p ON p.traveler_id = m.traveler_id;
+
+CREATE VIEW v_trip_options AS
+SELECT
+    g.group_id,
+    f.flight_id,
+    h.hotel_id,
+    members.group_size,
+    h.nights,
+    f.price_rub AS flight_base_price_rub,
+    basis.priced_for,
+    CAST(ROUND(f.price_rub * 1.0 * members.group_size / basis.priced_for) AS INTEGER) AS flight_total_rub,
+    h.hotel_total_rub,
+    CAST(ROUND(f.price_rub * 1.0 * members.group_size / basis.priced_for) AS INTEGER)
+        + h.hotel_total_rub AS total_price_rub,
+    g.budget_rub,
+    f.baggage_included,
+    f.stops,
+    f.departure_time,
+    f.arrival_time,
+    f.arrival_day_offset,
+    h.stars,
+    h.breakfast_included,
+    h.free_cancellation
+FROM travel_groups AS g
+JOIN (SELECT group_id, COUNT(*) AS group_size FROM group_members GROUP BY group_id) AS members
+    ON members.group_id = g.group_id
+JOIN price_basis AS basis ON basis.destination = g.destination
+JOIN v_flights AS f ON f.origin_city = g.origin_city AND f.destination = g.destination
+JOIN v_hotel_stays AS h ON h.group_id = g.group_id;

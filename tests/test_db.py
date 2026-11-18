@@ -1,4 +1,5 @@
 import sqlite3
+from pathlib import Path
 
 import pytest
 from travel_agent.db.build import ROOT, build
@@ -95,3 +96,39 @@ def test_hotel_recommendations_match_db(conn):
                 (ref["recommended_hotel_id"],),
             ).fetchone()[0]
             assert abs(price * nights - total) <= 50, ref["group_id"]
+
+
+def test_group_preferences_include_comments(conn):
+    rows = conn.execute(
+        "SELECT traveler_id, preference_type, preference_value, preference_comment "
+        "FROM v_group_preferences WHERE group_id = 'G-0001' ORDER BY traveler_id"
+    ).fetchall()
+    assert len(rows) == 4
+    assert ("T-0002", "meal", "breakfast", "Завтрак обязателен") in rows
+
+
+def test_trip_options_calculate_group_price(conn):
+    row = conn.execute(
+        "SELECT group_size, nights, flight_total_rub, hotel_total_rub, total_price_rub "
+        "FROM v_trip_options WHERE group_id = 'G-0002' "
+        "AND flight_id = 'FL-205' AND hotel_id = 'HT-101'"
+    ).fetchone()
+    assert row == (2, 6, 118500, 84180, 202680)
+
+
+def test_trip_options_scale_flight_price_after_group_change(conn):
+    conn.execute("INSERT INTO group_members VALUES ('G-0002', 'T-0006', 'adult')")
+    row = conn.execute(
+        "SELECT group_size, flight_total_rub, total_price_rub "
+        "FROM v_trip_options WHERE group_id = 'G-0002' "
+        "AND flight_id = 'FL-209' AND hotel_id = 'HT-101'"
+    ).fetchone()
+    assert row == (3, 144450, 228630)
+
+
+def test_search_filters_budget(conn):
+    query = Path(__file__).resolve().parents[1] / "src/travel_agent/db/search.sql"
+    rows = conn.execute(query.read_text(encoding="utf-8"), {"group_id": "G-0005"}).fetchall()
+    assert all(row[7] <= row[8] for row in rows)
+    assert ("FL-510", "HT-410") in {(row[1], row[2]) for row in rows}
+    assert ("FL-510", "HT-402") not in {(row[1], row[2]) for row in rows}
