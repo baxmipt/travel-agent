@@ -12,4 +12,5 @@
 git clone https://github.com/baxmipt/travel-agent.git
 cd travel-agent
 uv sync
+uv run python -m travel_agent.db.build
 ```
