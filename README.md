@@ -14,3 +14,9 @@ cd travel-agent
 uv sync
 uv run python -m travel_agent.db.build
 ```
+
+MCP-сервер запускается через stdio:
+
+```bash
+uv run python -m travel_agent.mcp_server
+```
