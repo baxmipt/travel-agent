@@ -13,6 +13,7 @@ async def run(query: str) -> None:
     model = GigaChat(
         credentials=os.environ["GIGACHAT_CREDENTIALS"],
         model=os.environ["GIGACHAT_MODEL"],
+        ca_bundle_file=os.environ.get("GIGACHAT_CA_BUNDLE_FILE") or None,
     )
     try:
         async with MCPAdapter(mcp_config()) as adapter:

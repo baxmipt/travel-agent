@@ -14,4 +14,5 @@ uv run --group homework-agent --env-file .env python homework/rag-mcp/agent_demo
 ```
 
 Перед запуском агента заполните `GIGACHAT_CREDENTIALS` и `GIGACHAT_MODEL` в `.env`.
+При ошибке сертификата укажите путь к корневому сертификату в `GIGACHAT_CA_BUNDLE_FILE`.
 Для переиндексации добавьте `--reset`.
