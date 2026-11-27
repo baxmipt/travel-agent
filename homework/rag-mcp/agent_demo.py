@@ -1,15 +1,19 @@
 import argparse
 import asyncio
+import os
 
 from deepagents import create_deep_agent
 from langchain.mcp import MCPAdapter
-from lab import make_model
+from langchain_gigachat import GigaChat
 
 from mcp_config import mcp_config
 
 
 async def run(query: str) -> None:
-    model = make_model()
+    model = GigaChat(
+        credentials=os.environ["GIGACHAT_CREDENTIALS"],
+        model=os.environ["GIGACHAT_MODEL"],
+    )
     try:
         async with MCPAdapter(mcp_config()) as adapter:
             tools = await adapter.list_tools()
