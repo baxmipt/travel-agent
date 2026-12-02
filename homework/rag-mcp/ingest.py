@@ -64,7 +64,8 @@ async def ingest(reset: bool) -> None:
             )
             if result.is_error:
                 raise RuntimeError(str(result.content))
-    print(f"Indexed {len(sections)} sections from 4 policy files")
+    files = len(list((ROOT / "data" / "documents").glob("*.md")))
+    print(f"Indexed {len(sections)} sections from {files} policy files")
 
 
 if __name__ == "__main__":
