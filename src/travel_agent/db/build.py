@@ -1,11 +1,12 @@
 import csv
+import os
 import sqlite3
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 SCHEMA = Path(__file__).with_name("schema.sql")
 CSV_DIR = ROOT / "data" / "travelers"
-DB_PATH = CSV_DIR / "travelers.sqlite"
+DB_PATH = Path(os.environ.get("TRAVEL_DB_PATH") or CSV_DIR / "travelers.sqlite")
 
 CSV_TABLES = [
     "travelers",
