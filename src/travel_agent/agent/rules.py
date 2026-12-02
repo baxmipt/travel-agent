@@ -1,0 +1,267 @@
+from travel_agent.agent.schemas import Constraints, PlanCandidate, RuleRef
+
+EARLY_DEPARTURE_BEFORE = "07:00"
+NIGHT_FROM = "23:00"
+NIGHT_TO = "06:00"
+LONG_LAYOVER_HOURS = 4
+LONG_TRIP_NIGHTS = 7
+TOUR_PREMIUM_MAX = 0.10
+BAGGAGE_PRICE_DIFF_EXPLAIN = 0.15
+RATING_FALLBACK_MIN = 7.5
+
+PREFERENCE_MAP = {
+    ("departure_time", "daytime"): "no_early_departure",
+    ("meal", "breakfast"): "breakfast_required",
+    ("flight", "avoid_night_arrival"): "no_night_arrival",
+    ("hotel_style", "quiet_beach"): "quiet_beach",
+    ("baggage", "included"): "baggage_required",
+    ("cancellation", "free"): "free_cancellation_required",
+    ("flight", "direct"): "direct_only",
+    ("location", "city_center"): "city_center",
+}
+
+
+def _minutes(clock: str) -> int:
+    hour, minute = clock.split(":")
+    return int(hour) * 60 + int(minute)
+
+
+def is_early(departure_time: str) -> bool:
+    return _minutes(departure_time) < _minutes(EARLY_DEPARTURE_BEFORE)
+
+
+def is_night(arrival_time: str) -> bool:
+    minutes = _minutes(arrival_time)
+    return minutes >= _minutes(NIGHT_FROM) or minutes < _minutes(NIGHT_TO)
+
+
+def layover_class(flight: dict) -> str:
+    if flight.get("stops", 0) == 0:
+        return "direct"
+    notes = (flight.get("notes") or "").lower()
+    if "длинн" in notes or "почти 5" in notes:
+        return "long"
+    if "коротк" in notes:
+        return "short"
+    return "unknown"
+
+
+def _has_child(travelers: list[dict]) -> bool:
+    return any(
+        member.get("role_in_group") == "child" or member.get("age", 99) < 7
+        for member in travelers
+    )
+
+
+def has_risk(travelers: list[dict]) -> bool:
+    return any(
+        preference["preference_type"] == "restriction"
+        and preference["preference_value"] == "visa_check"
+        for member in travelers
+        for preference in member.get("preferences", [])
+    )
+
+
+def _apply_comment(constraints: Constraints, comment: str) -> None:
+    text = (comment or "").lower()
+    if "только прямой" in text or "только прямые" in text:
+        constraints.direct_only = True
+    if "5*" in text or "только 5" in text:
+        constraints.min_stars = max(constraints.min_stars, 5)
+    if "без ночных" in text or "без ночного" in text:
+        constraints.no_night_arrival = True
+    if "завтрак" in text:
+        constraints.breakfast_required = True
+    if "бесплатн" in text and "отмен" in text:
+        constraints.free_cancellation_required = True
+    if "багаж" in text:
+        constraints.baggage_required = True
+
+
+def merge_constraints(search: dict, request: Constraints) -> Constraints:
+    merged = Constraints(**request.to_dict())
+    travelers = search["travelers"]
+    for member in travelers:
+        for preference in member.get("preferences", []):
+            key = (preference["preference_type"], preference["preference_value"])
+            field_name = PREFERENCE_MAP.get(key)
+            if field_name:
+                setattr(merged, field_name, True)
+            if key == ("hotel_class", "4plus"):
+                merged.min_stars = max(merged.min_stars, 4)
+            if key == ("layover", "max_2h"):
+                merged.max_layover_hours = 2.0
+    _apply_comment(merged, search["request"].get("group_comment", ""))
+    if _has_child(travelers) or search["request"]["nights"] >= LONG_TRIP_NIGHTS:
+        merged.baggage_required = True
+    return merged
+
+
+def pair_violations(flight: dict, hotel: dict, constraints: Constraints, total: int, budget: int) -> list[str]:
+    violations = []
+    if constraints.direct_only and not flight.get("is_direct"):
+        violations.append("direct_only")
+    if constraints.min_stars and hotel["stars"] < constraints.min_stars:
+        violations.append("min_stars")
+    if constraints.breakfast_required and not hotel["breakfast_included"]:
+        violations.append("breakfast")
+    if constraints.free_cancellation_required and not hotel["free_cancellation"]:
+        violations.append("free_cancellation")
+    if constraints.baggage_required and not flight["baggage_included"]:
+        violations.append("baggage")
+    if constraints.no_early_departure and is_early(flight["departure_time"]):
+        violations.append("early_departure")
+    if constraints.max_layover_hours is not None:
+        kind = layover_class(flight)
+        if kind == "long":
+            violations.append("long_layover")
+        elif kind == "unknown" and flight.get("stops", 0) > 0 and constraints.max_layover_hours <= 2:
+            violations.append("layover_unknown")
+    if constraints.min_rating and hotel["rating"] < constraints.min_rating:
+        violations.append("min_rating")
+    if total > budget:
+        violations.append("budget")
+    return violations
+
+
+def _score(flight: dict, hotel: dict, constraints: Constraints, total: int) -> float:
+    score = -total / 100000.0 + hotel["rating"] * 0.05
+    notes = (hotel.get("notes") or "").lower()
+    if constraints.quiet_beach and ("пляж" in notes or "море" in notes):
+        score += 0.3
+    if constraints.city_center and "центр" in notes:
+        score += 0.3
+    if is_night(flight["arrival_time"]) and "поздн" in notes:
+        score += 0.3
+    if flight.get("is_direct"):
+        score += 0.1
+    return score
+
+
+def _refs(*sections: tuple[str, str]) -> list[RuleRef]:
+    return [RuleRef(source=source, section=section) for source, section in sections]
+
+
+def select_plan(
+    search: dict,
+    constraints: Constraints,
+    *,
+    tour_requested: bool = False,
+    relax_night: bool = False,
+) -> PlanCandidate | None:
+    request = search["request"]
+    budget = request["budget_rub"]
+    flights = {flight["flight_id"]: flight for flight in search["flights"]}
+    hotels = {hotel["hotel_id"]: hotel for hotel in search["hotels"]}
+
+    feasible = []
+    for option in search["trip_options"]:
+        flight = flights[option["flight_id"]]
+        hotel = hotels[option["hotel_id"]]
+        total = option["total_price_rub"]
+        violations = pair_violations(flight, hotel, constraints, total, budget)
+        if violations:
+            continue
+        feasible.append((option, flight, hotel, total))
+
+    night_violation = False
+    if constraints.no_night_arrival and not relax_night:
+        daytime = [item for item in feasible if not is_night(item[1]["arrival_time"])]
+        if daytime:
+            feasible = daytime
+        elif feasible:
+            night_violation = True
+
+    best = None
+    if feasible:
+        option, flight, hotel, total = max(
+            feasible, key=lambda item: (_score(item[1], item[2], constraints, item[3]), -item[3])
+        )
+        violations = ["night_arrival_no_alternative"] if night_violation else []
+        best = PlanCandidate(
+            flight_id=flight["flight_id"],
+            hotel_id=hotel["hotel_id"],
+            total_price_rub=total,
+            within_budget=total <= budget,
+            violations=violations,
+            score=_score(flight, hotel, constraints, total),
+            rationale_parts=[
+                f"перелёт {flight['flight_id']} ({flight['flight_total_rub']} ₽)",
+                f"отель {hotel['hotel_id']} {hotel['stars']}* ({hotel['hotel_total_rub']} ₽)",
+                f"итого {total} ₽ при бюджете {budget} ₽",
+            ],
+            rule_refs=_refs(
+                ("data/documents/02_baggage_and_fares.md", "Время вылета и пересадки"),
+                ("data/documents/03_hotel_policy.md", "Базовые требования"),
+            ),
+        )
+
+    tour = _select_tour(search, constraints, flights, hotels, budget, tour_requested)
+    if tour is not None:
+        return tour
+    return best
+
+
+def _select_tour(
+    search: dict,
+    constraints: Constraints,
+    flights: dict,
+    hotels: dict,
+    budget: int,
+    tour_requested: bool,
+) -> PlanCandidate | None:
+    child = _has_child(search["travelers"])
+    for tour in search["tours"]:
+        if not tour.get("price_valid_for_group_size"):
+            continue
+        total = tour["total_price_rub"]
+        if total is None or total > budget:
+            continue
+        flight = flights.get(tour["flight_id"])
+        hotel = hotels.get(tour["hotel_id"])
+        if flight is None or hotel is None:
+            continue
+        if pair_violations(flight, hotel, constraints, total, budget):
+            continue
+        if child and not tour_requested:
+            continue
+        separate = flight["flight_total_rub"] + hotel["hotel_total_rub"]
+        if separate <= 0:
+            continue
+        premium = (total - separate) / separate
+        if premium > TOUR_PREMIUM_MAX and not tour_requested:
+            continue
+        refs = _refs(("data/documents/04_package_tours.md", "Когда предлагать тур"))
+        if tour.get("flight_link_basis") == "assumption":
+            refs.append(RuleRef(source="data/documents/04_package_tours.md", section="Ограничения"))
+        return PlanCandidate(
+            flight_id=flight["flight_id"],
+            hotel_id=hotel["hotel_id"],
+            tour_id=tour["tour_id"],
+            total_price_rub=total,
+            within_budget=total <= budget,
+            violations=[],
+            score=_score(flight, hotel, constraints, total) + 0.2,
+            rationale_parts=[
+                f"пакетный тур {tour['tour_id']} ({total} ₽)",
+                f"раздельная сборка {separate} ₽, надбавка {premium * 100:.1f}%",
+                f"перелёт {flight['flight_id']}, отель {hotel['hotel_id']} {hotel['stars']}*",
+            ],
+            rule_refs=refs,
+        )
+    return None
+
+
+def baggage_compromise(flights: list[dict]) -> str | None:
+    with_baggage = [f for f in flights if f["baggage_included"]]
+    without = [f for f in flights if not f["baggage_included"]]
+    if not with_baggage or not without:
+        return None
+    cheap_with = min(f["flight_total_rub"] for f in with_baggage)
+    cheap_without = min(f["flight_total_rub"] for f in without)
+    if cheap_without <= 0:
+        return None
+    diff = (cheap_with - cheap_without) / cheap_without
+    if 0 <= diff < BAGGAGE_PRICE_DIFF_EXPLAIN:
+        return f"разница с багажом {diff * 100:.1f}% (<15%), объясните компромисс"
+    return None
