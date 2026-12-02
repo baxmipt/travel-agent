@@ -6,6 +6,8 @@ wheels/
 *.egg-info
 .venv
 .env
+.env.*
+!.env.example
 .DS_Store
 *.sqlite
 vendor/qdrant-mcp/
