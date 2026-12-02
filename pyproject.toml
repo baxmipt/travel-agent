@@ -19,3 +19,9 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.2.0",
 ]
+homework-agent = [
+    "deepagents==0.7.30",
+    "fastmcp==4.1.6",
+    "langchain==1.4.9",
+    "langchain-gigachat==0.5.1",
+]
