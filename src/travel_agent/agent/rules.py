@@ -210,7 +210,7 @@ def _select_tour(
     budget: int,
     tour_requested: bool,
 ) -> PlanCandidate | None:
-    child = any(member.get("role_in_group") == "child" for member in search["travelers"])
+    child = _has_child(search["travelers"])
     for tour in search["tours"]:
         if not tour.get("price_valid_for_group_size"):
             continue
