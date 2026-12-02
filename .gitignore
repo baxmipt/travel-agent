@@ -8,3 +8,5 @@ wheels/
 .env
 .DS_Store
 *.sqlite
+vendor/qdrant-mcp/
+.runtime/
