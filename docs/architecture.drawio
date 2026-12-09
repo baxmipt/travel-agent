@@ -1,0 +1,41 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="travel-agent" name="Архитектура">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1169" pageHeight="827">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="entry" value="Терминал&#xa;Запрос и ID группы" style="rounded=1;whiteSpace=wrap;fillColor=#F3F8FA;strokeColor=#597B87;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="graph" value="LangGraph&#xa;Разбор запроса, маршрутизация и ответ" style="rounded=1;whiteSpace=wrap;fillColor=#DDF2EF;strokeColor=#006E64;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="330" y="110" width="320" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="output" value="Ответ&#xa;Исход, вариант и обоснование" style="rounded=1;whiteSpace=wrap;fillColor=#F3F8FA;strokeColor=#597B87;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="740" y="120" width="230" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="model" value="GigaChat&#xa;Извлечение параметров и ответы по правилам" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#597B87;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="350" y="10" width="280" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="rules" value="Правила подбора&#xa;Бюджет, ограничения и риски" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#597B87;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="310" width="240" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="db" value="MCP · SQLite&#xa;Профили и предложения" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#597B87;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="320" y="310" width="240" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="rag" value="MCP · Qdrant&#xa;Поиск по пяти документам" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#597B87;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="600" y="310" width="240" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="memory" value="Состояние диалога&#xa;Группа, новые параметры и прошлый вариант" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#597B87;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="860" y="310" width="240" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#006E64;" edge="1" parent="1" source="entry" target="graph"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#006E64;" edge="1" parent="1" source="graph" target="output"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#006E64;" edge="1" parent="1" source="graph" target="model"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#006E64;" edge="1" parent="1" source="graph" target="rules"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#006E64;" edge="1" parent="1" source="graph" target="db"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#006E64;" edge="1" parent="1" source="graph" target="rag"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#006E64;" edge="1" parent="1" source="graph" target="memory"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

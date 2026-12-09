@@ -20,3 +20,10 @@ MCP-сервер запускается через stdio:
 ```bash
 uv run python -m travel_agent.mcp_server
 ```
+
+Для полного агента подготовьте [индекс Qdrant](homework/rag-mcp/README.md) и локальный `.env` по `.env.example`.
+
+```bash
+uv run --group agent --frozen --env-file .env python -m travel_agent.agent --group G-0002
+uv run --group agent --frozen --env-file .env python -m travel_agent.agent.evaluate
+```

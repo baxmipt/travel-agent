@@ -1912,10 +1912,16 @@ name = "travel-agent"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "langchain-core" },
+    { name = "langgraph" },
     { name = "mcp" },
+    { name = "pydantic" },
 ]
 
 [package.dev-dependencies]
+agent = [
+    { name = "langchain-gigachat" },
+]
 dev = [
     { name = "pytest" },
 ]
@@ -1927,9 +1933,15 @@ homework-agent = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "mcp", specifier = ">=2,<3" }]
+requires-dist = [
+    { name = "langchain-core", specifier = ">=1.8,<2" },
+    { name = "langgraph", specifier = ">=1.2,<2" },
+    { name = "mcp", specifier = ">=2,<3" },
+    { name = "pydantic", specifier = ">=2,<3" },
+]
 
 [package.metadata.requires-dev]
+agent = [{ name = "langchain-gigachat", specifier = "==0.5.1" }]
 dev = [{ name = "pytest", specifier = ">=9.2.0" }]
 homework-agent = [
     { name = "deepagents", specifier = "==0.7.30" },

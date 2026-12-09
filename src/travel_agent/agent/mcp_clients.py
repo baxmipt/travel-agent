@@ -1,5 +1,5 @@
 import json
-import os
+import sys
 from contextlib import AsyncExitStack
 from pathlib import Path
 
@@ -21,6 +21,7 @@ def knowledge_base_parameters() -> StdioServerParameters:
             "run", "--project", str(QDRANT_PROJECT), "--frozen", "--no-dev", "mcp-server-qdrant",
         ],
         env={
+            "PYTHONUTF8": "1",
             "QDRANT_LOCAL_PATH": str(QDRANT_PATH),
             "COLLECTION_NAME": COLLECTION,
             "QDRANT_SEARCH_LIMIT": "3",
@@ -33,8 +34,8 @@ def knowledge_base_parameters() -> StdioServerParameters:
 def travel_db_parameters(db_path: str | Path | None = None) -> StdioServerParameters:
     env = {"TRAVEL_DB_PATH": str(db_path)} if db_path else None
     return StdioServerParameters(
-        command="uv",
-        args=["run", "--frozen", "python", "-m", "travel_agent.mcp_server"],
+        command=sys.executable,
+        args=["-X", "utf8", "-m", "travel_agent.mcp_server"],
         env=env,
         cwd=ROOT,
     )
