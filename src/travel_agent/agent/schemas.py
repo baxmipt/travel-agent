@@ -16,6 +16,7 @@ class Constraints:
     no_night_arrival: bool = False
     max_layover_hours: float | None = None
     quiet_beach: bool = False
+    quiet_hotel: bool = False
     city_center: bool = False
     min_rating: float = 0.0
 
