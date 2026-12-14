@@ -86,6 +86,31 @@ async def test_plan_and_replan_use_thread_specific_changes(tmp_path):
 
 
 @pytest.mark.anyio
+async def test_tour_request_phrase_enables_tour_for_family(tmp_path):
+    path = tmp_path / "travelers.sqlite"
+    build(path)
+    tools = Tools(path)
+    graph = build_graph(Model(
+        {"intent_type": "replan", "tour_requested": False},
+        {"intent_type": "replan", "tour_requested": None},
+    ), tools)
+    config = {"configurable": {"thread_id": "tour-request"}}
+
+    escalated = await graph.ainvoke(
+        {"turn": {"query": "Можно ли сразу оформить тур на Пхукет без проверки документов?",
+                  "group_id": "G-0006"}},
+        config,
+    )
+    assert escalated["answer"]["outcome_type"] == "escalation"
+    assert escalated["answer"]["tour_id"] == "TR-203"
+
+    explicit = await graph.ainvoke(
+        {"turn": {"query": "Оформи тур на Пхукет", "group_id": "G-0006"}}, config
+    )
+    assert explicit["answer"]["tour_id"] == "TR-203"
+
+
+@pytest.mark.anyio
 async def test_plan_grounds_rule_refs_in_found_documents(tmp_path):
     path = tmp_path / "travelers.sqlite"
     build(path)
