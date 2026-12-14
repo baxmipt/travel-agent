@@ -249,6 +249,8 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
         tour_requested = parsed.tour_requested
         if tour_requested is None:
             tour_requested = previous["tour_requested"] if previous else False
+        if re.search(r"оформ\w* (?:тур|пакет)", query):
+            tour_requested = True
         intent = Intent(
             **parsed.model_dump(exclude={"changes", "constraints", "group_id", "tour_requested", "missing", "immutable"}),
             group_id=group_id,
