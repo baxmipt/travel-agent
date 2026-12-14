@@ -1,0 +1,17 @@
+{
+  "Q-001": {"budget_rub": 180000, "constraints": {"no_night_arrival": true}},
+  "Q-002": {"budget_rub": 220000},
+  "Q-003": {
+    "initial_changes": {"budget_rub": 160000},
+    "budget_rub": 140000,
+    "note": "Предыдущий бюджет 160000 ₽ задан явно. При бюджете из профиля новый лимит был бы 120000 ₽."
+  },
+  "Q-004": {"budget_rub": 200000, "constraints": {"direct_only": true, "min_stars": 5}},
+  "Q-008": {"note": "В исходном запросе нет ID ребёнка, разметка не задаёт ожидаемые сущности. Для нового состава нет подтверждённого тарифа на тур."},
+  "Q-009": {"constraints": {"baggage_required": true, "no_early_departure": true}},
+  "Q-011": {"constraints": {"breakfast_required": true}},
+  "Q-014": {"constraints": {"direct_only": true}},
+  "Q-015": {"budget_rub": 160000},
+  "Q-017": {"constraints": {"baggage_required": true, "no_early_departure": true}},
+  "Q-020": {"constraints": {"free_cancellation_required": true}}
+}
