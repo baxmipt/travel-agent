@@ -71,13 +71,13 @@ async def evaluate(graph, tools, cases, contexts):
             row["latency_ms"] = round((perf_counter() - start) * 1000)
             answer = state["answer"]
             row["answer"] = answer
-            row["intent_parse_failed"] = state["intent_parse_failed"]
-            row["intent"] = state["intent"]
+            row["intent_parse_failed"] = state.get("intent_parse_failed", False)
+            row["intent"] = state.get("intent")
             row["outcome_match"] = answer["outcome_type"] == row["expected_outcome"]
             row["entity_matches"] = {
                 key: answer.get(key) == value for key, value in row["expected_entities"].items()
             }
-            row["audit"] = await audit_recommendation(state, tools, context)
+            row["audit"] = await audit_recommendation(state, tools, context) if "trip" in state else None
         except Exception as exc:
             row["error"] = type(exc).__name__
         rows.append(row)
@@ -90,7 +90,7 @@ def summarize(rows):
 
     answers = [row for row in rows if "answer" in row]
     audits = [row["audit"] for row in answers if row.get("audit") is not None]
-    entity_matches = [row["entity_matches"] for row in answers]
+    entity_matches = [row["entity_matches"] for row in answers if "entity_matches" in row]
     return {
         "cases": len(rows),
         "errors": sum("error" in row for row in rows),

@@ -9,8 +9,8 @@ from langchain_core.tools import StructuredTool
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 
-from travel_agent.agent.graph import Trace, _candidate_answer
-from travel_agent.agent.rules import merge_constraints, select_plan
+from travel_agent.agent.graph import Trace, _candidate_answer, _escalate
+from travel_agent.agent.rules import has_risk, merge_constraints, select_plan
 from travel_agent.agent.schemas import AgentAnswer, Constraints, RuleRef
 
 AGENT_PROMPT = """Ты агент-планировщик путешествий. Сам решай, какие инструменты звать и в каком порядке.
@@ -88,6 +88,12 @@ def build_agent_graph(model, tools):
         if run.group is None or run.search is None:
             run.trace.step("select_plan", selected=False, skipped="нет данных")
             return "Сначала вызови get_group и search_options."
+        if has_risk(run.search["travelers"]):
+            run.trace.step("select_plan", selected=False, escalated=True)
+            candidate = select_plan(run.search, merge_constraints(run.search, Constraints()),
+                                    tour_requested=tour_requested)
+            run.answer = _escalate(candidate)
+            return "Нужна ручная проверка документов: эскалация, вариант показан как справочный."
         merged = merge_constraints(run.search, Constraints())
         candidate = select_plan(run.search, merged, tour_requested=tour_requested)
         run.trace.step("select_plan", selected=bool(candidate))
