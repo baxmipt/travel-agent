@@ -83,3 +83,17 @@ def test_search_works_on_foreign_destination(foreign_dir, tmp_path):
     assert search["request"]["destination"] == "LIS"
     assert search["tours"] and search["tours"][0]["tour_id"] == "T-9"
     assert search["trip_options"]
+
+
+def test_city_aliases_come_from_data(foreign_dir, tmp_path):
+    """Справочник городов читается из данных: новый город распознаётся без правки кода."""
+    _write(foreign_dir / "cities.csv", [
+        {"alias": "лиссабон", "code": "LIS"},
+        {"alias": "lisbon", "code": "LIS"},
+        {"alias": "рим", "code": "FCO"},
+    ])
+    from travel_agent.agent.destinations import destination_code
+
+    codes = destination_code("Хочу в Лиссабон", foreign_dir)
+    assert codes == "LIS"
+    assert destination_code("Рим на выходные", foreign_dir) == "FCO"
