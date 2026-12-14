@@ -1,0 +1,385 @@
+import json
+import logging
+import re
+from datetime import date, timedelta
+from typing import NotRequired, TypedDict
+from uuid import uuid4
+
+from langchain_core.exceptions import OutputParserException
+from langchain_core.output_parsers import PydanticOutputParser
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.graph import END, START, StateGraph
+
+from travel_agent.agent.mcp_clients import ToolClients
+from travel_agent.agent.prompts import INFO_PROMPT, PARSE_PROMPT, ParsedIntent
+from travel_agent.agent.qdrant import format_context
+from travel_agent.agent.rules import (
+    baggage_compromise,
+    has_risk,
+    is_night,
+    merge_constraints,
+    select_plan,
+)
+from travel_agent.agent.schemas import (
+    AgentAnswer,
+    Constraints,
+    Intent,
+    OutcomeType,
+    PlanCandidate,
+    RuleRef,
+)
+
+logger = logging.getLogger(__name__)
+BEHAVIOR = "data/documents/05_agent_behavior.md"
+DESTINATION_CODES = {
+    "стамбул": "IST", "istanbul": "IST",
+    "дубай": "DXB", "дубае": "DXB", "dubai": "DXB",
+    "бангкок": "BKK", "bangkok": "BKK",
+    "анталья": "AYT", "анталью": "AYT", "antalya": "AYT",
+    "барселона": "BCN", "барселону": "BCN", "barcelona": "BCN",
+    "пхукет": "HKT", "phuket": "HKT",
+}
+CONSTRAINT_TERMS = {
+    "direct_only": r"прям|пересад|стыков|беспосад",
+    "min_stars": r"зв[её]зд|\d\s*\*|категори",
+    "breakfast_required": r"завтрак|питани",
+    "free_cancellation_required": r"отмен|возврат",
+    "baggage_required": r"багаж|чемодан",
+    "no_early_departure": r"ранн|утр|вылет",
+    "no_night_arrival": r"ноч|поздн|прил[её]т",
+    "max_layover_hours": r"пересад|стыков",
+    "quiet_beach": r"пляж|тих|спокой",
+    "city_center": r"центр",
+    "min_rating": r"рейтинг|оценк",
+}
+QUESTIONS = {
+    "request": "Какую поездку нужно подобрать или изменить?",
+    "origin_city": "Из какого города планируется вылет?",
+    "destination": "Куда планируется поездка?",
+    "start_date": "Какова точная дата вылета?",
+    "end_date": "Какова точная дата возвращения?",
+    "traveler_ids": "Уточните ID участников, которых нужно добавить или убрать.",
+}
+
+
+class Turn(TypedDict):
+    query: str
+    group_id: NotRequired[str]
+
+
+class TripMemory(TypedDict):
+    group_id: str
+    changes: dict
+    constraints: dict
+    tour_requested: bool
+    answer: dict
+
+
+class AgentState(TypedDict, total=False):
+    turn: Turn
+    trace_id: str
+    intent: dict
+    trip: TripMemory
+    answer: dict
+    intent_parse_failed: bool
+
+
+def _clarify(reason: str, *questions: str) -> AgentAnswer:
+    return AgentAnswer(
+        outcome_type="clarification",
+        decision_rationale=reason,
+        clarifying_questions=list(questions),
+        rule_refs=[RuleRef(BEHAVIOR, "Политика выбора исхода")],
+    )
+
+
+def _escalate(candidate: PlanCandidate | None = None) -> AgentAnswer:
+    reason = "Требуется ручная проверка документов и ограничений участников."
+    answer = _candidate_answer(candidate, "escalation") if candidate else AgentAnswer("escalation")
+    answer.escalation_reason = reason
+    answer.decision_rationale = f"{reason} {answer.decision_rationale}".strip()
+    answer.rule_refs.append(RuleRef(BEHAVIOR, "Эскалация и ручная проверка"))
+    return answer
+
+
+def _candidate_answer(candidate: PlanCandidate, outcome: OutcomeType = "recommendation") -> AgentAnswer:
+    return AgentAnswer(
+        outcome_type=outcome,
+        flight_id=candidate.flight_id,
+        hotel_id=candidate.hotel_id,
+        tour_id=candidate.tour_id,
+        estimated_total_price=candidate.total_price_rub,
+        decision_rationale="; ".join(candidate.rationale_parts),
+        rule_refs=list(candidate.rule_refs),
+    )
+
+
+def _daytime_search(search: dict) -> dict:
+    flights = [flight for flight in search["flights"] if not is_night(flight["arrival_time"])]
+    flight_ids = {flight["flight_id"] for flight in flights}
+    return {
+        **search,
+        "flights": flights,
+        "trip_options": [
+            option for option in search["trip_options"] if option["flight_id"] in flight_ids
+        ],
+        "tours": [tour for tour in search["tours"] if tour["flight_id"] in flight_ids],
+    }
+
+
+def _replan_note(previous: dict, answer: AgentAnswer) -> str:
+    labels = {"flight_id": "рейс", "hotel_id": "отель", "tour_id": "тур", "estimated_total_price": "цена, ₽"}
+    current = answer.to_dict()
+    changes = [
+        f"{label} {previous[key]} → {current[key]}" for key, label in labels.items()
+        if previous.get(key) is not None and current[key] is not None and previous[key] != current[key]
+    ]
+    return "Изменения: " + ", ".join(changes) + "." if changes else ""
+
+
+def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=None):
+    parser = PydanticOutputParser(pydantic_object=ParsedIntent)
+
+    async def parse(state: AgentState) -> dict:
+        turn = state["turn"]
+        explicit_group = re.search(r"\bG-\d+\b", turn["query"], flags=re.IGNORECASE)
+        group_id = turn.get("group_id") or (explicit_group[0].upper() if explicit_group else None)
+        trip = state.get("trip")
+        if trip and group_id not in (None, trip["group_id"]):
+            trip = None
+        context = {k: trip[k] for k in ("group_id", "changes", "constraints")} if trip else {}
+        payload = json.dumps({
+            "запрос": turn["query"], "группа": group_id, "контекст": context,
+        }, ensure_ascii=False)
+        parsed = None
+        if intent_model is not None:
+            structured = await intent_model.ainvoke([("system", PARSE_PROMPT), ("human", payload)])
+            parsed = structured["parsed"]
+        if parsed is None:
+            message = await model.ainvoke([
+                ("system", f"{PARSE_PROMPT}\n{parser.get_format_instructions()}"), ("human", payload),
+            ])
+            try:
+                parsed = parser.invoke(message)
+            except OutputParserException:
+                return {
+                    "trace_id": uuid4().hex,
+                    "intent": Intent(missing=["request"]).to_dict(),
+                    "intent_parse_failed": True,
+                }
+
+        query = turn["query"].casefold()
+        continuation = parsed.intent_type in ("replan", "confirm")
+        if continuation and not group_id and trip:
+            group_id = trip["group_id"]
+        previous = trip if continuation and trip and trip["group_id"] == group_id else None
+        changes = dict(previous["changes"]) if previous else {}
+        new_changes = parsed.changes.model_dump(mode="json", exclude_none=True)
+        if destination := new_changes.get("destination"):
+            destination = destination.strip()
+            codes = re.findall(r"\b[A-Z]{3}\b", destination.upper())
+            known_code = next((code for code in codes if code in DESTINATION_CODES.values()), None)
+            new_changes["destination"] = known_code or DESTINATION_CODES.get(destination.casefold(), destination.upper())
+        explicit_ids = set(re.findall(r"\bT-\d+\b", turn["query"], flags=re.IGNORECASE))
+        explicit_ids = {traveler_id.upper() for traveler_id in explicit_ids}
+        missing = list(parsed.missing)
+        for key in ("traveler_ids", "add_traveler_ids", "remove_traveler_ids"):
+            if key in new_changes:
+                ids = [traveler_id.upper() for traveler_id in new_changes.pop(key)]
+                if ids and set(ids) <= explicit_ids:
+                    new_changes[key] = ids
+                elif ids and continuation and "traveler_ids" not in missing:
+                    missing.append("traveler_ids")
+        if "add_traveler_ids" in new_changes or "remove_traveler_ids" in new_changes:
+            new_changes.pop("traveler_ids", None)
+        use_group_dates = re.search(r"дат\w* групп|те же дат|эти дат|дат\w* из профил", query)
+        if group_id and use_group_dates:
+            new_changes.pop("start_date", None)
+            new_changes.pop("end_date", None)
+        use_known_start = "nights" in new_changes and not re.search(r"друг\w* дат|перен[ео]с", query)
+        if group_id and (use_group_dates or use_known_start):
+            missing = [key for key in missing if key not in ("start_date", "end_date")]
+        delta = new_changes.pop("budget_delta_rub", None)
+        if delta and "budget_rub" not in new_changes:
+            if "budget_rub" in changes:
+                new_changes["budget_rub"] = changes["budget_rub"] + delta
+            else:
+                new_changes["budget_delta_rub"] = delta
+        changes.update(new_changes)
+        constraints = dict(previous["constraints"]) if previous else {}
+        parsed_constraints = {
+            key: value for key, value in parsed.constraints.model_dump(exclude_unset=True, exclude_none=True).items()
+            if re.search(CONSTRAINT_TERMS[key], query)
+        }
+        if parsed_constraints.get("max_layover_hours") == 0:
+            parsed_constraints.pop("max_layover_hours")
+        if re.search(r"вылет\w* (?:с|не раньше) 0?7[:.]00", query):
+            parsed_constraints["no_early_departure"] = True
+        constraints.update(parsed_constraints)
+        tour_requested = parsed.tour_requested
+        if tour_requested is None:
+            tour_requested = previous["tour_requested"] if previous else False
+        intent = Intent(
+            **parsed.model_dump(exclude={"changes", "constraints", "group_id", "tour_requested", "missing", "immutable"}),
+            group_id=group_id,
+            changes=changes,
+            constraints=Constraints(**constraints),
+            missing=missing,
+            immutable=parsed.immutable or bool(re.search(r"\b(?:с|по) (?:текущ|действующ)\w* требован", query)),
+            tour_requested=tour_requested,
+        )
+        return {"trace_id": uuid4().hex, "intent": intent.to_dict(), "intent_parse_failed": False}
+
+    def route(state: AgentState) -> str:
+        intent = state["intent"]
+        if intent["intent_type"] == "info" and not intent["risk_mention"]:
+            return "knowledge"
+        if not intent["group_id"]:
+            return "without_group"
+        return "plan"
+
+    def without_group(state: AgentState) -> dict:
+        intent = state["intent"]
+        if intent["risk_mention"]:
+            return {"answer": _escalate().to_dict()}
+        questions = [QUESTIONS[key] for key in intent["missing"]] or ["Какая группа, направление и точные даты?"]
+        answer = _clarify("Нужны данные для подбора.", *questions)
+        return {"answer": answer.to_dict()}
+
+    async def knowledge(state: AgentState) -> dict:
+        query = state["turn"]["query"]
+        entries = await tools.qdrant_find(query)
+        context = format_context(entries)
+        answer = AgentAnswer("info", decision_rationale="В базе правил не нашлось ответа.")
+        if context:
+            response = await model.ainvoke([
+                ("system", INFO_PROMPT),
+                ("human", json.dumps({"вопрос": query, "выдержки": context}, ensure_ascii=False)),
+            ])
+            answer.decision_rationale = response.text or answer.decision_rationale
+            answer.rule_refs = [
+                RuleRef(entry["source"], entry.get("section") or "", entry.get("document_id"))
+                for entry in entries if entry.get("source")
+            ]
+        return {"answer": answer.to_dict()}
+
+    async def plan(state: AgentState) -> dict:
+        intent = state["intent"]
+        group_id = intent["group_id"]
+        changes = dict(intent["changes"])
+        try:
+            group = await tools.get_group(group_id)
+        except (ValueError, RuntimeError) as exc:
+            if "Unknown group_id:" not in str(exc):
+                raise
+            answer = _escalate() if intent["risk_mention"] else _clarify(
+                "Группа не найдена.", "Уточните ID группы."
+            )
+            return {"answer": answer.to_dict()}
+
+        delta = changes.pop("budget_delta_rub", None)
+        if delta is not None:
+            changes["budget_rub"] = group["budget_rub"] + delta
+        added = changes.pop("add_traveler_ids", None)
+        removed = changes.pop("remove_traveler_ids", None)
+        if added or removed:
+            members = changes.get("traveler_ids", [member["traveler_id"] for member in group["members"]])
+            changes["traveler_ids"] = [
+                traveler_id for traveler_id in dict.fromkeys(members + (added or []))
+                if traveler_id not in (removed or [])
+            ]
+        nights = changes.pop("nights", None)
+        missing = list(intent["missing"])
+        start_date = changes.get("start_date", group.get("start_date"))
+        if nights is not None and start_date:
+            try:
+                changes["end_date"] = (date.fromisoformat(start_date) + timedelta(days=nights)).isoformat()
+            except OverflowError:
+                missing.append("end_date")
+        effective = group | changes
+        risk = intent["risk_mention"]
+        baseline_risk = risk or has_risk(group["members"])
+        if missing or not all(effective.get(key) for key in ("start_date", "end_date", "destination")):
+            questions = [QUESTIONS[key] for key in missing] or ["Уточните направление и точные даты поездки."]
+            answer = _escalate() if baseline_risk else _clarify("Для подбора не хватает данных.", *questions)
+            return {"answer": answer.to_dict()}
+
+        try:
+            search = await tools.search_options(group_id, changes)
+        except (ValueError, RuntimeError) as exc:
+            input_errors = ("Unknown traveler_id:", "Unsupported destination:", "budget_rub must",
+                            "end_date must", "start_date and end_date must", "must be a nonempty string",
+                            "must be a nonempty list of unique IDs")
+            if not any(error in str(exc) for error in input_errors):
+                raise
+            answer = _escalate() if baseline_risk else _clarify(
+                "Не все параметры поездки подходят для поиска.", "Уточните направление, даты, бюджет и состав группы."
+            )
+            return {"answer": answer.to_dict()}
+
+        constraints = Constraints(**intent["constraints"])
+        effective_search = _daytime_search(search) if constraints.no_night_arrival else search
+        merged = merge_constraints(effective_search, constraints)
+        candidate = select_plan(effective_search, merged, tour_requested=intent["tour_requested"])
+        previous = state.get("trip")
+        if previous and previous["group_id"] != group_id:
+            previous = None
+
+        if risk or has_risk(search["travelers"]):
+            answer = _escalate(None if intent["intent_type"] == "confirm" else candidate)
+        elif intent["intent_type"] == "confirm" and (
+            not previous or previous["answer"]["outcome_type"] != "recommendation"
+        ):
+            answer = _clarify("В этом диалоге нет выбранного варианта.", "Какую поездку вы хотите подтвердить?")
+        elif candidate:
+            answer = _candidate_answer(candidate)
+            if candidate.violations:
+                answer.decision_rationale += ". Дневной альтернативы нет, выбран рейс с ночным прилётом."
+            note = baggage_compromise(search["flights"]) if merged.baggage_required else None
+            if note:
+                answer.decision_rationale += ". " + note.split(", объясните", 1)[0] + "."
+            if previous and intent["intent_type"] == "replan":
+                detail = _replan_note(previous["answer"], answer)
+                if detail:
+                    answer.decision_rationale += " " + detail
+        elif intent["immutable"] and not intent["delegation"] and intent["intent_type"] != "replan":
+            answer = AgentAnswer(
+                "rejection",
+                decision_rationale="Варианта в рамках бюджета и зафиксированных требований нет.",
+                rule_refs=[RuleRef(BEHAVIOR, "Политика выбора исхода")],
+            )
+        else:
+            answer = _clarify(
+                "Варианта при заданном бюджете и ограничениях нет.",
+                "Согласны изменить бюджет или ослабить одно из ограничений?"
+            )
+        result = answer.to_dict()
+        return {
+            "answer": result,
+            "trip": {
+                "group_id": group_id,
+                "changes": changes,
+                "constraints": intent["constraints"],
+                "tour_requested": intent["tour_requested"],
+                "answer": result,
+            },
+        }
+
+    def finish(state: AgentState) -> dict:
+        answer = {**state["answer"], "trace_id": state["trace_id"]}
+        logger.info("travel_agent trace_id=%s outcome=%s", state["trace_id"], answer["outcome_type"])
+        return {"answer": answer}
+
+    graph = StateGraph(AgentState)
+    graph.add_node("parse", parse)
+    graph.add_node("knowledge", knowledge)
+    graph.add_node("without_group", without_group)
+    graph.add_node("plan", plan)
+    graph.add_node("finish", finish)
+    graph.add_edge(START, "parse")
+    graph.add_conditional_edges("parse", route, ["knowledge", "without_group", "plan"])
+    graph.add_edge("knowledge", "finish")
+    graph.add_edge("without_group", "finish")
+    graph.add_edge("plan", "finish")
+    graph.add_edge("finish", END)
+    return graph.compile(checkpointer=checkpointer if checkpointer is not None else InMemorySaver())
