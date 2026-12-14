@@ -1,6 +1,7 @@
 import json
 import logging
 import re
+import time
 from datetime import date, timedelta
 from typing import NotRequired, TypedDict
 from uuid import uuid4
@@ -81,7 +82,24 @@ class AgentState(TypedDict, total=False):
     intent: dict
     trip: TripMemory
     answer: dict
+    steps: list
     intent_parse_failed: bool
+
+
+class Trace:
+    def __init__(self, steps: list | None = None):
+        self.steps = list(steps or [])
+        self._started = time.perf_counter()
+
+    def step(self, name: str, **details) -> list:
+        now = time.perf_counter()
+        self.steps.append({
+            "step": name,
+            "duration_ms": round((now - self._started) * 1000, 1),
+            **{key: value for key, value in details.items() if value is not None},
+        })
+        self._started = now
+        return list(self.steps)
 
 
 def _clarify(reason: str, *questions: str) -> AgentAnswer:
@@ -172,6 +190,7 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
 
     async def parse(state: AgentState) -> dict:
         turn = state["turn"]
+        trace = Trace([{"step": "parse", "duration_ms": 0.0}])
         explicit_group = re.search(r"\bG-\d+\b", turn["query"], flags=re.IGNORECASE)
         group_id = turn.get("group_id") or (explicit_group[0].upper() if explicit_group else None)
         trip = state.get("trip")
@@ -192,9 +211,11 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
             try:
                 parsed = parser.invoke(message)
             except OutputParserException:
+                trace.step("parse_failed")
                 return {
                     "trace_id": uuid4().hex,
                     "intent": Intent(missing=["request"]).to_dict(),
+                    "steps": trace.steps,
                     "intent_parse_failed": True,
                 }
 
@@ -260,7 +281,13 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
             immutable=parsed.immutable or bool(re.search(r"\b(?:с|по) (?:текущ|действующ)\w* требован", query)),
             tour_requested=tour_requested,
         )
-        return {"trace_id": uuid4().hex, "intent": intent.to_dict(), "intent_parse_failed": False}
+        trace.step("intent", intent_type=intent.intent_type, group_id=intent.group_id)
+        return {
+            "trace_id": uuid4().hex,
+            "intent": intent.to_dict(),
+            "steps": trace.steps,
+            "intent_parse_failed": False,
+        }
 
     def route(state: AgentState) -> str:
         intent = state["intent"]
@@ -271,16 +298,19 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
         return "plan"
 
     def without_group(state: AgentState) -> dict:
+        steps = list(state.get("steps", []))
         intent = state["intent"]
         if intent["risk_mention"]:
-            return {"answer": _escalate().to_dict()}
+            return {"answer": _escalate().to_dict(), "steps": steps}
         questions = [QUESTIONS[key] for key in intent["missing"]] or ["Какая группа, направление и точные даты?"]
         answer = _clarify("Нужны данные для подбора.", *questions)
-        return {"answer": answer.to_dict()}
+        return {"answer": answer.to_dict(), "steps": steps}
 
     async def knowledge(state: AgentState) -> dict:
+        trace = Trace(state.get("steps"))
         query = state["turn"]["query"]
         entries = await tools.qdrant_find(query)
+        trace.step("qdrant-find", returned=len(entries))
         context = format_context(entries)
         answer = AgentAnswer("info", decision_rationale="В базе правил не нашлось ответа.")
         if context:
@@ -288,15 +318,17 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
                 ("system", INFO_PROMPT),
                 ("human", json.dumps({"вопрос": query, "выдержки": context}, ensure_ascii=False)),
             ])
+            trace.step("answer")
             answer.decision_rationale = response.text or answer.decision_rationale
             answer.rule_refs = [
                 RuleRef(entry["source"], entry.get("section") or "", entry.get("document_id"))
                 for entry in entries if entry.get("source")
             ]
-        return {"answer": answer.to_dict()}
+        return {"answer": answer.to_dict(), "steps": trace.steps}
 
     async def plan(state: AgentState) -> dict:
         intent = state["intent"]
+        trace = Trace(state.get("steps"))
         group_id = intent["group_id"]
         changes = dict(intent["changes"])
         try:
@@ -307,7 +339,8 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
             answer = _escalate() if intent["risk_mention"] else _clarify(
                 "Группа не найдена.", "Уточните ID группы."
             )
-            return {"answer": answer.to_dict()}
+            return {"answer": answer.to_dict(), "steps": trace.step("get_group", found=False)}
+        trace.step("get_group", group_id=group_id)
 
         delta = changes.pop("budget_delta_rub", None)
         if delta is not None:
@@ -334,7 +367,7 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
         if missing or not all(effective.get(key) for key in ("start_date", "end_date", "destination")):
             questions = [QUESTIONS[key] for key in missing] or ["Уточните направление и точные даты поездки."]
             answer = _escalate() if baseline_risk else _clarify("Для подбора не хватает данных.", *questions)
-            return {"answer": answer.to_dict()}
+            return {"answer": answer.to_dict(), "steps": trace.step("need_more_data", missing=missing or None)}
 
         try:
             search = await tools.search_options(group_id, changes)
@@ -347,13 +380,16 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
             answer = _escalate() if baseline_risk else _clarify(
                 "Не все параметры поездки подходят для поиска.", "Уточните направление, даты, бюджет и состав группы."
             )
-            return {"answer": answer.to_dict()}
+            return {"answer": answer.to_dict(), "steps": trace.step("search_options", ok=False)}
+        trace.step("search_options", options=len(search["trip_options"]))
 
         constraints = Constraints(**intent["constraints"])
         rule_entries = await tools.qdrant_find(_rule_query(state["turn"]["query"], effective, constraints))
+        trace.step("qdrant-find", returned=len(rule_entries))
         effective_search = _daytime_search(search) if constraints.no_night_arrival else search
         merged = merge_constraints(effective_search, constraints)
         candidate = select_plan(effective_search, merged, tour_requested=intent["tour_requested"])
+        trace.step("select_plan", selected=bool(candidate))
         previous = state.get("trip")
         if previous and previous["group_id"] != group_id:
             previous = None
@@ -389,8 +425,10 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
         if answer.outcome_type == "recommendation":
             _ground_refs(answer, rule_entries)
         result = answer.to_dict()
+        trace.step("answer", outcome=result["outcome_type"])
         return {
             "answer": result,
+            "steps": trace.steps,
             "trip": {
                 "group_id": group_id,
                 "changes": changes,
@@ -401,8 +439,12 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
         }
 
     def finish(state: AgentState) -> dict:
-        answer = {**state["answer"], "trace_id": state["trace_id"]}
-        logger.info("travel_agent trace_id=%s outcome=%s", state["trace_id"], answer["outcome_type"])
+        steps = state.get("steps", [])
+        answer = {**state["answer"], "trace_id": state["trace_id"], "steps": steps}
+        logger.info(
+            "travel_agent trace_id=%s outcome=%s steps=%d",
+            state["trace_id"], answer["outcome_type"], len(steps),
+        )
         return {"answer": answer}
 
     graph = StateGraph(AgentState)

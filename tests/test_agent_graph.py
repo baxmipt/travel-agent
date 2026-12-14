@@ -86,6 +86,25 @@ async def test_plan_and_replan_use_thread_specific_changes(tmp_path):
 
 
 @pytest.mark.anyio
+async def test_trace_records_steps_with_timing(tmp_path):
+    path = tmp_path / "travelers.sqlite"
+    build(path)
+    tools = Tools(path)
+    graph = build_graph(Model(
+        {"intent_type": "plan", "changes": {"nights": 5}},
+    ), tools)
+    config = {"configurable": {"thread_id": "trace"}}
+
+    result = await graph.ainvoke({"turn": {"query": "Подбери Стамбул", "group_id": "G-0001"}}, config)
+    steps = result["answer"]["steps"]
+    names = [step["step"] for step in steps]
+    assert names[0] == "parse"
+    for expected in ("get_group", "qdrant-find", "search_options", "select_plan"):
+        assert expected in names
+    assert all(isinstance(step["duration_ms"], (int, float)) for step in steps)
+
+
+@pytest.mark.anyio
 async def test_tour_request_phrase_enables_tour_for_family(tmp_path):
     path = tmp_path / "travelers.sqlite"
     build(path)
