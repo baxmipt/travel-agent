@@ -21,6 +21,7 @@ class Tools:
     def __init__(self, db_path):
         self.db_path = db_path
         self.search_calls = []
+        self.rule_queries = []
 
     async def get_group(self, group_id):
         return get_group(group_id, self.db_path)
@@ -29,7 +30,8 @@ class Tools:
         self.search_calls.append((group_id, changes))
         return search_options(group_id, changes, self.db_path)
 
-    async def qdrant_find(self, _query):
+    async def qdrant_find(self, query):
+        self.rule_queries.append(query)
         return [{
             "rank": 1,
             "source": "data/documents/02_baggage_and_fares.md",
@@ -81,6 +83,32 @@ async def test_plan_and_replan_use_thread_specific_changes(tmp_path):
     unrelated = await graph.ainvoke({"turn": {"query": "Хочу новую поездку"}}, istanbul)
     assert unrelated["answer"]["outcome_type"] == "clarification"
     assert unrelated["answer"]["flight_id"] is None
+
+
+@pytest.mark.anyio
+async def test_plan_grounds_rule_refs_in_found_documents(tmp_path):
+    path = tmp_path / "travelers.sqlite"
+    build(path)
+    tools = Tools(path)
+    graph = build_graph(Model(
+        {"intent_type": "plan", "changes": {"nights": 5}, "constraints": {"no_night_arrival": True}},
+        {"intent_type": "replan", "changes": {"budget_delta_rub": -20000}},
+    ), tools)
+    config = {"configurable": {"thread_id": "rag-plan"}}
+
+    planned = await graph.ainvoke({"turn": {"query": "Подбери Стамбул", "group_id": "G-0001"}}, config)
+    replanned = await graph.ainvoke({"turn": {"query": "Бюджет ниже на 20000", "group_id": "G-0001"}}, config)
+
+    assert tools.rule_queries
+    grounded = False
+    for answer in (planned["answer"], replanned["answer"]):
+        if answer["outcome_type"] != "recommendation":
+            continue
+        for ref in answer["rule_refs"]:
+            if ref["source"] == "data/documents/02_baggage_and_fares.md":
+                assert ref["document_id"] == "fares"
+                grounded = True
+    assert grounded
 
 
 @pytest.mark.anyio
