@@ -88,6 +88,38 @@ async def test_agent_mode_model_chooses_tool_order(tmp_path):
 
 
 @pytest.mark.anyio
+async def test_agent_mode_does_not_leak_state_between_runs(tmp_path):
+    path = tmp_path / "travelers.sqlite"
+    build(path)
+    tools = Tools(path)
+    model = ToolModel(outputs=[
+        _call("get_group", {"group_id": "G-0001"}, "a1"),
+        _call("search_options", {"group_id": "G-0001", "changes": {}}, "a2"),
+        _call("select_plan", {"tour_requested": False}, "a3"),
+        AIMessage(content="Готово."),
+        _call("rules_search", {"query": "ночной прилёт"}, "b1"),
+        AIMessage(content="Ночной прилёт — с 23:00 до 06:00."),
+    ])
+    graph = build_agent_graph(model, tools)
+
+    first = await graph.ainvoke(
+        {"turn": {"query": "Подбери Стамбул", "group_id": "G-0001"}},
+        {"configurable": {"thread_id": "leak-1"}},
+    )
+    second = await graph.ainvoke(
+        {"turn": {"query": "Что считается ночным прилётом?"}},
+        {"configurable": {"thread_id": "leak-2"}},
+    )
+
+    assert first["answer"]["outcome_type"] == "recommendation"
+    assert second["answer"]["outcome_type"] == "info"
+    assert second["answer"]["flight_id"] is None
+    second_steps = [step["step"] for step in second["answer"]["steps"]
+                    if step["step"] in ("get_group", "search_options", "rules_search", "select_plan")]
+    assert second_steps == ["rules_search"]
+
+
+@pytest.mark.anyio
 async def test_agent_mode_respects_model_choice_to_skip_search(tmp_path):
     path = tmp_path / "travelers.sqlite"
     build(path)
