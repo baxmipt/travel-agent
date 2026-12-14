@@ -137,6 +137,36 @@ def _replan_note(previous: dict, answer: AgentAnswer) -> str:
     return "Изменения: " + ", ".join(changes) + "." if changes else ""
 
 
+def _rule_query(query: str, effective: dict, constraints: Constraints) -> str:
+    terms = [query, effective.get("destination", "")]
+    flags = {
+        "direct_only": "прямой рейс без пересадок",
+        "breakfast_required": "завтрак",
+        "free_cancellation_required": "бесплатная отмена",
+        "baggage_required": "багаж",
+        "no_early_departure": "ранний вылет",
+        "no_night_arrival": "ночной прилёт",
+    }
+    terms += [phrase for field_name, phrase in flags.items() if getattr(constraints, field_name)]
+    if constraints.min_stars:
+        terms.append(f"{constraints.min_stars} звёзд отель")
+    return " ".join(term for term in terms if term).strip()
+
+
+def _ground_refs(answer: AgentAnswer, entries: list[dict]) -> None:
+    grounded = [
+        RuleRef(entry["source"], entry.get("section") or "", entry.get("document_id"))
+        for entry in entries if entry.get("source")
+    ]
+    if not grounded:
+        return
+    seen = {(ref.source, ref.section) for ref in grounded}
+    answer.rule_refs = grounded + [
+        ref for ref in answer.rule_refs if (ref.source, ref.section) not in seen
+    ]
+
+
+
 def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=None):
     parser = PydanticOutputParser(pydantic_object=ParsedIntent)
 
@@ -318,6 +348,7 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
             return {"answer": answer.to_dict()}
 
         constraints = Constraints(**intent["constraints"])
+        rule_entries = await tools.qdrant_find(_rule_query(state["turn"]["query"], effective, constraints))
         effective_search = _daytime_search(search) if constraints.no_night_arrival else search
         merged = merge_constraints(effective_search, constraints)
         candidate = select_plan(effective_search, merged, tour_requested=intent["tour_requested"])
@@ -353,6 +384,8 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
                 "Варианта при заданном бюджете и ограничениях нет.",
                 "Согласны изменить бюджет или ослабить одно из ограничений?"
             )
+        if answer.outcome_type == "recommendation":
+            _ground_refs(answer, rule_entries)
         result = answer.to_dict()
         return {
             "answer": result,
