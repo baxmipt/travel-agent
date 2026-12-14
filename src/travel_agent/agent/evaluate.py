@@ -115,7 +115,7 @@ async def run(args):
     if not cases:
         raise ValueError("В наборе нет кейсов.")
     contexts = json.loads(args.context.read_text(encoding="utf-8"))
-    async with open_agent() as (graph, tools):
+    async with open_agent(args.mode) as (graph, tools):
         rows = await evaluate(graph, tools, cases, contexts)
     categories = sorted({row["category"] for row in rows})
     report = {
@@ -138,6 +138,8 @@ def main():
     parser.add_argument("--context", type=Path, default=Path("data/qa/evaluation_context.json"))
     parser.add_argument("--case", action="append", help="ID для выборочного прогона, например Q-003")
     parser.add_argument("--output", type=Path, default=Path(".runtime/evaluation.json"))
+    parser.add_argument("--mode", choices=["graph", "agent"], default="graph",
+                        help="graph — детерминированный маршрут, agent — модель сама выбирает шаги")
     args = parser.parse_args()
     try:
         raise SystemExit(asyncio.run(run(args)))

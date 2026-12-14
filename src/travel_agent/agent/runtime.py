@@ -11,7 +11,7 @@ class MissingCredentials(ValueError):
 
 
 @asynccontextmanager
-async def open_agent():
+async def open_agent(mode: str = "graph"):
     credentials = os.environ.get("GIGACHAT_CREDENTIALS", "").strip()
     if not credentials:
         raise MissingCredentials("Укажите GIGACHAT_CREDENTIALS в локальном .env или окружении.")
@@ -26,9 +26,13 @@ async def open_agent():
         timeout=30,
     )
     try:
-        intent_model = model.with_structured_output(ParsedIntent, include_raw=True)
         async with ToolClients(db_path=os.environ.get("TRAVEL_DB_PATH")) as tools:
-            yield build_graph(model, tools, intent_model=intent_model), tools
+            if mode == "agent":
+                from travel_agent.agent.react import build_agent_graph
+                yield build_agent_graph(model, tools), tools
+            else:
+                intent_model = model.with_structured_output(ParsedIntent, include_raw=True)
+                yield build_graph(model, tools, intent_model=intent_model), tools
     finally:
         await model._client.aclose()
 
