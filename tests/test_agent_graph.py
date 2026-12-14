@@ -1,0 +1,106 @@
+import json
+
+import pytest
+from langchain_core.messages import AIMessage
+
+from travel_agent.agent.graph import build_graph
+from travel_agent.db.build import build
+from travel_agent.db.tools import get_group, search_options
+
+
+class Model:
+    def __init__(self, *outputs):
+        self.outputs = iter(outputs)
+
+    async def ainvoke(self, _messages):
+        output = next(self.outputs)
+        return AIMessage(content=json.dumps(output, ensure_ascii=False) if isinstance(output, dict) else output)
+
+
+class Tools:
+    def __init__(self, db_path):
+        self.db_path = db_path
+        self.search_calls = []
+
+    async def get_group(self, group_id):
+        return get_group(group_id, self.db_path)
+
+    async def search_options(self, group_id, changes):
+        self.search_calls.append((group_id, changes))
+        return search_options(group_id, changes, self.db_path)
+
+    async def qdrant_find(self, _query):
+        return [{
+            "rank": 1,
+            "source": "data/documents/02_baggage_and_fares.md",
+            "section": "Время вылета и пересадки",
+            "document_id": "fares",
+            "text": "Ночной прилёт считается с 23:00 до 06:00.",
+        }]
+
+
+@pytest.fixture
+def anyio_backend():
+    return "asyncio"
+
+
+@pytest.mark.anyio
+async def test_plan_and_replan_use_thread_specific_changes(tmp_path):
+    path = tmp_path / "travelers.sqlite"
+    build(path)
+    tools = Tools(path)
+    graph = build_graph(Model(
+        {"intent_type": "plan", "changes": {"nights": 5}, "constraints": {"no_night_arrival": True}},
+        {"intent_type": "replan", "changes": {"budget_delta_rub": -20000}},
+        {"intent_type": "plan", "changes": {"budget_rub": 160000}},
+        {"intent_type": "replan", "changes": {"budget_delta_rub": -20000}},
+        {"intent_type": "replan", "changes": {"budget_delta_rub": -1000}},
+        {"intent_type": "plan"},
+    ), tools)
+    istanbul = {"configurable": {"thread_id": "istanbul"}}
+    antalya = {"configurable": {"thread_id": "antalya"}}
+
+    first = await graph.ainvoke({"turn": {"query": "Подбери Стамбул", "group_id": "G-0001"}}, istanbul)
+    assert (first["answer"]["flight_id"], first["answer"]["hotel_id"]) == ("FL-102", "HT-045")
+
+    default = await graph.ainvoke({"turn": {"query": "Бюджет ниже на 20000", "group_id": "G-0004"}}, antalya)
+    assert tools.search_calls[-1] == ("G-0004", {"budget_rub": 120000})
+    assert default["answer"]["outcome_type"] == "clarification"
+
+    await graph.ainvoke({"turn": {"query": "Подбери Анталью до 160000", "group_id": "G-0004"}}, antalya)
+    second = await graph.ainvoke({"turn": {"query": "Бюджет ниже на 20000"}}, antalya)
+    assert (second["answer"]["flight_id"], second["answer"]["hotel_id"]) == ("FL-412", "HT-301")
+    assert second["answer"]["trace_id"] != first["answer"]["trace_id"]
+
+    await graph.ainvoke({"turn": {"query": "Снизь бюджет ещё на 1000"}}, antalya)
+    assert tools.search_calls[-2:] == [
+        ("G-0004", {"budget_rub": 140000}),
+        ("G-0004", {"budget_rub": 139000}),
+    ]
+
+    unrelated = await graph.ainvoke({"turn": {"query": "Хочу новую поездку"}}, istanbul)
+    assert unrelated["answer"]["outcome_type"] == "clarification"
+    assert unrelated["answer"]["flight_id"] is None
+
+
+@pytest.mark.anyio
+async def test_info_has_sources_and_risk_precedes_confirmation(tmp_path):
+    path = tmp_path / "travelers.sqlite"
+    build(path)
+    tools = Tools(path)
+    graph = build_graph(Model(
+        {"intent_type": "info"},
+        "Ночной прилёт считается с 23:00 до 06:00 [1].",
+        {"intent_type": "confirm"},
+    ), tools)
+    config = {"configurable": {"thread_id": "policies"}}
+
+    info = await graph.ainvoke({"turn": {"query": "Что такое ночной прилёт?"}}, config)
+    assert info["answer"]["outcome_type"] == "info"
+    assert info["answer"]["rule_refs"][0]["document_id"] == "fares"
+    assert tools.search_calls == []
+
+    risky = await graph.ainvoke({"turn": {"query": "Подтверди", "group_id": "G-0006"}}, config)
+    assert risky["answer"]["outcome_type"] == "escalation"
+    assert risky["answer"]["escalation_reason"]
+    assert risky["answer"]["flight_id"] is None

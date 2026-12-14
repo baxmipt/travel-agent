@@ -23,6 +23,7 @@ def mcp_config() -> dict[str, dict[str, dict[str, object]]]:
                     "mcp-server-qdrant",
                 ],
                 "env": {
+                    "PYTHONUTF8": "1",
                     "QDRANT_LOCAL_PATH": str(QDRANT_PATH),
                     "COLLECTION_NAME": COLLECTION,
                     "QDRANT_SEARCH_LIMIT": "3",
