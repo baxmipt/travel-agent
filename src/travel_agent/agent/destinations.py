@@ -1,22 +1,29 @@
 """Справочник направлений: коды берутся из данных, а не хардкодятся в графе.
 
-Новый набор может приложить свой cities.csv (alias,code) рядом с CSV данных.
-Если файла нет, используется набор по умолчанию, а трёхбуквенный код в запросе
-распознаётся как IATA без справочника.
+Ищется рядом с базой данных (TRAVEL_DB_PATH), затем в data/travelers.
+Новый набор может приложить свой cities.csv (alias,code) в своей папке данных.
+Если файла нет, трёхбуквенный код в запросе распознаётся как IATA без справочника.
 """
 
 import csv
+import os
 import re
-from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CSV_DIR = ROOT / "data" / "travelers"
 
 
-@lru_cache(maxsize=8)
-def city_aliases(csv_dir: Path = DEFAULT_CSV_DIR) -> tuple[tuple[str, str], ...]:
-    path = Path(csv_dir) / "cities.csv"
+def data_dir() -> Path:
+    """Папка данных: рядом с TRAVEL_DB_PATH, иначе дефолтная."""
+    db_path = os.environ.get("TRAVEL_DB_PATH")
+    if db_path:
+        return Path(db_path).resolve().parent
+    return DEFAULT_CSV_DIR
+
+
+def _aliases_from(directory: Path) -> tuple[tuple[str, str], ...]:
+    path = directory / "cities.csv"
     if not path.is_file():
         return ()
     with path.open(encoding="utf-8", newline="") as f:
@@ -24,13 +31,18 @@ def city_aliases(csv_dir: Path = DEFAULT_CSV_DIR) -> tuple[tuple[str, str], ...]
     return tuple((row["alias"].casefold(), row["code"].upper()) for row in rows if row.get("alias"))
 
 
-def known_codes(csv_dir: Path = DEFAULT_CSV_DIR) -> set[str]:
-    return {code for _, code in city_aliases(csv_dir)}
+def city_aliases(directory: Path | None = None) -> tuple[tuple[str, str], ...]:
+    """Алиасы из папки данных и из дефолтной; данные приоритетнее."""
+    directory = directory or data_dir()
+    combined = list(_aliases_from(directory))
+    if directory != DEFAULT_CSV_DIR:
+        combined.extend(_aliases_from(DEFAULT_CSV_DIR))
+    return tuple(combined)
 
 
-def destination_code(text: str, csv_dir: Path = DEFAULT_CSV_DIR) -> str | None:
-    """Вернуть код направления из текста: явный IATA, алиас из данных или None."""
-    aliases = city_aliases(csv_dir)
+def destination_code(text: str, directory: Path | None = None) -> str | None:
+    """Вернуть код направления из текста: IATA или алиас из данных; None, если неизвестно."""
+    aliases = city_aliases(directory)
     codes = {code for _, code in aliases}
     for candidate in re.findall(r"\b[A-Za-z]{3}\b", text.upper()):
         if candidate in codes or not aliases:

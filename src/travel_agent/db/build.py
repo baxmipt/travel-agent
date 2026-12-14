@@ -57,8 +57,8 @@ def _tour_flight_links(conn: sqlite3.Connection, csv_dir: Path) -> list[tuple[st
     ]
 
 PRICE_BASIS_SQL = """
-INSERT INTO price_basis (destination, group_id, priced_for)
-SELECT g.destination, g.group_id, COUNT(*)
+INSERT INTO price_basis (group_id, destination, priced_for)
+SELECT g.group_id, g.destination, COUNT(*)
 FROM travel_groups AS g
 JOIN group_members AS m ON m.group_id = g.group_id
 GROUP BY g.group_id
