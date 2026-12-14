@@ -1,3 +1,5 @@
+import re
+
 from travel_agent.agent.schemas import Constraints, PlanCandidate, RuleRef
 
 EARLY_DEPARTURE_BEFORE = "07:00"
@@ -19,6 +21,23 @@ PREFERENCE_MAP = {
     ("flight", "direct"): "direct_only",
     ("location", "city_center"): "city_center",
 }
+TRAVELER_COMMENT_FLAGS = {
+    "breakfast_required": r"\b(?<!не )(?:нужен|важен|обязателен) завтрак\b|\bзавтрак (?:нужен|важен|обязателен)\b",
+    "free_cancellation_required": r"\b(?<!не )(?:нужна|важна|обязательна) бесплатная отмена\b|\bбесплатная отмена (?:нужна|важна|обязательна)\b",
+    "baggage_required": r"\b(?<!не )(?:нужен|важен|обязателен) багаж\b|\bбагаж (?:нужен|важен|обязателен|обязательно включен)\b",
+    "direct_only": r"\bтолько прям\w* (?:рейс\w*|перелет\w*)|\bбез пересадок\b",
+    "no_early_departure": r"\bбез ранн\w* вылет\w*|\bизбега\w* (?:ранн\w* вылет\w*|вылет\w* до 07:00)",
+    "no_night_arrival": r"\b(?:без|нежелательн\w*) ночн\w* прилет\w*",
+    "quiet_hotel": r"\bне люб\w* шум\w*|\bбез шум\w*|\b(?:тих|спокойн)\w* отел\w*",
+    "quiet_beach": r"\bпляжн\w* отдых\w*|\bотел\w* у моря\b",
+    "city_center": r"\bотел\w* (?:в центре|ближе к центру)\b",
+}
+SHORT_LAYOVER_COMMENT = (
+    r"\bбез длинн\w* пересад\w*|\bплохо перенос\w* (?:длинн\w* )?пересад\w*|"
+    r"\bпересад\w* (?:не (?:более|дольше)|до) 2 (?:ч\b|час\w*)|"
+    r"\bпересад\w* длиннее 2 (?:ч\b|час\w*) нежелательн\w*"
+)
+NOISY_HOTEL = r"\b(?:рядом с|у|возле) ночн\w* клуб\w*|(?<!не )\bшумн\w* (?:район\w*|улиц\w*|номер\w*)"
 
 
 def _minutes(clock: str) -> int:
@@ -78,10 +97,23 @@ def _apply_comment(constraints: Constraints, comment: str) -> None:
         constraints.baggage_required = True
 
 
+def _apply_traveler_comment(constraints: Constraints, comment: str | None) -> None:
+    text = " ".join((comment or "").casefold().replace("ё", "е").split())
+    for field_name, pattern in TRAVELER_COMMENT_FLAGS.items():
+        if re.search(pattern, text):
+            setattr(constraints, field_name, True)
+    stars = re.findall(r"\b(?:не ниже|минимум|только|от|отел\w*)\s+([1-5])\s*(?:\*|звезд\w*)", text)
+    if stars:
+        constraints.min_stars = max(constraints.min_stars, *(int(value) for value in stars))
+    if re.search(SHORT_LAYOVER_COMMENT, text):
+        constraints.max_layover_hours = min(constraints.max_layover_hours or 2.0, 2.0)
+
+
 def merge_constraints(search: dict, request: Constraints) -> Constraints:
     merged = Constraints(**request.to_dict())
     travelers = search["travelers"]
     for member in travelers:
+        _apply_traveler_comment(merged, member.get("notes"))
         for preference in member.get("preferences", []):
             key = (preference["preference_type"], preference["preference_value"])
             field_name = PREFERENCE_MAP.get(key)
@@ -90,7 +122,8 @@ def merge_constraints(search: dict, request: Constraints) -> Constraints:
             if key == ("hotel_class", "4plus"):
                 merged.min_stars = max(merged.min_stars, 4)
             if key == ("layover", "max_2h"):
-                merged.max_layover_hours = 2.0
+                merged.max_layover_hours = min(merged.max_layover_hours or 2.0, 2.0)
+            _apply_traveler_comment(merged, preference.get("comment"))
     _apply_comment(merged, search["request"].get("group_comment", ""))
     if _has_child(travelers) or search["request"]["nights"] >= LONG_TRIP_NIGHTS:
         merged.baggage_required = True
@@ -107,6 +140,8 @@ def pair_violations(flight: dict, hotel: dict, constraints: Constraints, total: 
         violations.append("breakfast")
     if constraints.free_cancellation_required and not hotel["free_cancellation"]:
         violations.append("free_cancellation")
+    if constraints.quiet_hotel and re.search(NOISY_HOTEL, (hotel.get("notes") or "").casefold()):
+        violations.append("noisy_hotel")
     if constraints.baggage_required and not flight["baggage_included"]:
         violations.append("baggage")
     if constraints.no_early_departure and is_early(flight["departure_time"]):
@@ -164,8 +199,9 @@ def select_plan(
             continue
         feasible.append((option, flight, hotel, total))
 
+    prefer_daytime = constraints.no_night_arrival and not relax_night
     night_violation = False
-    if constraints.no_night_arrival and not relax_night:
+    if prefer_daytime:
         daytime = [item for item in feasible if not is_night(item[1]["arrival_time"])]
         if daytime:
             feasible = daytime
@@ -196,8 +232,8 @@ def select_plan(
             ),
         )
 
-    tour = _select_tour(search, constraints, flights, hotels, budget, tour_requested)
-    if tour is not None:
+    tour = _select_tour(search, constraints, flights, hotels, budget, tour_requested, prefer_daytime)
+    if tour is not None and (not tour.violations or best is None or best.violations):
         return tour
     return best
 
@@ -209,8 +245,10 @@ def _select_tour(
     hotels: dict,
     budget: int,
     tour_requested: bool,
+    prefer_daytime: bool,
 ) -> PlanCandidate | None:
     child = _has_child(search["travelers"])
+    night_fallback = None
     for tour in search["tours"]:
         if not tour.get("price_valid_for_group_size"):
             continue
@@ -234,7 +272,7 @@ def _select_tour(
         refs = _refs(("data/documents/04_package_tours.md", "Когда предлагать тур"))
         if tour.get("flight_link_basis") == "assumption":
             refs.append(RuleRef(source="data/documents/04_package_tours.md", section="Ограничения"))
-        return PlanCandidate(
+        candidate = PlanCandidate(
             flight_id=flight["flight_id"],
             hotel_id=hotel["hotel_id"],
             tour_id=tour["tour_id"],
@@ -249,7 +287,12 @@ def _select_tour(
             ],
             rule_refs=refs,
         )
-    return None
+        if not prefer_daytime or not is_night(flight["arrival_time"]):
+            return candidate
+        if night_fallback is None:
+            candidate.violations.append("night_arrival_no_alternative")
+            night_fallback = candidate
+    return night_fallback
 
 
 def baggage_compromise(flights: list[dict]) -> str | None:
