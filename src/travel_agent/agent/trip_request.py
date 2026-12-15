@@ -86,8 +86,15 @@ def apply_delta(req: dict, delta: TripRequestDelta) -> dict:
     """Влить распознанные поля в накопленную заявку (не затирая уже known значения null-ами)."""
     if delta.reset:
         return {}
-    if delta.destination_code in DESTINATIONS:
-        req["destination"] = delta.destination_code
+    req.pop("unknown_destination", None)
+    if delta.destination_code:
+        if delta.destination_code in DESTINATIONS:
+            req["destination"] = delta.destination_code
+        else:
+            # Модель распознала город, которого нет в наших данных — честно помечаем
+            # и сбрасываем прежнее направление, чтобы не подбирать молча не туда.
+            req["unknown_destination"] = delta.destination_code
+            req.pop("destination", None)
     if delta.origin_city in ORIGINS:
         req["origin_city"] = delta.origin_city
     for field_name in ("round_trip", "nights", "travelers_count", "budget_rub", "baggage_required"):

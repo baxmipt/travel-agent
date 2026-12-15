@@ -53,6 +53,10 @@ async def _extract(text: str, req: dict) -> None:
 
 
 def _next_question(req: dict) -> str | None:
+    if req.get("unknown_destination") and not req.get("destination"):
+        return ("По этому направлению у меня пока нет данных. "
+                "Доступные направления: " + ", ".join(sorted(DESTINATIONS.values())) +
+                ". Выберите одно из них.")
     if not req.get("destination"):
         return ("Куда хотите поехать? Доступные направления: "
                 + ", ".join(sorted(DESTINATIONS.values())) + ".")
