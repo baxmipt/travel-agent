@@ -1,7 +1,7 @@
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, PositiveInt
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from travel_agent.agent.schemas import IntentType
 
@@ -13,12 +13,20 @@ class TripChanges(BaseModel):
     destination: str | None = None
     start_date: date | None = None
     end_date: date | None = None
-    nights: PositiveInt | None = None
-    budget_rub: PositiveInt | None = None
+    nights: int | None = Field(default=None, ge=1)
+    budget_rub: int | None = Field(default=None, ge=1)
     budget_delta_rub: int | None = None
     traveler_ids: list[str] | None = None
     add_traveler_ids: list[str] | None = None
     remove_traveler_ids: list[str] | None = None
+
+    @field_validator("nights", "budget_rub", mode="before")
+    @classmethod
+    def _zero_as_absent(cls, value):
+        """Модель иногда возвращает 0 вместо пропуска поля — трактуем как «не задано»."""
+        if value == 0:
+            return None
+        return value
 
 
 class ConstraintChanges(BaseModel):
