@@ -1,4 +1,5 @@
 import json
+import inspect
 import logging
 import re
 import time
@@ -164,6 +165,45 @@ def _rule_query(query: str, effective: dict, constraints: Constraints) -> str:
     return " ".join(term for term in terms if term).strip()
 
 
+OUTCOMES = {"info", "recommendation", "clarification", "escalation", "rejection"}
+
+
+def _enforce_contract(answer: dict) -> dict:
+    """Гарантия формы: невалидный ответ становится честным отказом, а не мусором."""
+    outcome = answer.get("outcome_type")
+    if outcome not in OUTCOMES:
+        fallback = _escalate()
+        fallback.escalation_reason = "Некорректный тип исхода."
+        return fallback.to_dict()
+    if outcome == "recommendation":
+        has_offer = answer.get("flight_id") and answer.get("hotel_id")
+        price_ok = isinstance(answer.get("estimated_total_price"), int)
+        if not has_offer or not price_ok:
+            fallback = _clarify("Подходящий вариант не подтверждён.",
+                                "Уточните бюджет или ограничения поездки.")
+            return fallback.to_dict()
+    else:
+        answer["flight_id"] = None
+        answer["hotel_id"] = None
+        answer["tour_id"] = None if outcome != "escalation" else answer.get("tour_id")
+        answer["estimated_total_price"] = None
+    answer.setdefault("clarifying_questions", [])
+    answer.setdefault("rule_refs", [])
+    return answer
+
+
+IDENTIFIER = re.compile(r"\b[A-Z]{2}-\d+\b")
+AMOUNT = re.compile(r"\b\d{4,}\b")
+
+
+def _ungrounded(text: str, entries: list[dict]) -> list[str]:
+    """Что в тексте модели не подтверждено источниками: ID и крупные суммы."""
+    sources = " ".join(entry.get("text") or "" for entry in entries)
+    found = [token for token in IDENTIFIER.findall(text) if token not in sources]
+    found += [token for token in AMOUNT.findall(text) if token not in sources]
+    return found
+
+
 def _ground_refs(answer: AgentAnswer, entries: list[dict]) -> None:
     grounded = [
         RuleRef(entry["source"], entry.get("section") or "", entry.get("document_id"))
@@ -310,11 +350,20 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
                 ("human", json.dumps({"вопрос": query, "выдержки": context}, ensure_ascii=False)),
             ])
             trace.step("answer")
-            answer.decision_rationale = response.text or answer.decision_rationale
-            answer.rule_refs = [
-                RuleRef(entry["source"], entry.get("section") or "", entry.get("document_id"))
-                for entry in entries if entry.get("source")
-            ]
+            text = response.text or ""
+            invented = _ungrounded(text, entries)
+            if invented:
+                trace.step("grounding_failed", tokens=len(invented))
+                answer = _clarify(
+                    "В найденных правилах нет подтверждения части ответа.",
+                    "Уточните вопрос: нужны только сведения из базы правил.",
+                )
+            else:
+                answer.decision_rationale = text or answer.decision_rationale
+                answer.rule_refs = [
+                    RuleRef(entry["source"], entry.get("section") or "", entry.get("document_id"))
+                    for entry in entries if entry.get("source")
+                ]
         return {"answer": answer.to_dict(), "steps": trace.steps}
 
     async def plan(state: AgentState) -> dict:
@@ -431,18 +480,43 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
 
     def finish(state: AgentState) -> dict:
         steps = state.get("steps", [])
-        answer = {**state["answer"], "trace_id": state["trace_id"], "steps": steps}
+        answer = _enforce_contract({**state["answer"], "trace_id": state["trace_id"]})
+        answer["steps"] = steps
         logger.info(
             "travel_agent trace_id=%s outcome=%s steps=%d",
             state["trace_id"], answer["outcome_type"], len(steps),
         )
         return {"answer": answer}
 
+    async def guarded(node, state: AgentState) -> dict:
+        """Любой сбой узла превращается в честный ответ, не в падение прогона.
+
+        Сбой инструмента — не вина пользователя, поэтому эскалация, а не уточнение:
+        агент не должен делать вид, что вопрос решаем, если данные недоступны.
+        """
+        try:
+            result = node(state)
+            if inspect.isawaitable(result):
+                result = await result
+            return result
+        except Exception as exc:
+            logger.exception("travel_agent node failed")
+            answer = _escalate()
+            answer.escalation_reason = f"Внутренний сбой: {type(exc).__name__}."
+            steps = list(state.get("steps") or [])
+            steps.append({"step": "guard", "duration_ms": 0.0, "error": type(exc).__name__})
+            return {"answer": answer.to_dict(), "steps": steps}
+
+    def make_guarded(node):
+        async def wrapped(state: AgentState) -> dict:
+            return await guarded(node, state)
+        return wrapped
+
     graph = StateGraph(AgentState)
-    graph.add_node("parse", parse)
-    graph.add_node("knowledge", knowledge)
-    graph.add_node("without_group", without_group)
-    graph.add_node("plan", plan)
+    graph.add_node("parse", make_guarded(parse))
+    graph.add_node("knowledge", make_guarded(knowledge))
+    graph.add_node("without_group", make_guarded(without_group))
+    graph.add_node("plan", make_guarded(plan))
     graph.add_node("finish", finish)
     graph.add_edge(START, "parse")
     graph.add_conditional_edges("parse", route, ["knowledge", "without_group", "plan"])
