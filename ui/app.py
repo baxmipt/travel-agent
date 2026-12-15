@@ -1,142 +1,181 @@
-"""Веб-интерфейс агента-планировщика на Chainlit.
+"""Живой веб-ассистент планировщика на Chainlit.
 
-Запуск (из корня репозитория, с заполненным .env):
+Собирает заявку из свободного диалога: направление, откуда, туда-обратно,
+сколько ночей, сколько человек, бюджет, багаж, удобства. Недостающее
+переспрашивает по одному. Когда данных достаточно — подбирает поездку
+функцией search_free_request + select_plan (то же ядро, без готовой группы).
+
+Запуск (из корня репозитория, .env заполнен):
     .venv-ui\\Scripts\\python -m dotenv -f .env run -- .venv-ui\\Scripts\\chainlit run ui/app.py
-
-Открывается http://localhost:8000. Диалог ведётся свободно: пользователь называет
-направление, даты и бюджет, агент дособирает недостающее уточняющими вопросами.
-Направление распознаётся по справочнику городов и сопоставляется с группой-сценарием.
 """
 
-from uuid import uuid4
+import re
 
 import chainlit as cl
 
 from travel_agent.agent.destinations import destination_code
-from travel_agent.agent.runtime import MissingCredentials, open_agent, run_turn
+from travel_agent.agent.rules import merge_constraints, select_plan, _flight_label, _hotel_label
+from travel_agent.agent.schemas import Constraints
+from travel_agent.db.tools import search_free_request
 
-# Сценарии-группы по направлению: код IATA -> (group_id, человекочитаемое описание).
-# Группа несёт состав и бюджет из базы; направление пользователь называет словами.
-DESTINATION_GROUPS = {
-    "RGK": ("G-0007", "Горный Алтай"),
-    "AER": ("G-0008", "Сочи"),
-    "KZN": ("G-0009", "Казань"),
-    "IST": ("G-0001", "Стамбул"),
-    "DXB": ("G-0002", "Дубай"),
-    "BKK": ("G-0003", "Бангкок"),
-    "AYT": ("G-0004", "Анталья"),
-    "BCN": ("G-0005", "Барселона"),
-    "HKT": ("G-0006", "Пхукет"),
+DESTINATION_NAME = {
+    "RGK": "Горный Алтай", "AER": "Сочи", "KZN": "Казань", "KGD": "Калининград",
+    "IST": "Стамбул", "DXB": "Дубай", "BKK": "Бангкок", "AYT": "Анталья",
+    "BCN": "Барселона", "HKT": "Пхукет",
+}
+ORIGINS = {"москв": "Moscow", "moscow": "Moscow", "петербург": "St Petersburg",
+           "спб": "St Petersburg", "питер": "St Petersburg"}
+
+AMENITY_TERMS = {
+    "pool_required": r"бассейн",
+    "sauna_required": r"саун|спа\b|spa",
+    "air_conditioning_required": r"кондиционер",
+    "parking_required": r"парковк",
+    "beach_required": r"у мор|пляж|берег",
+    "family_room_required": r"семейн",
+    "breakfast_required": r"завтрак",
+    "direct_only": r"прям\w* рейс|без пересад",
+    "free_cancellation_required": r"бесплатн\w* отмен|возврат",
 }
 
-OUTCOME_LABEL = {
-    "recommendation": "✅ Нашёл вариант",
-    "clarification": "❓ Нужно уточнение",
-    "escalation": "⚠️ Нужна ручная проверка",
-    "info": "ℹ️ Справка",
-    "rejection": "⛔ Так не получится",
-}
 
+def _extract(text: str, req: dict) -> None:
+    """Дополнить заявку полями, которые пользователь назвал в этой реплике."""
+    low = " ".join(text.casefold().replace("ё", "е").split())
 
-def _format(answer: dict) -> str:
-    lines = [f"**{OUTCOME_LABEL.get(answer['outcome_type'], answer['outcome_type'])}**"]
-    if answer.get("flight_id"):
-        lines.append(f"- Перелёт: `{answer['flight_id']}`")
-    if answer.get("hotel_id"):
-        lines.append(f"- Отель: `{answer['hotel_id']}`")
-    if answer.get("tour_id"):
-        lines.append(f"- Тур: `{answer['tour_id']}`")
-    if answer.get("estimated_total_price"):
-        lines.append(f"- Итого: **{answer['estimated_total_price']:,} ₽**".replace(",", " "))
-    if answer.get("decision_rationale"):
-        lines.append(f"\n{answer['decision_rationale']}")
-    for question in answer.get("clarifying_questions") or []:
-        lines.append(f"\n> {question}")
-    if answer.get("escalation_reason"):
-        lines.append(f"\n_{answer['escalation_reason']}_")
-    return "\n".join(lines)
-
-
-def _steps_text(answer: dict) -> str:
-    rows = [f"{s['step']} — {s.get('duration_ms', 0)} мс" for s in answer.get("steps", [])]
-    return "\n".join(rows) or "нет шагов"
-
-
-def _match_group(text: str) -> tuple[str, str] | None:
-    """Определить направление по тексту и вернуть (group_id, название) или None."""
     code = destination_code(text)
-    if code and code in DESTINATION_GROUPS:
-        return DESTINATION_GROUPS[code]
+    if code in DESTINATION_NAME:
+        req["destination"] = code
+    for marker, city in ORIGINS.items():
+        if marker in low and "куда" not in low:
+            req.setdefault("origin_city", city)
+
+    if re.search(r"туда[- ]обратно|в обе|обратн", low):
+        req["round_trip"] = True
+    elif re.search(r"в одну сторону|только туда|без обратн", low):
+        req["round_trip"] = False
+
+    nights = re.search(r"(\d+)\s*(?:ноч|дн)", low)
+    if nights:
+        req["nights"] = int(nights.group(1))
+
+    people = re.search(r"(\d+)\s*(?:человек|чел|персон|взросл|пассажир)", low)
+    if people:
+        req["travelers_count"] = int(people.group(1))
+    elif re.search(r"\bодин\b|\bвдвоем\b|\bпара\b|\bпарой\b", low):
+        req.setdefault("travelers_count", 1 if "один" in low else 2)
+
+    budget = re.search(r"(\d[\d\s]{2,})\s*(?:руб|р\b|₽|тыс|к\b)", low)
+    if budget:
+        raw = budget.group(1).replace(" ", "")
+        value = int(raw)
+        if re.search(r"тыс|к\b", low[budget.end() - 3:budget.end() + 3]):
+            value *= 1000
+        req["budget_rub"] = value
+    else:
+        tys = re.search(r"(\d{2,3})\s*(?:тыс|к)\b", low)
+        if tys:
+            req["budget_rub"] = int(tys.group(1)) * 1000
+
+    if re.search(r"с багаж|нужен багаж|багаж нужен", low):
+        req["baggage_required"] = True
+    elif re.search(r"без багаж|ручн\w* клад", low):
+        req["baggage_required"] = False
+
+    amenities = req.setdefault("amenities", {})
+    for field_name, pattern in AMENITY_TERMS.items():
+        if re.search(pattern, low):
+            amenities[field_name] = True
+
+
+def _next_question(req: dict) -> str | None:
+    if not req.get("destination"):
+        return ("Куда хотите поехать? Доступные направления: "
+                + ", ".join(sorted(DESTINATION_NAME.values())) + ".")
+    if not req.get("origin_city"):
+        return "Из какого города вылет — Москва или Санкт-Петербург?"
+    if "round_trip" not in req:
+        return "Нужен билет туда-обратно или только в одну сторону?"
+    if not req.get("nights"):
+        return "На сколько ночей планируете поездку?"
+    if not req.get("travelers_count"):
+        return "Сколько человек поедет?"
+    if not req.get("budget_rub"):
+        return "Какой бюджет на поездку (в рублях)?"
+    if "baggage_required" not in req:
+        return "Багаж нужен или достаточно ручной клади?"
     return None
+
+
+def _summary(req: dict) -> str:
+    rt = "туда-обратно" if req.get("round_trip") else "в одну сторону"
+    bag = "с багажом" if req.get("baggage_required") else "ручная кладь"
+    extra = [k for k in req.get("amenities", {})]
+    tail = f", удобства: {', '.join(extra)}" if extra else ""
+    return (f"{DESTINATION_NAME.get(req['destination'], req['destination'])}, из {req['origin_city']}, "
+            f"{rt}, {req['nights']} ноч., {req['travelers_count']} чел., бюджет {req['budget_rub']} ₽, {bag}{tail}")
+
+
+def _constraints(req: dict) -> Constraints:
+    fields = dict(req.get("amenities", {}))
+    if req.get("baggage_required"):
+        fields["baggage_required"] = True
+    return Constraints(**fields)
+
+
+def _format(plan, req: dict) -> str:
+    if plan is None:
+        return ("❓ **Не нашёл вариант в этих рамках.** Попробуйте поднять бюджет, "
+                "сократить ночи или смягчить требования — скажите, что меняем.")
+    lines = ["✅ **Нашёл вариант:**", "", plan.rationale_parts[0], f"- {plan.rationale_parts[1]}"]
+    if plan.tour_id:
+        lines.append(f"- итого {plan.total_price_rub} ₽")
+    else:
+        lines.append(f"- {plan.rationale_parts[2]}")
+    if plan.violations:
+        lines.append(f"\n⚠️ оговорка: {', '.join(plan.violations)}")
+    return "\n".join(lines)
 
 
 @cl.on_chat_start
 async def start():
-    try:
-        manager = open_agent()
-        graph, _tools = await manager.__aenter__()
-    except MissingCredentials as exc:
-        await cl.Message(content=f"⚠️ {exc}").send()
-        return
-    cl.user_session.set("manager", manager)
-    cl.user_session.set("graph", graph)
-    cl.user_session.set("thread_id", uuid4().hex)
-    cl.user_session.set("group", None)
-
-    directions = ", ".join(sorted({name for _, name in DESTINATION_GROUPS.values()}))
+    cl.user_session.set("req", {})
     await cl.Message(content=(
-        "Здравствуйте! Помогу подобрать поездку для группы: перелёт, отель и при желании тур.\n\n"
-        "Расскажите, **куда** хотите, на **какие даты** и какой **бюджет**. "
-        "Если чего-то не укажете — переспрошу.\n\n"
-        f"Сейчас в системе есть направления: {directions}.\n\n"
-        "Например: «Хочу на Алтай в июле, бюджет 160 тысяч, нужен отель с сауной»."
+        "Здравствуйте! Подберу поездку: перелёт и отель.\n\n"
+        "Расскажите, **куда**, **откуда**, на **сколько**, **сколько человек** и **бюджет**. "
+        "Чего не укажете — переспрошу.\n\n"
+        "Например: «Хочу в Сочи из Москвы, вдвоём, 5 ночей, бюджет 120 тысяч, с багажом»."
     )).send()
 
 
 @cl.on_message
 async def on_message(message: cl.Message):
-    graph = cl.user_session.get("graph")
-    if graph is None:
-        await cl.Message(content="Агент не запущен — проверьте GIGACHAT_CREDENTIALS в .env.").send()
+    req = cl.user_session.get("req") or {}
+    _extract(message.content, req)
+    cl.user_session.set("req", req)
+
+    question = _next_question(req)
+    if question:
+        await cl.Message(content=question).send()
         return
 
-    text = message.content.strip()
-    group = cl.user_session.get("group")
-
-    # Если направление ещё не выбрано, пытаемся определить его по тексту запроса.
-    matched = _match_group(text)
-    if matched:
-        group = matched[0]
-        cl.user_session.set("group", group)
-        cl.user_session.set("thread_id", uuid4().hex)
-    elif group is None:
-        directions = ", ".join(sorted({name for _, name in DESTINATION_GROUPS.values()}))
-        await cl.Message(content=(
-            "Пока не понял направление. Назовите город из списка: "
-            f"{directions}.\n\nНапример: «Хочу в Казань на выходные»."
-        )).send()
-        return
-
-    thread_id = cl.user_session.get("thread_id")
-    name = next((n for _, n in DESTINATION_GROUPS.values() if _ == group), group)
-    async with cl.Step(name=f"Подбираю: {name}") as step:
+    async with cl.Step(name="Подбираю поездку") as step:
         try:
-            state = await run_turn(graph, text, group, thread_id)
-            answer = state["answer"]
-            step.output = _steps_text(answer)
+            search = search_free_request(
+                destination=req["destination"], origin_city=req["origin_city"],
+                nights=req["nights"], travelers_count=req["travelers_count"],
+                budget_rub=req["budget_rub"],
+            )
+            merged = merge_constraints(search, _constraints(req))
+            plan = select_plan(search, merged)
+            step.output = _summary(req)
+        except ValueError as exc:
+            await cl.Message(content=f"❓ {exc}. Уточните направление или параметры.").send()
+            return
         except Exception as exc:
             step.output = f"{type(exc).__name__}: {exc}"
             await cl.Message(content="⚠️ Что-то пошло не так, попробуйте переформулировать.").send()
             return
 
-    await cl.Message(content=_format(answer)).send()
-
-
-@cl.on_chat_end
-async def end():
-    manager = cl.user_session.get("manager")
-    if manager is not None:
-        try:
-            await manager.__aexit__(None, None, None)
-        except Exception:
-            pass
+    await cl.Message(content=f"_Заявка: {_summary(req)}_\n\n" + _format(plan, req)).send()
+    await cl.Message(content="Можно изменить любой параметр — например «бюджет 180 тысяч» или «другой город».").send()
