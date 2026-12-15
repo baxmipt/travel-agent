@@ -192,6 +192,18 @@ def _enforce_contract(answer: dict) -> dict:
     return answer
 
 
+IDENTIFIER = re.compile(r"\b[A-Z]{2}-\d+\b")
+AMOUNT = re.compile(r"\b\d{4,}\b")
+
+
+def _ungrounded(text: str, entries: list[dict]) -> list[str]:
+    """Что в тексте модели не подтверждено источниками: ID и крупные суммы."""
+    sources = " ".join(entry.get("text") or "" for entry in entries)
+    found = [token for token in IDENTIFIER.findall(text) if token not in sources]
+    found += [token for token in AMOUNT.findall(text) if token not in sources]
+    return found
+
+
 def _ground_refs(answer: AgentAnswer, entries: list[dict]) -> None:
     grounded = [
         RuleRef(entry["source"], entry.get("section") or "", entry.get("document_id"))
@@ -338,11 +350,20 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
                 ("human", json.dumps({"вопрос": query, "выдержки": context}, ensure_ascii=False)),
             ])
             trace.step("answer")
-            answer.decision_rationale = response.text or answer.decision_rationale
-            answer.rule_refs = [
-                RuleRef(entry["source"], entry.get("section") or "", entry.get("document_id"))
-                for entry in entries if entry.get("source")
-            ]
+            text = response.text or ""
+            invented = _ungrounded(text, entries)
+            if invented:
+                trace.step("grounding_failed", tokens=len(invented))
+                answer = _clarify(
+                    "В найденных правилах нет подтверждения части ответа.",
+                    "Уточните вопрос: нужны только сведения из базы правил.",
+                )
+            else:
+                answer.decision_rationale = text or answer.decision_rationale
+                answer.rule_refs = [
+                    RuleRef(entry["source"], entry.get("section") or "", entry.get("document_id"))
+                    for entry in entries if entry.get("source")
+                ]
         return {"answer": answer.to_dict(), "steps": trace.steps}
 
     async def plan(state: AgentState) -> dict:
