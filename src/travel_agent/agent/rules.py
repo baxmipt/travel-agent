@@ -31,6 +31,12 @@ TRAVELER_COMMENT_FLAGS = {
     "quiet_hotel": r"\bне люб\w* шум\w*|\bбез шум\w*|\b(?:тих|спокойн)\w* отел\w*",
     "quiet_beach": r"\bпляжн\w* отдых\w*|\bотел\w* у моря\b",
     "city_center": r"\bотел\w* (?:в центре|ближе к центру)\b",
+    "pool_required": r"\b(?:с )?бассейн\w*|\bнужен бассейн\b",
+    "sauna_required": r"\bсаун\w*|\bбан\w*(?:\s|$)|\bспа\b|\bspa\b",
+    "air_conditioning_required": r"\bкондиционер\w*|\bс кондиционером\b",
+    "parking_required": r"\bпарковк\w*|\bс парковкой\b|\bместо для машин\w*",
+    "beach_required": r"\bу (?:самого )?мор\w*|\bна берегу\b|\bпервая линия\b|\bс пляжем\b",
+    "family_room_required": r"\bсемейн\w* номер\w*|\bномер для семьи\b",
 }
 SHORT_LAYOVER_COMMENT = (
     r"\bбез длинн\w* пересад\w*|\bплохо перенос\w* (?:длинн\w* )?пересад\w*|"
@@ -154,6 +160,16 @@ def pair_violations(flight: dict, hotel: dict, constraints: Constraints, total: 
             violations.append("layover_unknown")
     if constraints.min_rating and hotel["rating"] < constraints.min_rating:
         violations.append("min_rating")
+    for field_name, column, tag in (
+        ("pool_required", "pool", "pool"),
+        ("sauna_required", "sauna", "sauna"),
+        ("air_conditioning_required", "air_conditioning", "air_conditioning"),
+        ("parking_required", "parking", "parking"),
+        ("beach_required", "beach", "beach"),
+        ("family_room_required", "family_room", "family_room"),
+    ):
+        if getattr(constraints, field_name) and not hotel.get(column):
+            violations.append(tag)
     if total > budget:
         violations.append("budget")
     return violations

@@ -46,6 +46,12 @@ CONSTRAINT_TERMS = {
     "quiet_beach": r"пляж|тих|спокой",
     "city_center": r"центр",
     "min_rating": r"рейтинг|оценк",
+    "pool_required": r"бассейн",
+    "sauna_required": r"саун|бан|спа|spa",
+    "air_conditioning_required": r"кондиционер",
+    "parking_required": r"парковк|машин|авто",
+    "beach_required": r"пляж|мор|берег|перв\w* лини",
+    "family_room_required": r"семейн|для семьи|с детьми",
 }
 QUESTIONS = {
     "request": "Какую поездку нужно подобрать или изменить?",
@@ -291,7 +297,7 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
         constraints = dict(previous["constraints"]) if previous else {}
         parsed_constraints = {
             key: value for key, value in parsed.constraints.model_dump(exclude_unset=True, exclude_none=True).items()
-            if re.search(CONSTRAINT_TERMS[key], query)
+            if key in CONSTRAINT_TERMS and re.search(CONSTRAINT_TERMS[key], query)
         }
         if parsed_constraints.get("max_layover_hours") == 0:
             parsed_constraints.pop("max_layover_hours")
@@ -321,7 +327,9 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
         }
 
     def route(state: AgentState) -> str:
-        intent = state["intent"]
+        intent = state.get("intent")
+        if intent is None:
+            return "finish"
         if intent["intent_type"] == "info" and not intent["risk_mention"]:
             return "knowledge"
         if not intent["group_id"]:
@@ -480,11 +488,12 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
 
     def finish(state: AgentState) -> dict:
         steps = state.get("steps", [])
-        answer = _enforce_contract({**state["answer"], "trace_id": state["trace_id"]})
+        trace_id = state.get("trace_id") or uuid4().hex
+        answer = _enforce_contract({**state["answer"], "trace_id": trace_id})
         answer["steps"] = steps
         logger.info(
             "travel_agent trace_id=%s outcome=%s steps=%d",
-            state["trace_id"], answer["outcome_type"], len(steps),
+            trace_id, answer["outcome_type"], len(steps),
         )
         return {"answer": answer}
 
@@ -519,7 +528,7 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
     graph.add_node("plan", make_guarded(plan))
     graph.add_node("finish", finish)
     graph.add_edge(START, "parse")
-    graph.add_conditional_edges("parse", route, ["knowledge", "without_group", "plan"])
+    graph.add_conditional_edges("parse", route, ["knowledge", "without_group", "plan", "finish"])
     graph.add_edge("knowledge", "finish")
     graph.add_edge("without_group", "finish")
     graph.add_edge("plan", "finish")

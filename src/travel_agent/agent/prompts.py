@@ -43,6 +43,12 @@ class ConstraintChanges(BaseModel):
     quiet_beach: bool = False
     city_center: bool = False
     min_rating: float = Field(default=0.0, ge=0, le=10)
+    pool_required: bool = False
+    sauna_required: bool = False
+    air_conditioning_required: bool = False
+    parking_required: bool = False
+    beach_required: bool = False
+    family_room_required: bool = False
 
 
 MissingField = Literal["origin_city", "destination", "start_date", "end_date", "traveler_ids"]
@@ -79,6 +85,10 @@ confirm — просьба подтвердить. Переданные груп
 значение traveler_ids. Другие missing указывай только если запрос требует поменять поле
 и его новое значение неизвестно.
 Ограничения клади только в constraints. Вылет не раньше 07:00 — no_early_departure.
+Удобства отеля в constraints: бассейн — pool_required, сауна или спа — sauna_required,
+кондиционер — air_conditioning_required, парковка — parking_required, у моря или пляж —
+beach_required, семейный номер — family_room_required. Ставь флаг удобства, только если
+пользователь прямо его просит.
 На верхнем уровне выстави risk_mention при
 визовом, страховом или возрастном риске и просьбе обойти проверку документов. Ребёнок
 сам по себе не означает риск. Выстави immutable для готового решения без изменения

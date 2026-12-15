@@ -43,9 +43,21 @@ class IntentModel:
         return {"parsed": self.payload, "raw": AIMessage(content="")}
 
 
+class CrashingIntentModel:
+    """Разбор намерения падает, как это делает живая модель на части запросов."""
+
+    async def ainvoke(self, messages, **kwargs):
+        raise RuntimeError("intent parse crashed")
+
+
 def make_graph(path, intent: dict, broken: str | None = None):
     return build_graph(StubModel(intent=intent), Tools(path, broken=broken),
                        intent_model=IntentModel(intent))
+
+
+def make_graph_crashing_parse(path):
+    return build_graph(StubModel(intent={"intent_type": "plan"}), Tools(path),
+                       intent_model=CrashingIntentModel())
 
 
 class Tools:
@@ -100,6 +112,18 @@ def assert_contract(answer: dict[str, Any]) -> None:
             "нерекомендация не должна содержать выбранный вариант"
     assert isinstance(answer.get("clarifying_questions"), list)
     assert isinstance(answer.get("rule_refs"), list)
+
+
+@pytest.mark.anyio
+async def test_contract_when_parse_crashes(tmp_path):
+    path = tmp_path / "travelers.sqlite"
+    build(path)
+    graph = make_graph_crashing_parse(path)
+    state = await graph.ainvoke(
+        {"turn": {"query": "Нужен отель с сауной", "group_id": "G-0001"}},
+        {"configurable": {"thread_id": "parse-crash"}},
+    )
+    assert_contract(state["answer"])
 
 
 @pytest.mark.anyio
