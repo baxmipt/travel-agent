@@ -54,10 +54,6 @@ def _format(answer: dict) -> str:
         lines.append(f"\n> {question}")
     if answer.get("escalation_reason"):
         lines.append(f"\n_{answer['escalation_reason']}_")
-    refs = answer.get("rule_refs") or []
-    if refs:
-        shown = ", ".join(f"{r['source'].split('/')[-1]}:{r['section']}" for r in refs[:4])
-        lines.append(f"\n📄 Правила: {shown}")
     return "\n".join(lines)
 
 

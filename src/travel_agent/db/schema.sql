@@ -46,11 +46,13 @@ CREATE TABLE flights (
     departure_time    TEXT NOT NULL,
     arrival_time      TEXT NOT NULL,
     fare_type         TEXT NOT NULL,
-    notes             TEXT NOT NULL
+    notes             TEXT NOT NULL,
+    airline           TEXT NOT NULL DEFAULT ''
 );
 
 CREATE TABLE hotels (
     hotel_id             TEXT PRIMARY KEY,
+    name                 TEXT NOT NULL DEFAULT '',
     destination          TEXT NOT NULL,
     stars                INTEGER NOT NULL CHECK (stars BETWEEN 1 AND 5),
     price_per_night_rub  INTEGER NOT NULL CHECK (price_per_night_rub > 0),
@@ -103,13 +105,15 @@ SELECT
     CASE WHEN arrival_time < departure_time THEN 1 ELSE 0 END AS arrival_day_offset,
     CASE WHEN stops = 0 THEN 1 ELSE 0 END AS is_direct,
     fare_type,
-    notes
+    notes,
+    airline
 FROM flights;
 
 CREATE VIEW v_hotel_stays AS
 SELECT
     g.group_id,
     h.hotel_id,
+    h.name,
     h.stars,
     h.breakfast_included,
     h.free_cancellation,
@@ -149,7 +153,9 @@ CREATE VIEW v_trip_options AS
 SELECT
     g.group_id,
     f.flight_id,
+    f.airline,
     h.hotel_id,
+    h.name AS hotel_name,
     members.group_size,
     h.nights,
     f.price_rub AS flight_base_price_rub,
