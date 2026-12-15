@@ -132,8 +132,8 @@ def search_options(
         for traveler in travelers:
             traveler["role_in_group"] = roles.get(traveler["traveler_id"])
         basis = conn.execute(
-            "SELECT priced_for FROM price_basis WHERE destination = ?",
-            (snapshot["destination"],),
+            "SELECT priced_for FROM price_basis WHERE group_id = ?",
+            (group_id,),
         ).fetchone()
         if basis is None:
             raise ValueError(f"Unsupported destination: {snapshot['destination']}")
@@ -149,6 +149,8 @@ def search_options(
                 flight["price_rub"], snapshot["group_size"], priced_for
             )
             flights.append(flight)
+        if not flights:
+            raise ValueError(f"Unsupported destination: {snapshot['destination']}")
         hotels = []
         for row in conn.execute(
             "SELECT * FROM hotels WHERE destination = ? ORDER BY price_per_night_rub, hotel_id",

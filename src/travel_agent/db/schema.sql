@@ -77,8 +77,8 @@ CREATE TABLE tour_flights (
 );
 
 CREATE TABLE price_basis (
-    destination  TEXT PRIMARY KEY,
-    group_id     TEXT NOT NULL REFERENCES travel_groups (group_id),
+    group_id     TEXT PRIMARY KEY REFERENCES travel_groups (group_id),
+    destination  TEXT NOT NULL,
     priced_for   INTEGER NOT NULL CHECK (priced_for >= 1)
 );
 
@@ -154,6 +154,6 @@ SELECT
 FROM travel_groups AS g
 JOIN (SELECT group_id, COUNT(*) AS group_size FROM group_members GROUP BY group_id) AS members
     ON members.group_id = g.group_id
-JOIN price_basis AS basis ON basis.destination = g.destination
+JOIN price_basis AS basis ON basis.group_id = g.group_id
 JOIN v_flights AS f ON f.origin_city = g.origin_city AND f.destination = g.destination
 JOIN v_hotel_stays AS h ON h.group_id = g.group_id;

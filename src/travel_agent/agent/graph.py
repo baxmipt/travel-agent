@@ -11,6 +11,7 @@ from langchain_core.output_parsers import PydanticOutputParser
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 
+from travel_agent.agent.destinations import destination_code
 from travel_agent.agent.mcp_clients import ToolClients
 from travel_agent.agent.prompts import INFO_PROMPT, PARSE_PROMPT, ParsedIntent
 from travel_agent.agent.qdrant import format_context
@@ -32,14 +33,6 @@ from travel_agent.agent.schemas import (
 
 logger = logging.getLogger(__name__)
 BEHAVIOR = "data/documents/05_agent_behavior.md"
-DESTINATION_CODES = {
-    "стамбул": "IST", "istanbul": "IST",
-    "дубай": "DXB", "дубае": "DXB", "dubai": "DXB",
-    "бангкок": "BKK", "bangkok": "BKK",
-    "анталья": "AYT", "анталью": "AYT", "antalya": "AYT",
-    "барселона": "BCN", "барселону": "BCN", "barcelona": "BCN",
-    "пхукет": "HKT", "phuket": "HKT",
-}
 CONSTRAINT_TERMS = {
     "direct_only": r"прям|пересад|стыков|беспосад",
     "min_stars": r"зв[её]зд|\d\s*\*|категори",
@@ -227,10 +220,8 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
         changes = dict(previous["changes"]) if previous else {}
         new_changes = parsed.changes.model_dump(mode="json", exclude_none=True)
         if destination := new_changes.get("destination"):
-            destination = destination.strip()
-            codes = re.findall(r"\b[A-Z]{3}\b", destination.upper())
-            known_code = next((code for code in codes if code in DESTINATION_CODES.values()), None)
-            new_changes["destination"] = known_code or DESTINATION_CODES.get(destination.casefold(), destination.upper())
+            resolved = destination_code(destination.strip())
+            new_changes["destination"] = resolved or destination.strip().upper()
         explicit_ids = set(re.findall(r"\bT-\d+\b", turn["query"], flags=re.IGNORECASE))
         explicit_ids = {traveler_id.upper() for traveler_id in explicit_ids}
         missing = list(parsed.missing)
