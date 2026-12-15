@@ -17,15 +17,15 @@ def conn(tmp_path):
 
 def test_row_counts(conn):
     expected = {
-        "travelers": 10,
-        "travel_groups": 6,
-        "group_members": 11,
+        "travelers": 15,
+        "travel_groups": 9,
+        "group_members": 16,
         "traveler_preferences": 11,
-        "flights": 12,
-        "hotels": 12,
-        "tours": 3,
-        "tour_flights": 3,
-        "price_basis": 6,
+        "flights": 20,
+        "hotels": 22,
+        "tours": 6,
+        "tour_flights": 6,
+        "price_basis": 9,
     }
     for table, count in expected.items():
         actual = conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
