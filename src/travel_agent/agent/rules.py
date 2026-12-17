@@ -193,6 +193,19 @@ def _refs(*sections: tuple[str, str]) -> list[RuleRef]:
     return [RuleRef(source=source, section=section) for source, section in sections]
 
 
+def _flight_label(flight: dict) -> str:
+    airline = (flight.get("airline") or "").strip()
+    route = f"{flight.get('origin_city', '')}→{flight.get('destination', '')}".strip("→")
+    head = airline or flight["flight_id"]
+    tail = f", {route}" if route else ""
+    return f"{head} {flight['departure_time']}–{flight['arrival_time']}{tail}"
+
+
+def _hotel_label(hotel: dict) -> str:
+    name = (hotel.get("name") or "").strip()
+    return name or hotel["hotel_id"]
+
+
 def select_plan(
     search: dict,
     constraints: Constraints,
@@ -238,8 +251,8 @@ def select_plan(
             violations=violations,
             score=_score(flight, hotel, constraints, total),
             rationale_parts=[
-                f"перелёт {flight['flight_id']} ({flight['flight_total_rub']} ₽)",
-                f"отель {hotel['hotel_id']} {hotel['stars']}* ({hotel['hotel_total_rub']} ₽)",
+                f"перелёт {_flight_label(flight)} ({flight['flight_total_rub']} ₽)",
+                f"отель «{_hotel_label(hotel)}» {hotel['stars']}* ({hotel['hotel_total_rub']} ₽)",
                 f"итого {total} ₽ при бюджете {budget} ₽",
             ],
             rule_refs=_refs(
@@ -297,9 +310,9 @@ def _select_tour(
             violations=[],
             score=_score(flight, hotel, constraints, total) + 0.2,
             rationale_parts=[
-                f"пакетный тур {tour['tour_id']} ({total} ₽)",
+                f"пакетный тур {tour.get('notes') or tour['tour_id']} ({total} ₽)",
                 f"раздельная сборка {separate} ₽, надбавка {premium * 100:.1f}%",
-                f"перелёт {flight['flight_id']}, отель {hotel['hotel_id']} {hotel['stars']}*",
+                f"перелёт {_flight_label(flight)}, отель «{_hotel_label(hotel)}» {hotel['stars']}*",
             ],
             rule_refs=refs,
         )
