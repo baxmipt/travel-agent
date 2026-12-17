@@ -3,7 +3,7 @@ import json
 import pytest
 from langchain_core.messages import AIMessage
 
-from travel_agent.agent.graph import build_graph
+from travel_agent.agent.graph import SESSION_TOKEN_LIMIT, build_graph
 from travel_agent.db.build import build
 from travel_agent.db.tools import get_group, search_options
 
@@ -102,6 +102,39 @@ async def test_trace_records_steps_with_timing(tmp_path):
     for expected in ("get_group", "qdrant-find", "search_options", "select_plan"):
         assert expected in names
     assert all(isinstance(step["duration_ms"], (int, float)) for step in steps)
+
+
+@pytest.mark.anyio
+async def test_trace_records_model_tokens(tmp_path):
+    path = tmp_path / "travelers.sqlite"
+    build(path)
+    tools = Tools(path)
+
+    class Metered(Model):
+        async def ainvoke(self, messages):
+            message = await super().ainvoke(messages)
+            message.usage_metadata = {"input_tokens": 120, "output_tokens": 30, "total_tokens": 150}
+            return message
+
+    graph = build_graph(Metered({"intent_type": "plan", "changes": {"nights": 5}}), tools)
+    result = await graph.ainvoke({"turn": {"query": "Подбери Стамбул", "group_id": "G-0001"}},
+                                 {"configurable": {"thread_id": "tokens"}})
+    intent = next(step for step in result["answer"]["steps"] if step["step"] == "intent")
+    assert (intent["input_tokens"], intent["output_tokens"]) == (120, 30)
+
+
+@pytest.mark.anyio
+async def test_session_token_limit_stops_model_calls(tmp_path):
+    path = tmp_path / "travelers.sqlite"
+    build(path)
+    graph = build_graph(Model(), Tools(path))
+    result = await graph.ainvoke(
+        {"turn": {"query": "Подбери Стамбул", "group_id": "G-0001"}, "spent_tokens": SESSION_TOKEN_LIMIT},
+        {"configurable": {"thread_id": "limit"}},
+    )
+    assert result["answer"]["outcome_type"] == "escalation"
+    assert result["answer"]["escalation_reason"] == "Лимит токенов диалога исчерпан."
+    assert result["answer"]["steps"][-1]["step"] == "session_limit"
 
 
 @pytest.mark.anyio

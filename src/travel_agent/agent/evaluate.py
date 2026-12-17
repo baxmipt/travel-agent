@@ -11,6 +11,7 @@ from travel_agent.agent.runtime import MissingCredentials, open_agent, run_turn
 from travel_agent.agent.schemas import Constraints
 
 ENTITY_FIELDS = ("flight_id", "hotel_id", "tour_id")
+TOKEN_KEYS = ("input_tokens", "output_tokens", "cached_tokens")
 
 
 async def audit_recommendation(state, tools, context):
@@ -71,8 +72,11 @@ async def evaluate(graph, tools, cases, contexts):
             row["latency_ms"] = round((perf_counter() - start) * 1000)
             answer = state["answer"]
             row["answer"] = answer
-            row["intent_parse_failed"] = state["intent_parse_failed"]
-            row["intent"] = state["intent"]
+            row["tokens"] = {key: sum(step.get(key, 0) for step in answer["steps"]) for key in TOKEN_KEYS}
+            row["intent_parse_failed"] = state.get("intent_parse_failed", False)
+            row["intent"] = state.get("intent")
+            if answer["steps"][-1]["step"] == "guard":
+                row["error"] = answer["steps"][-1]["error"]
             row["outcome_match"] = answer["outcome_type"] == row["expected_outcome"]
             row["entity_matches"] = {
                 key: answer.get(key) == value for key, value in row["expected_entities"].items()
@@ -88,7 +92,7 @@ def summarize(rows):
     def ratio(values):
         return {"passed": sum(values), "checked": len(values)}
 
-    answers = [row for row in rows if "answer" in row]
+    answers = [row for row in rows if "answer" in row and "error" not in row]
     audits = [row["audit"] for row in answers if row.get("audit") is not None]
     entity_matches = [row["entity_matches"] for row in answers]
     return {
@@ -102,6 +106,9 @@ def summarize(rows):
         "within_budget": ratio([audit["within_budget"] for audit in audits if audit["within_budget"] is not None]),
         "constraints": ratio([not audit["violations"] for audit in audits]),
         "latency_median_ms": median(row["latency_ms"] for row in answers) if answers else None,
+        "tokens_total": {key: sum(row["tokens"][key] for row in answers) for key in TOKEN_KEYS},
+        "tokens_median": {key: median(row["tokens"][key] for row in answers) if answers else None
+                          for key in TOKEN_KEYS},
     }
 
 
