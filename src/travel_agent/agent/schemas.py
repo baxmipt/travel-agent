@@ -19,6 +19,12 @@ class Constraints:
     quiet_hotel: bool = False
     city_center: bool = False
     min_rating: float = 0.0
+    pool_required: bool = False
+    sauna_required: bool = False
+    air_conditioning_required: bool = False
+    parking_required: bool = False
+    beach_required: bool = False
+    family_room_required: bool = False
 
     def to_dict(self) -> dict:
         return asdict(self)

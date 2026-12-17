@@ -57,7 +57,15 @@ CREATE TABLE hotels (
     breakfast_included   INTEGER NOT NULL CHECK (breakfast_included IN (0, 1)),
     free_cancellation    INTEGER NOT NULL CHECK (free_cancellation IN (0, 1)),
     rating               REAL NOT NULL CHECK (rating BETWEEN 0 AND 10),
-    notes                TEXT NOT NULL
+    notes                TEXT NOT NULL,
+    pool                 INTEGER NOT NULL DEFAULT 0 CHECK (pool IN (0, 1)),
+    sauna                INTEGER NOT NULL DEFAULT 0 CHECK (sauna IN (0, 1)),
+    air_conditioning     INTEGER NOT NULL DEFAULT 0 CHECK (air_conditioning IN (0, 1)),
+    wifi                 INTEGER NOT NULL DEFAULT 1 CHECK (wifi IN (0, 1)),
+    parking              INTEGER NOT NULL DEFAULT 0 CHECK (parking IN (0, 1)),
+    beach                INTEGER NOT NULL DEFAULT 0 CHECK (beach IN (0, 1)),
+    city_center          INTEGER NOT NULL DEFAULT 0 CHECK (city_center IN (0, 1)),
+    family_room          INTEGER NOT NULL DEFAULT 0 CHECK (family_room IN (0, 1))
 );
 
 CREATE TABLE tours (
@@ -107,6 +115,14 @@ SELECT
     h.free_cancellation,
     h.rating,
     h.notes,
+    h.pool,
+    h.sauna,
+    h.air_conditioning,
+    h.wifi,
+    h.parking,
+    h.beach,
+    h.city_center,
+    h.family_room,
     CAST(julianday(g.end_date) - julianday(g.start_date) AS INTEGER) AS nights,
     h.price_per_night_rub * CAST(julianday(g.end_date) - julianday(g.start_date) AS INTEGER) AS hotel_total_rub
 FROM travel_groups AS g
@@ -150,7 +166,16 @@ SELECT
     f.arrival_day_offset,
     h.stars,
     h.breakfast_included,
-    h.free_cancellation
+    h.free_cancellation,
+    h.rating,
+    h.pool,
+    h.sauna,
+    h.air_conditioning,
+    h.wifi,
+    h.parking,
+    h.beach,
+    h.city_center,
+    h.family_room
 FROM travel_groups AS g
 JOIN (SELECT group_id, COUNT(*) AS group_size FROM group_members GROUP BY group_id) AS members
     ON members.group_id = g.group_id

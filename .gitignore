@@ -5,6 +5,7 @@ dist/
 wheels/
 *.egg-info
 .venv
+.venv-ui
 .env
 .env.*
 !.env.example
@@ -12,3 +13,6 @@ wheels/
 *.sqlite
 vendor/qdrant-mcp/
 .runtime/
+.chainlit/
+chainlit.md
+.qwen/
