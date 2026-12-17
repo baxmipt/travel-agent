@@ -34,6 +34,7 @@ from travel_agent.agent.schemas import (
 
 logger = logging.getLogger(__name__)
 BEHAVIOR = "data/documents/05_agent_behavior.md"
+SESSION_TOKEN_LIMIT = 60000
 CONSTRAINT_TERMS = {
     "direct_only": r"прям|пересад|стыков|беспосад",
     "min_stars": r"зв[её]зд|\d\s*\*|категори",
@@ -83,6 +84,7 @@ class AgentState(TypedDict, total=False):
     trip: TripMemory
     answer: dict
     steps: list
+    spent_tokens: int
     intent_parse_failed: bool
 
 
@@ -100,6 +102,17 @@ class Trace:
         })
         self._started = now
         return list(self.steps)
+
+
+def _tokens(*messages) -> dict:
+    usage = [message.usage_metadata for message in messages if getattr(message, "usage_metadata", None)]
+    if not usage:
+        return {}
+    return {
+        "input_tokens": sum(item["input_tokens"] for item in usage),
+        "output_tokens": sum(item["output_tokens"] for item in usage),
+        "cached_tokens": sum((item.get("input_token_details") or {}).get("cache_read", 0) for item in usage),
+    }
 
 
 def _clarify(reason: str, *questions: str) -> AgentAnswer:
@@ -230,6 +243,15 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
     async def parse(state: AgentState) -> dict:
         turn = state["turn"]
         trace = Trace([{"step": "parse", "duration_ms": 0.0}])
+        spent = state.get("spent_tokens", 0)
+        if spent >= SESSION_TOKEN_LIMIT:
+            answer = _escalate()
+            answer.escalation_reason = "Лимит токенов диалога исчерпан."
+            return {
+                "intent": None,
+                "answer": answer.to_dict(),
+                "steps": trace.step("session_limit", spent_tokens=spent),
+            }
         explicit_group = re.search(r"\bG-\d+\b", turn["query"], flags=re.IGNORECASE)
         group_id = turn.get("group_id") or (explicit_group[0].upper() if explicit_group else None)
         trip = state.get("trip")
@@ -240,21 +262,25 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
             "запрос": turn["query"], "группа": group_id, "контекст": context,
         }, ensure_ascii=False)
         parsed = None
+        calls = []
         if intent_model is not None:
             structured = await intent_model.ainvoke([("system", PARSE_PROMPT), ("human", payload)])
             parsed = structured["parsed"]
+            calls.append(structured["raw"])
         if parsed is None:
             message = await model.ainvoke([
                 ("system", f"{PARSE_PROMPT}\n{parser.get_format_instructions()}"), ("human", payload),
             ])
+            calls.append(message)
             try:
                 parsed = parser.invoke(message)
             except OutputParserException:
-                trace.step("parse_failed")
+                trace.step("parse_failed", **_tokens(*calls))
                 return {
                     "trace_id": uuid4().hex,
                     "intent": Intent(missing=["request"]).to_dict(),
                     "steps": trace.steps,
+                    "spent_tokens": spent + sum(_tokens(*calls).values()),
                     "intent_parse_failed": True,
                 }
 
@@ -318,11 +344,13 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
             immutable=parsed.immutable or bool(re.search(r"\b(?:с|по) (?:текущ|действующ)\w* требован", query)),
             tour_requested=tour_requested,
         )
-        trace.step("intent", intent_type=intent.intent_type, group_id=intent.group_id)
+        trace.step("intent", intent_type=intent.intent_type, group_id=intent.group_id,
+                   model_calls=len(calls), **_tokens(*calls))
         return {
             "trace_id": uuid4().hex,
             "intent": intent.to_dict(),
             "steps": trace.steps,
+            "spent_tokens": spent + sum(_tokens(*calls).values()),
             "intent_parse_failed": False,
         }
 
@@ -347,6 +375,7 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
 
     async def knowledge(state: AgentState) -> dict:
         trace = Trace(state.get("steps"))
+        spent = state.get("spent_tokens", 0)
         query = state["turn"]["query"]
         entries = await tools.qdrant_find(query)
         trace.step("qdrant-find", returned=len(entries))
@@ -357,7 +386,8 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
                 ("system", INFO_PROMPT),
                 ("human", json.dumps({"вопрос": query, "выдержки": context}, ensure_ascii=False)),
             ])
-            trace.step("answer")
+            trace.step("answer", **_tokens(response))
+            spent += sum(_tokens(response).values())
             text = response.text or ""
             invented = _ungrounded(text, entries)
             if invented:
@@ -372,7 +402,7 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
                     RuleRef(entry["source"], entry.get("section") or "", entry.get("document_id"))
                     for entry in entries if entry.get("source")
                 ]
-        return {"answer": answer.to_dict(), "steps": trace.steps}
+        return {"answer": answer.to_dict(), "steps": trace.steps, "spent_tokens": spent}
 
     async def plan(state: AgentState) -> dict:
         intent = state["intent"]
