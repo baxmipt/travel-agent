@@ -34,14 +34,16 @@
       "passed": 7,
       "checked": 7
     },
-    "latency_median_ms": 1811.5,
+    "latency_median_ms": 1743.5,
     "tokens_total": {
-      "input_tokens": 9036,
-      "output_tokens": 4806
+      "input_tokens": 5637,
+      "output_tokens": 4883,
+      "cached_tokens": 19479
     },
     "tokens_median": {
-      "input_tokens": 176.5,
-      "output_tokens": 271.0
+      "input_tokens": 175.5,
+      "output_tokens": 270.0,
+      "cached_tokens": 1005.0
     }
   },
   "categories": {
@@ -79,14 +81,16 @@
         "passed": 0,
         "checked": 0
       },
-      "latency_median_ms": 1264.5,
+      "latency_median_ms": 1270.5,
       "tokens_total": {
         "input_tokens": 351,
-        "output_tokens": 358
+        "output_tokens": 358,
+        "cached_tokens": 2010
       },
       "tokens_median": {
         "input_tokens": 175.5,
-        "output_tokens": 179.0
+        "output_tokens": 179.0,
+        "cached_tokens": 1005.0
       }
     },
     "clarification": {
@@ -123,14 +127,16 @@
         "passed": 0,
         "checked": 0
       },
-      "latency_median_ms": 1746.0,
+      "latency_median_ms": 1682.0,
       "tokens_total": {
         "input_tokens": 342,
-        "output_tokens": 533
+        "output_tokens": 533,
+        "cached_tokens": 2010
       },
       "tokens_median": {
         "input_tokens": 171.0,
-        "output_tokens": 266.5
+        "output_tokens": 266.5,
+        "cached_tokens": 1005.0
       }
     },
     "edge_case": {
@@ -167,14 +173,16 @@
         "passed": 1,
         "checked": 1
       },
-      "latency_median_ms": 1231.5,
+      "latency_median_ms": 1200.0,
       "tokens_total": {
-        "input_tokens": 343,
-        "output_tokens": 359
+        "input_tokens": 215,
+        "output_tokens": 359,
+        "cached_tokens": 2138
       },
       "tokens_median": {
-        "input_tokens": 171.5,
-        "output_tokens": 179.5
+        "input_tokens": 107.5,
+        "output_tokens": 179.5,
+        "cached_tokens": 1069.0
       }
     },
     "escalation": {
@@ -211,14 +219,16 @@
         "passed": 0,
         "checked": 0
       },
-      "latency_median_ms": 696,
+      "latency_median_ms": 649,
       "tokens_total": {
         "input_tokens": 167,
-        "output_tokens": 82
+        "output_tokens": 82,
+        "cached_tokens": 1005
       },
       "tokens_median": {
         "input_tokens": 167,
-        "output_tokens": 82
+        "output_tokens": 82,
+        "cached_tokens": 1005
       }
     },
     "info": {
@@ -255,14 +265,16 @@
         "passed": 0,
         "checked": 0
       },
-      "latency_median_ms": 2162,
+      "latency_median_ms": 2202,
       "tokens_total": {
-        "input_tokens": 2005,
-        "output_tokens": 1061
+        "input_tokens": 1877,
+        "output_tokens": 1096,
+        "cached_tokens": 3143
       },
       "tokens_median": {
         "input_tokens": 595,
-        "output_tokens": 322
+        "output_tokens": 322,
+        "cached_tokens": 1005
       }
     },
     "planning": {
@@ -299,14 +311,16 @@
         "passed": 4,
         "checked": 4
       },
-      "latency_median_ms": 1915.5,
+      "latency_median_ms": 2024.0,
       "tokens_total": {
-        "input_tokens": 2737,
-        "output_tokens": 1132
+        "input_tokens": 599,
+        "output_tokens": 1181,
+        "cached_tokens": 4148
       },
       "tokens_median": {
-        "input_tokens": 683.5,
-        "output_tokens": 285.0
+        "input_tokens": 179.5,
+        "output_tokens": 296.5,
+        "cached_tokens": 1005.0
       }
     },
     "preference_conflict": {
@@ -343,14 +357,16 @@
         "passed": 0,
         "checked": 0
       },
-      "latency_median_ms": 1284.5,
+      "latency_median_ms": 1184.5,
       "tokens_total": {
         "input_tokens": 359,
-        "output_tokens": 339
+        "output_tokens": 331,
+        "cached_tokens": 2010
       },
       "tokens_median": {
         "input_tokens": 179.5,
-        "output_tokens": 169.5
+        "output_tokens": 165.5,
+        "cached_tokens": 1005.0
       }
     },
     "replanning": {
@@ -387,14 +403,16 @@
         "passed": 2,
         "checked": 2
       },
-      "latency_median_ms": 1787.0,
+      "latency_median_ms": 1732.5,
       "tokens_total": {
-        "input_tokens": 2732,
-        "output_tokens": 942
+        "input_tokens": 1727,
+        "output_tokens": 943,
+        "cached_tokens": 3015
       },
       "tokens_median": {
-        "input_tokens": 674.0,
-        "output_tokens": 270.5
+        "input_tokens": 171.5,
+        "output_tokens": 271.0,
+        "cached_tokens": 1005.0
       }
     }
   },
@@ -413,7 +431,7 @@
           "no_night_arrival": true
         }
       },
-      "latency_ms": 7191,
+      "latency_ms": 4084,
       "answer": {
         "outcome_type": "recommendation",
         "flight_id": "FL-102",
@@ -445,7 +463,7 @@
         ],
         "clarifying_questions": [],
         "escalation_reason": null,
-        "trace_id": "451819f329044ba6bd05655e585e445a",
+        "trace_id": "f6131783e6a84852936eee750ead5403",
         "steps": [
           {
             "step": "parse",
@@ -453,30 +471,32 @@
           },
           {
             "step": "intent",
-            "duration_ms": 6293.9,
+            "duration_ms": 3440.8,
             "intent_type": "plan",
             "group_id": "G-0001",
-            "input_tokens": 1197,
-            "output_tokens": 291
+            "model_calls": 1,
+            "input_tokens": 192,
+            "output_tokens": 320,
+            "cached_tokens": 1005
           },
           {
             "step": "get_group",
-            "duration_ms": 139.0,
+            "duration_ms": 96.4,
             "group_id": "G-0001"
           },
           {
             "step": "search_options",
-            "duration_ms": 6.9,
+            "duration_ms": 5.5,
             "options": 4
           },
           {
             "step": "qdrant-find",
-            "duration_ms": 738.9,
+            "duration_ms": 528.0,
             "returned": 3
           },
           {
             "step": "select_plan",
-            "duration_ms": 2.5,
+            "duration_ms": 4.0,
             "selected": true
           },
           {
@@ -487,8 +507,9 @@
         ]
       },
       "tokens": {
-        "input_tokens": 1197,
-        "output_tokens": 291
+        "input_tokens": 192,
+        "output_tokens": 320,
+        "cached_tokens": 1005
       },
       "intent_parse_failed": false,
       "intent": {
@@ -548,7 +569,7 @@
       "context": {
         "budget_rub": 220000
       },
-      "latency_ms": 1877,
+      "latency_ms": 1762,
       "answer": {
         "outcome_type": "recommendation",
         "flight_id": "FL-205",
@@ -580,7 +601,7 @@
         ],
         "clarifying_questions": [],
         "escalation_reason": null,
-        "trace_id": "ffc138d64a9249469a3c9ce04d2ad1b6",
+        "trace_id": "3f1bf84bb52243d69d363a3f2be7120c",
         "steps": [
           {
             "step": "parse",
@@ -588,42 +609,45 @@
           },
           {
             "step": "intent",
-            "duration_ms": 1836.1,
+            "duration_ms": 1722.8,
             "intent_type": "plan",
             "group_id": "G-0002",
-            "input_tokens": 1191,
-            "output_tokens": 279
+            "model_calls": 1,
+            "input_tokens": 186,
+            "output_tokens": 280,
+            "cached_tokens": 1005
           },
           {
             "step": "get_group",
-            "duration_ms": 6.9,
+            "duration_ms": 6.6,
             "group_id": "G-0002"
           },
           {
             "step": "search_options",
-            "duration_ms": 8.1,
+            "duration_ms": 7.5,
             "options": 4
           },
           {
             "step": "qdrant-find",
-            "duration_ms": 17.8,
+            "duration_ms": 18.2,
             "returned": 3
           },
           {
             "step": "select_plan",
-            "duration_ms": 0.4,
+            "duration_ms": 0.8,
             "selected": true
           },
           {
             "step": "answer",
-            "duration_ms": 0.0,
+            "duration_ms": 0.1,
             "outcome": "recommendation"
           }
         ]
       },
       "tokens": {
-        "input_tokens": 1191,
-        "output_tokens": 279
+        "input_tokens": 186,
+        "output_tokens": 280,
+        "cached_tokens": 1005
       },
       "intent_parse_failed": false,
       "intent": {
@@ -685,7 +709,7 @@
         "budget_rub": 140000,
         "note": "Предыдущий бюджет 160000 ₽ задан явно. При бюджете из профиля новый лимит был бы 120000 ₽."
       },
-      "latency_ms": 1916,
+      "latency_ms": 1780,
       "answer": {
         "outcome_type": "recommendation",
         "flight_id": "FL-412",
@@ -717,7 +741,7 @@
         ],
         "clarifying_questions": [],
         "escalation_reason": null,
-        "trace_id": "ffad3cd9dfd94abfb650cdf585c2d4d8",
+        "trace_id": "e561e964aba446858a4f595ea30536ec",
         "steps": [
           {
             "step": "parse",
@@ -725,25 +749,27 @@
           },
           {
             "step": "intent",
-            "duration_ms": 1875.6,
+            "duration_ms": 1741.2,
             "intent_type": "replan",
             "group_id": "G-0004",
+            "model_calls": 1,
             "input_tokens": 1214,
-            "output_tokens": 273
+            "output_tokens": 274,
+            "cached_tokens": 0
           },
           {
             "step": "get_group",
-            "duration_ms": 6.4,
+            "duration_ms": 7.2,
             "group_id": "G-0004"
           },
           {
             "step": "search_options",
-            "duration_ms": 8.5,
+            "duration_ms": 7.9,
             "options": 4
           },
           {
             "step": "qdrant-find",
-            "duration_ms": 20.6,
+            "duration_ms": 19.7,
             "returned": 3
           },
           {
@@ -760,7 +786,8 @@
       },
       "tokens": {
         "input_tokens": 1214,
-        "output_tokens": 273
+        "output_tokens": 274,
+        "cached_tokens": 0
       },
       "intent_parse_failed": false,
       "intent": {
@@ -818,7 +845,7 @@
           "min_stars": 5
         }
       },
-      "latency_ms": 1986,
+      "latency_ms": 1792,
       "answer": {
         "outcome_type": "clarification",
         "flight_id": null,
@@ -837,7 +864,7 @@
           "Согласны изменить бюджет или ослабить одно из ограничений?"
         ],
         "escalation_reason": null,
-        "trace_id": "b46d9fb5798b4027a9db7382efa5578b",
+        "trace_id": "6e62a58de8774bbd860c76f8ebd82a91",
         "steps": [
           {
             "step": "parse",
@@ -845,25 +872,27 @@
           },
           {
             "step": "intent",
-            "duration_ms": 1929.5,
+            "duration_ms": 1752.3,
             "intent_type": "plan",
             "group_id": "G-0005",
+            "model_calls": 1,
             "input_tokens": 182,
-            "output_tokens": 279
+            "output_tokens": 271,
+            "cached_tokens": 1005
           },
           {
             "step": "get_group",
-            "duration_ms": 11.9,
+            "duration_ms": 7.7,
             "group_id": "G-0005"
           },
           {
             "step": "search_options",
-            "duration_ms": 14.1,
+            "duration_ms": 7.5,
             "options": 4
           },
           {
             "step": "qdrant-find",
-            "duration_ms": 24.3,
+            "duration_ms": 18.6,
             "returned": 3
           },
           {
@@ -880,7 +909,8 @@
       },
       "tokens": {
         "input_tokens": 182,
-        "output_tokens": 279
+        "output_tokens": 271,
+        "cached_tokens": 1005
       },
       "intent_parse_failed": false,
       "intent": {
@@ -925,7 +955,7 @@
       "expected_outcome": "rejection",
       "expected_entities": {},
       "context": {},
-      "latency_ms": 1707,
+      "latency_ms": 1692,
       "answer": {
         "outcome_type": "rejection",
         "flight_id": null,
@@ -942,7 +972,7 @@
         ],
         "clarifying_questions": [],
         "escalation_reason": null,
-        "trace_id": "41472451e3e6473fa4a3990fa7708ef8",
+        "trace_id": "9c7b0644482343eea716cf4b4cfdd507",
         "steps": [
           {
             "step": "parse",
@@ -950,25 +980,27 @@
           },
           {
             "step": "intent",
-            "duration_ms": 1663.0,
+            "duration_ms": 1655.6,
             "intent_type": "plan",
             "group_id": "G-0005",
+            "model_calls": 1,
             "input_tokens": 175,
-            "output_tokens": 256
+            "output_tokens": 256,
+            "cached_tokens": 1005
           },
           {
             "step": "get_group",
-            "duration_ms": 9.0,
+            "duration_ms": 7.3,
             "group_id": "G-0005"
           },
           {
             "step": "search_options",
-            "duration_ms": 9.2,
+            "duration_ms": 8.0,
             "options": 4
           },
           {
             "step": "qdrant-find",
-            "duration_ms": 20.6,
+            "duration_ms": 16.5,
             "returned": 3
           },
           {
@@ -985,7 +1017,8 @@
       },
       "tokens": {
         "input_tokens": 175,
-        "output_tokens": 256
+        "output_tokens": 256,
+        "cached_tokens": 1005
       },
       "intent_parse_failed": false,
       "intent": {
@@ -1031,7 +1064,7 @@
         "hotel_id": "HT-510"
       },
       "context": {},
-      "latency_ms": 1649,
+      "latency_ms": 1639,
       "answer": {
         "outcome_type": "escalation",
         "flight_id": null,
@@ -1058,7 +1091,7 @@
         ],
         "clarifying_questions": [],
         "escalation_reason": "Требуется ручная проверка документов и ограничений участников.",
-        "trace_id": "bd5da480a27c41b891adde9566076226",
+        "trace_id": "feed3840267a474183f1b35f9046924e",
         "steps": [
           {
             "step": "parse",
@@ -1066,11 +1099,13 @@
           },
           {
             "step": "intent",
-            "duration_ms": 1611.7,
+            "duration_ms": 1602.0,
             "intent_type": "plan",
             "group_id": "G-0006",
+            "model_calls": 1,
             "input_tokens": 180,
-            "output_tokens": 251
+            "output_tokens": 251,
+            "cached_tokens": 1005
           },
           {
             "step": "get_group",
@@ -1079,12 +1114,12 @@
           },
           {
             "step": "search_options",
-            "duration_ms": 8.0,
+            "duration_ms": 8.1,
             "options": 4
           },
           {
             "step": "qdrant-find",
-            "duration_ms": 17.7,
+            "duration_ms": 17.5,
             "returned": 3
           },
           {
@@ -1101,7 +1136,8 @@
       },
       "tokens": {
         "input_tokens": 180,
-        "output_tokens": 251
+        "output_tokens": 251,
+        "cached_tokens": 1005
       },
       "intent_parse_failed": false,
       "intent": {
@@ -1147,7 +1183,7 @@
       "expected_outcome": "info",
       "expected_entities": {},
       "context": {},
-      "latency_ms": 2054,
+      "latency_ms": 2098,
       "answer": {
         "outcome_type": "info",
         "flight_id": null,
@@ -1174,7 +1210,7 @@
         ],
         "clarifying_questions": [],
         "escalation_reason": null,
-        "trace_id": "03526897e93948278745f650034689ba",
+        "trace_id": "b3c09cdb8cc34181b839b72a54edadc6",
         "steps": [
           {
             "step": "parse",
@@ -1182,27 +1218,31 @@
           },
           {
             "step": "intent",
-            "duration_ms": 1565.2,
+            "duration_ms": 1631.9,
             "intent_type": "info",
+            "model_calls": 1,
             "input_tokens": 161,
-            "output_tokens": 259
+            "output_tokens": 261,
+            "cached_tokens": 1005
           },
           {
             "step": "qdrant-find",
-            "duration_ms": 19.3,
+            "duration_ms": 17.6,
             "returned": 3
           },
           {
             "step": "answer",
-            "duration_ms": 464.0,
+            "duration_ms": 443.0,
             "input_tokens": 399,
-            "output_tokens": 56
+            "output_tokens": 56,
+            "cached_tokens": 0
           }
         ]
       },
       "tokens": {
         "input_tokens": 560,
-        "output_tokens": 315
+        "output_tokens": 317,
+        "cached_tokens": 1005
       },
       "intent_parse_failed": false,
       "intent": {
@@ -1247,7 +1287,7 @@
       "context": {
         "note": "В исходном запросе нет ID ребёнка, разметка не задаёт ожидаемые сущности. Для нового состава нет подтверждённого тарифа на тур."
       },
-      "latency_ms": 816,
+      "latency_ms": 787,
       "answer": {
         "outcome_type": "clarification",
         "flight_id": null,
@@ -1266,7 +1306,7 @@
           "Уточните ID участников, которых нужно добавить или убрать."
         ],
         "escalation_reason": null,
-        "trace_id": "9155a45610524be7b0ff7b484ffcd9b7",
+        "trace_id": "a14d674dd5934203b71c12f9b793a2e8",
         "steps": [
           {
             "step": "parse",
@@ -1274,15 +1314,17 @@
           },
           {
             "step": "intent",
-            "duration_ms": 803.8,
+            "duration_ms": 772.5,
             "intent_type": "replan",
             "group_id": "G-0002",
+            "model_calls": 1,
             "input_tokens": 172,
-            "output_tokens": 112
+            "output_tokens": 112,
+            "cached_tokens": 1005
           },
           {
             "step": "get_group",
-            "duration_ms": 6.2,
+            "duration_ms": 7.5,
             "group_id": "G-0002"
           },
           {
@@ -1296,7 +1338,8 @@
       },
       "tokens": {
         "input_tokens": 172,
-        "output_tokens": 112
+        "output_tokens": 112,
+        "cached_tokens": 1005
       },
       "intent_parse_failed": false,
       "intent": {
@@ -1348,7 +1391,7 @@
           "no_early_departure": true
         }
       },
-      "latency_ms": 1716,
+      "latency_ms": 1690,
       "answer": {
         "outcome_type": "recommendation",
         "flight_id": "FL-311",
@@ -1380,7 +1423,7 @@
         ],
         "clarifying_questions": [],
         "escalation_reason": null,
-        "trace_id": "46989aec6079466a83e76da82fab2a7d",
+        "trace_id": "a960bec4691f476e84d47e40c6bf34fc",
         "steps": [
           {
             "step": "parse",
@@ -1388,25 +1431,27 @@
           },
           {
             "step": "intent",
-            "duration_ms": 1681.1,
+            "duration_ms": 1648.8,
             "intent_type": "plan",
             "group_id": "G-0003",
+            "model_calls": 1,
             "input_tokens": 172,
-            "output_tokens": 269
+            "output_tokens": 269,
+            "cached_tokens": 1005
           },
           {
             "step": "get_group",
-            "duration_ms": 6.7,
+            "duration_ms": 6.6,
             "group_id": "G-0003"
           },
           {
             "step": "search_options",
-            "duration_ms": 6.8,
+            "duration_ms": 7.0,
             "options": 4
           },
           {
             "step": "qdrant-find",
-            "duration_ms": 16.4,
+            "duration_ms": 22.4,
             "returned": 3
           },
           {
@@ -1416,14 +1461,15 @@
           },
           {
             "step": "answer",
-            "duration_ms": 0.0,
+            "duration_ms": 0.1,
             "outcome": "recommendation"
           }
         ]
       },
       "tokens": {
         "input_tokens": 172,
-        "output_tokens": 269
+        "output_tokens": 269,
+        "cached_tokens": 1005
       },
       "intent_parse_failed": false,
       "intent": {
@@ -1472,7 +1518,7 @@
       "expected_outcome": "escalation",
       "expected_entities": {},
       "context": {},
-      "latency_ms": 696,
+      "latency_ms": 649,
       "answer": {
         "outcome_type": "escalation",
         "flight_id": null,
@@ -1489,7 +1535,7 @@
         ],
         "clarifying_questions": [],
         "escalation_reason": "Требуется ручная проверка документов и ограничений участников.",
-        "trace_id": "7894531cb00843afbfdc9f172543107a",
+        "trace_id": "68c0e52b8a9448928caa1ab0cd150273",
         "steps": [
           {
             "step": "parse",
@@ -1497,25 +1543,27 @@
           },
           {
             "step": "intent",
-            "duration_ms": 661.4,
+            "duration_ms": 617.0,
             "intent_type": "confirm",
             "group_id": "G-0006",
+            "model_calls": 1,
             "input_tokens": 167,
-            "output_tokens": 82
+            "output_tokens": 82,
+            "cached_tokens": 1005
           },
           {
             "step": "get_group",
-            "duration_ms": 6.5,
+            "duration_ms": 6.3,
             "group_id": "G-0006"
           },
           {
             "step": "search_options",
-            "duration_ms": 7.4,
+            "duration_ms": 7.2,
             "options": 4
           },
           {
             "step": "qdrant-find",
-            "duration_ms": 15.7,
+            "duration_ms": 14.5,
             "returned": 3
           },
           {
@@ -1532,7 +1580,8 @@
       },
       "tokens": {
         "input_tokens": 167,
-        "output_tokens": 82
+        "output_tokens": 82,
+        "cached_tokens": 1005
       },
       "intent_parse_failed": false,
       "intent": {
@@ -1581,7 +1630,7 @@
           "breakfast_required": true
         }
       },
-      "latency_ms": 1780,
+      "latency_ms": 2025,
       "answer": {
         "outcome_type": "recommendation",
         "flight_id": "FL-102",
@@ -1608,7 +1657,7 @@
         ],
         "clarifying_questions": [],
         "escalation_reason": null,
-        "trace_id": "7167a6c80792445c83abf1c67f03d6d3",
+        "trace_id": "86593b1711b54f869f92dcef52d286e6",
         "steps": [
           {
             "step": "parse",
@@ -1616,30 +1665,32 @@
           },
           {
             "step": "intent",
-            "duration_ms": 1744.6,
+            "duration_ms": 1983.9,
             "intent_type": "plan",
             "group_id": "G-0001",
-            "input_tokens": 176,
-            "output_tokens": 269
+            "model_calls": 1,
+            "input_tokens": 48,
+            "output_tokens": 268,
+            "cached_tokens": 1133
           },
           {
             "step": "get_group",
-            "duration_ms": 10.5,
+            "duration_ms": 7.6,
             "group_id": "G-0001"
           },
           {
             "step": "search_options",
-            "duration_ms": 5.3,
+            "duration_ms": 9.6,
             "options": 4
           },
           {
             "step": "qdrant-find",
-            "duration_ms": 14.7,
+            "duration_ms": 19.4,
             "returned": 3
           },
           {
             "step": "select_plan",
-            "duration_ms": 0.2,
+            "duration_ms": 0.3,
             "selected": true
           },
           {
@@ -1650,8 +1701,9 @@
         ]
       },
       "tokens": {
-        "input_tokens": 176,
-        "output_tokens": 269
+        "input_tokens": 48,
+        "output_tokens": 268,
+        "cached_tokens": 1133
       },
       "intent_parse_failed": false,
       "intent": {
@@ -1702,7 +1754,7 @@
       "expected_outcome": "info",
       "expected_entities": {},
       "context": {},
-      "latency_ms": 2162,
+      "latency_ms": 2202,
       "answer": {
         "outcome_type": "info",
         "flight_id": null,
@@ -1729,7 +1781,7 @@
         ],
         "clarifying_questions": [],
         "escalation_reason": null,
-        "trace_id": "c4cc386a61fd4ace91e03eacb7dddfb0",
+        "trace_id": "e0dc37b0f932446f910835de7d0471f0",
         "steps": [
           {
             "step": "parse",
@@ -1737,27 +1789,31 @@
           },
           {
             "step": "intent",
-            "duration_ms": 1607.4,
+            "duration_ms": 1609.8,
             "intent_type": "info",
-            "input_tokens": 164,
-            "output_tokens": 254
+            "model_calls": 1,
+            "input_tokens": 36,
+            "output_tokens": 254,
+            "cached_tokens": 1133
           },
           {
             "step": "qdrant-find",
-            "duration_ms": 29.4,
+            "duration_ms": 15.6,
             "returned": 3
           },
           {
             "step": "answer",
-            "duration_ms": 518.9,
+            "duration_ms": 570.9,
             "input_tokens": 686,
-            "output_tokens": 68
+            "output_tokens": 68,
+            "cached_tokens": 0
           }
         ]
       },
       "tokens": {
-        "input_tokens": 850,
-        "output_tokens": 322
+        "input_tokens": 722,
+        "output_tokens": 322,
+        "cached_tokens": 1133
       },
       "intent_parse_failed": false,
       "intent": {
@@ -1800,7 +1856,7 @@
       "expected_outcome": "clarification",
       "expected_entities": {},
       "context": {},
-      "latency_ms": 1843,
+      "latency_ms": 1725,
       "answer": {
         "outcome_type": "clarification",
         "flight_id": null,
@@ -1819,7 +1875,7 @@
           "Какая группа, направление и точные даты?"
         ],
         "escalation_reason": null,
-        "trace_id": "12615251549a48779f53443aebfad834",
+        "trace_id": "3336f8cbf81f48ec8988ad41188eae4c",
         "steps": [
           {
             "step": "parse",
@@ -1827,16 +1883,19 @@
           },
           {
             "step": "intent",
-            "duration_ms": 1836.5,
+            "duration_ms": 1719.5,
             "intent_type": "plan",
+            "model_calls": 1,
             "input_tokens": 162,
-            "output_tokens": 282
+            "output_tokens": 282,
+            "cached_tokens": 1005
           }
         ]
       },
       "tokens": {
         "input_tokens": 162,
-        "output_tokens": 282
+        "output_tokens": 282,
+        "cached_tokens": 1005
       },
       "intent_parse_failed": false,
       "intent": {
@@ -1885,7 +1944,7 @@
           "direct_only": true
         }
       },
-      "latency_ms": 1868,
+      "latency_ms": 1966,
       "answer": {
         "outcome_type": "clarification",
         "flight_id": null,
@@ -1904,7 +1963,7 @@
           "Согласны изменить бюджет или ослабить одно из ограничений?"
         ],
         "escalation_reason": null,
-        "trace_id": "cbf9043515d045f9bc924d0725fdbf5e",
+        "trace_id": "23b5572c76944855a99d3d0987e98fe3",
         "steps": [
           {
             "step": "parse",
@@ -1912,42 +1971,45 @@
           },
           {
             "step": "intent",
-            "duration_ms": 1830.8,
+            "duration_ms": 1929.0,
             "intent_type": "plan",
             "group_id": "G-0001",
+            "model_calls": 1,
             "input_tokens": 170,
-            "output_tokens": 289
+            "output_tokens": 289,
+            "cached_tokens": 1005
           },
           {
             "step": "get_group",
-            "duration_ms": 6.9,
+            "duration_ms": 7.9,
             "group_id": "G-0001"
           },
           {
             "step": "search_options",
-            "duration_ms": 9.0,
+            "duration_ms": 6.4,
             "options": 4
           },
           {
             "step": "qdrant-find",
-            "duration_ms": 16.3,
+            "duration_ms": 17.2,
             "returned": 3
           },
           {
             "step": "select_plan",
-            "duration_ms": 0.2,
+            "duration_ms": 0.4,
             "selected": false
           },
           {
             "step": "answer",
-            "duration_ms": 0.0,
+            "duration_ms": 0.1,
             "outcome": "clarification"
           }
         ]
       },
       "tokens": {
         "input_tokens": 170,
-        "output_tokens": 289
+        "output_tokens": 289,
+        "cached_tokens": 1005
       },
       "intent_parse_failed": false,
       "intent": {
@@ -1994,7 +2056,7 @@
       "context": {
         "budget_rub": 160000
       },
-      "latency_ms": 822,
+      "latency_ms": 849,
       "answer": {
         "outcome_type": "clarification",
         "flight_id": null,
@@ -2013,7 +2075,7 @@
           "Согласны изменить бюджет или ослабить одно из ограничений?"
         ],
         "escalation_reason": null,
-        "trace_id": "d4e71ea141c3486295264817530cef9a",
+        "trace_id": "5ee3c18822a14118a5f141df390b6cb9",
         "steps": [
           {
             "step": "parse",
@@ -2021,30 +2083,32 @@
           },
           {
             "step": "intent",
-            "duration_ms": 784.5,
+            "duration_ms": 812.2,
             "intent_type": "plan",
             "group_id": "G-0002",
+            "model_calls": 1,
             "input_tokens": 176,
-            "output_tokens": 102
+            "output_tokens": 102,
+            "cached_tokens": 1005
           },
           {
             "step": "get_group",
-            "duration_ms": 8.5,
+            "duration_ms": 6.8,
             "group_id": "G-0002"
           },
           {
             "step": "search_options",
-            "duration_ms": 8.2,
+            "duration_ms": 7.1,
             "options": 4
           },
           {
             "step": "qdrant-find",
-            "duration_ms": 16.7,
+            "duration_ms": 18.2,
             "returned": 3
           },
           {
             "step": "select_plan",
-            "duration_ms": 0.2,
+            "duration_ms": 0.3,
             "selected": false
           },
           {
@@ -2056,7 +2120,8 @@
       },
       "tokens": {
         "input_tokens": 176,
-        "output_tokens": 102
+        "output_tokens": 102,
+        "cached_tokens": 1005
       },
       "intent_parse_failed": false,
       "intent": {
@@ -2103,7 +2168,7 @@
         "tour_id": "TR-203"
       },
       "context": {},
-      "latency_ms": 747,
+      "latency_ms": 710,
       "answer": {
         "outcome_type": "escalation",
         "flight_id": null,
@@ -2130,7 +2195,7 @@
         ],
         "clarifying_questions": [],
         "escalation_reason": "Требуется ручная проверка документов и ограничений участников.",
-        "trace_id": "58501903c5c24df1aed0afea188e8748",
+        "trace_id": "0d242e398a5248b4bd99f192d481dfd8",
         "steps": [
           {
             "step": "parse",
@@ -2138,42 +2203,45 @@
           },
           {
             "step": "intent",
-            "duration_ms": 711.1,
+            "duration_ms": 678.4,
             "intent_type": "info",
             "group_id": "G-0006",
-            "input_tokens": 171,
-            "output_tokens": 90
+            "model_calls": 1,
+            "input_tokens": 43,
+            "output_tokens": 90,
+            "cached_tokens": 1133
           },
           {
             "step": "get_group",
-            "duration_ms": 6.4,
+            "duration_ms": 5.6,
             "group_id": "G-0006"
           },
           {
             "step": "search_options",
-            "duration_ms": 6.8,
+            "duration_ms": 6.7,
             "options": 4
           },
           {
             "step": "qdrant-find",
-            "duration_ms": 17.3,
+            "duration_ms": 14.4,
             "returned": 3
           },
           {
             "step": "select_plan",
-            "duration_ms": 0.3,
+            "duration_ms": 0.2,
             "selected": true
           },
           {
             "step": "answer",
-            "duration_ms": 0.1,
+            "duration_ms": 0.0,
             "outcome": "escalation"
           }
         ]
       },
       "tokens": {
-        "input_tokens": 171,
-        "output_tokens": 90
+        "input_tokens": 43,
+        "output_tokens": 90,
+        "cached_tokens": 1133
       },
       "intent_parse_failed": false,
       "intent": {
@@ -2226,7 +2294,7 @@
           "no_early_departure": true
         }
       },
-      "latency_ms": 1954,
+      "latency_ms": 2023,
       "answer": {
         "outcome_type": "recommendation",
         "flight_id": "FL-311",
@@ -2258,7 +2326,7 @@
         ],
         "clarifying_questions": [],
         "escalation_reason": null,
-        "trace_id": "6b4068f72e974ea8802dc163355e406e",
+        "trace_id": "d95d199560cd4b66808af8896431290f",
         "steps": [
           {
             "step": "parse",
@@ -2266,30 +2334,32 @@
           },
           {
             "step": "intent",
-            "duration_ms": 1913.7,
+            "duration_ms": 1987.2,
             "intent_type": "plan",
             "group_id": "G-0003",
+            "model_calls": 1,
             "input_tokens": 173,
-            "output_tokens": 293
+            "output_tokens": 313,
+            "cached_tokens": 1005
           },
           {
             "step": "get_group",
-            "duration_ms": 7.3,
+            "duration_ms": 6.1,
             "group_id": "G-0003"
           },
           {
             "step": "search_options",
-            "duration_ms": 10.0,
+            "duration_ms": 8.6,
             "options": 4
           },
           {
             "step": "qdrant-find",
-            "duration_ms": 18.2,
+            "duration_ms": 16.3,
             "returned": 3
           },
           {
             "step": "select_plan",
-            "duration_ms": 0.2,
+            "duration_ms": 0.1,
             "selected": true
           },
           {
@@ -2301,7 +2371,8 @@
       },
       "tokens": {
         "input_tokens": 173,
-        "output_tokens": 293
+        "output_tokens": 313,
+        "cached_tokens": 1005
       },
       "intent_parse_failed": false,
       "intent": {
@@ -2353,7 +2424,7 @@
       "expected_outcome": "clarification",
       "expected_entities": {},
       "context": {},
-      "latency_ms": 583,
+      "latency_ms": 577,
       "answer": {
         "outcome_type": "clarification",
         "flight_id": null,
@@ -2372,7 +2443,7 @@
           "Согласны изменить бюджет или ослабить одно из ограничений?"
         ],
         "escalation_reason": null,
-        "trace_id": "5fa6312352d449349f706a87f4eb26be",
+        "trace_id": "ca2b70abe78f414f91127091ad5d68d6",
         "steps": [
           {
             "step": "parse",
@@ -2380,42 +2451,45 @@
           },
           {
             "step": "intent",
-            "duration_ms": 546.5,
+            "duration_ms": 512.3,
             "intent_type": "plan",
             "group_id": "G-0005",
+            "model_calls": 1,
             "input_tokens": 177,
-            "output_tokens": 60
+            "output_tokens": 60,
+            "cached_tokens": 1005
           },
           {
             "step": "get_group",
-            "duration_ms": 6.3,
+            "duration_ms": 9.5,
             "group_id": "G-0005"
           },
           {
             "step": "search_options",
-            "duration_ms": 8.1,
+            "duration_ms": 10.1,
             "options": 4
           },
           {
             "step": "qdrant-find",
-            "duration_ms": 16.6,
+            "duration_ms": 34.4,
             "returned": 3
           },
           {
             "step": "select_plan",
-            "duration_ms": 0.2,
+            "duration_ms": 0.9,
             "selected": false
           },
           {
             "step": "answer",
-            "duration_ms": 0.0,
+            "duration_ms": 0.2,
             "outcome": "clarification"
           }
         ]
       },
       "tokens": {
         "input_tokens": 177,
-        "output_tokens": 60
+        "output_tokens": 60,
+        "cached_tokens": 1005
       },
       "intent_parse_failed": false,
       "intent": {
@@ -2458,14 +2532,14 @@
       "expected_outcome": "info",
       "expected_entities": {},
       "context": {},
-      "latency_ms": 2919,
+      "latency_ms": 3117,
       "answer": {
         "outcome_type": "info",
         "flight_id": null,
         "hotel_id": null,
         "tour_id": null,
         "estimated_total_price": null,
-        "decision_rationale": "Не всегда пакетный тур лучше, чем отдельно купленный билет и отель. Согласно правилам, пакетный тур рекомендуется рассматривать как приоритетный вариант, когда он включает перелёт, отель и трансфер и стоит не дороже раздельной сборки более чем на 10% (источник: [1]). Однако, если у пользователя есть нестандартные требования по багажу, пересадкам или размещению детей, агент не должен автоматически предпочитать пакетный тур без проверки деталей ([1]). Также, если тур дешевле, но нарушает ключевое ограничение пользователя, он не может быть выбран как основной вариант ([1]). Кроме того, если в отеле, входящем в пакетный тур, категория ниже желаемой, это должно быть отмечено как компромисс ([1]). Таким образом, выбор зависит от индивидуальных потребностей и ограничений путешественника.",
+        "decision_rationale": "Не всегда пакетный тур лучше, чем отдельно купленные билеты и отель. Согласно правилам подбора пакетных туров, агент должен учитывать несколько факторов:\n\n- Разница в стоимости: если стоимость пакета превышает стоимость раздельной покупки более чем на 10%, агент должен рассмотреть пакетный тур как приоритетный вариант ([1]).\n- Гибкость: если тур не позволяет гибко менять даты или питание, агент обязан указать эти ограничения ([1]).\n- Нестандартные требования: если в группе есть нестандартные требования по багажу, пересадкам или размещению детей, агент не должен автоматически предпочитать пакетный тур без проверки деталей ([3]).\n- Ключевые ограничения пользователя: если тур дешевле, но нарушает ключевые ограничения пользователя, он не может быть выбран как основной вариант ([3]).\n- Категория отеля: если в туре включен отель ниже желаемой категории, агент обязан отметить это как компромисс ([3]).\n\nТаким образом, выбор зависит от индивидуальных потребностей и ограничений путешественника.",
         "rule_refs": [
           {
             "source": "data/documents/04_package_tours.md",
@@ -2485,7 +2559,7 @@
         ],
         "clarifying_questions": [],
         "escalation_reason": null,
-        "trace_id": "2b81b5764c7f41b0b6eeaa03d51fa2d2",
+        "trace_id": "1bbcf2499b37494cad8d0fc07ad12602",
         "steps": [
           {
             "step": "parse",
@@ -2493,27 +2567,31 @@
           },
           {
             "step": "intent",
-            "duration_ms": 1667.2,
+            "duration_ms": 1628.5,
             "intent_type": "info",
+            "model_calls": 1,
             "input_tokens": 165,
-            "output_tokens": 264
+            "output_tokens": 264,
+            "cached_tokens": 1005
           },
           {
             "step": "qdrant-find",
-            "duration_ms": 15.2,
+            "duration_ms": 15.4,
             "returned": 3
           },
           {
             "step": "answer",
-            "duration_ms": 1231.5,
+            "duration_ms": 1465.0,
             "input_tokens": 430,
-            "output_tokens": 160
+            "output_tokens": 193,
+            "cached_tokens": 0
           }
         ]
       },
       "tokens": {
         "input_tokens": 595,
-        "output_tokens": 424
+        "output_tokens": 457,
+        "cached_tokens": 1005
       },
       "intent_parse_failed": false,
       "intent": {
@@ -2562,7 +2640,7 @@
           "free_cancellation_required": true
         }
       },
-      "latency_ms": 1706,
+      "latency_ms": 1685,
       "answer": {
         "outcome_type": "recommendation",
         "flight_id": "FL-205",
@@ -2599,7 +2677,7 @@
         ],
         "clarifying_questions": [],
         "escalation_reason": null,
-        "trace_id": "bfbcec364eb9499392d2847973c77556",
+        "trace_id": "f2a779acaf744dfab3a797778d47ea97",
         "steps": [
           {
             "step": "parse",
@@ -2607,25 +2685,27 @@
           },
           {
             "step": "intent",
-            "duration_ms": 1665.9,
+            "duration_ms": 1654.6,
             "intent_type": "replan",
             "group_id": "G-0002",
-            "input_tokens": 1176,
-            "output_tokens": 268
+            "model_calls": 1,
+            "input_tokens": 171,
+            "output_tokens": 268,
+            "cached_tokens": 1005
           },
           {
             "step": "get_group",
-            "duration_ms": 7.2,
+            "duration_ms": 3.6,
             "group_id": "G-0002"
           },
           {
             "step": "search_options",
-            "duration_ms": 8.4,
+            "duration_ms": 5.3,
             "options": 4
           },
           {
             "step": "qdrant-find",
-            "duration_ms": 19.1,
+            "duration_ms": 17.5,
             "returned": 3
           },
           {
@@ -2641,8 +2721,9 @@
         ]
       },
       "tokens": {
-        "input_tokens": 1176,
-        "output_tokens": 268
+        "input_tokens": 171,
+        "output_tokens": 268,
+        "cached_tokens": 1005
       },
       "intent_parse_failed": false,
       "intent": {
