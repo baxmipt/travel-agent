@@ -1,0 +1,2689 @@
+{
+  "model": "GigaChat-2",
+  "total": {
+    "cases": 20,
+    "errors": 0,
+    "intent_parse_failures": 0,
+    "outcome": {
+      "passed": 20,
+      "checked": 20
+    },
+    "entities_exact": {
+      "passed": 8,
+      "checked": 9
+    },
+    "entities": {
+      "flight_id": {
+        "passed": 5,
+        "checked": 6
+      },
+      "hotel_id": {
+        "passed": 6,
+        "checked": 7
+      },
+      "tour_id": {
+        "passed": 2,
+        "checked": 2
+      }
+    },
+    "within_budget": {
+      "passed": 7,
+      "checked": 7
+    },
+    "constraints": {
+      "passed": 7,
+      "checked": 7
+    },
+    "latency_median_ms": 1811.5,
+    "tokens_total": {
+      "input_tokens": 9036,
+      "output_tokens": 4806
+    },
+    "tokens_median": {
+      "input_tokens": 176.5,
+      "output_tokens": 271.0
+    }
+  },
+  "categories": {
+    "budget_limit": {
+      "cases": 2,
+      "errors": 0,
+      "intent_parse_failures": 0,
+      "outcome": {
+        "passed": 2,
+        "checked": 2
+      },
+      "entities_exact": {
+        "passed": 0,
+        "checked": 0
+      },
+      "entities": {
+        "flight_id": {
+          "passed": 0,
+          "checked": 0
+        },
+        "hotel_id": {
+          "passed": 0,
+          "checked": 0
+        },
+        "tour_id": {
+          "passed": 0,
+          "checked": 0
+        }
+      },
+      "within_budget": {
+        "passed": 0,
+        "checked": 0
+      },
+      "constraints": {
+        "passed": 0,
+        "checked": 0
+      },
+      "latency_median_ms": 1264.5,
+      "tokens_total": {
+        "input_tokens": 351,
+        "output_tokens": 358
+      },
+      "tokens_median": {
+        "input_tokens": 175.5,
+        "output_tokens": 179.0
+      }
+    },
+    "clarification": {
+      "cases": 2,
+      "errors": 0,
+      "intent_parse_failures": 0,
+      "outcome": {
+        "passed": 2,
+        "checked": 2
+      },
+      "entities_exact": {
+        "passed": 0,
+        "checked": 1
+      },
+      "entities": {
+        "flight_id": {
+          "passed": 0,
+          "checked": 1
+        },
+        "hotel_id": {
+          "passed": 0,
+          "checked": 1
+        },
+        "tour_id": {
+          "passed": 0,
+          "checked": 0
+        }
+      },
+      "within_budget": {
+        "passed": 0,
+        "checked": 0
+      },
+      "constraints": {
+        "passed": 0,
+        "checked": 0
+      },
+      "latency_median_ms": 1746.0,
+      "tokens_total": {
+        "input_tokens": 342,
+        "output_tokens": 533
+      },
+      "tokens_median": {
+        "input_tokens": 171.0,
+        "output_tokens": 266.5
+      }
+    },
+    "edge_case": {
+      "cases": 2,
+      "errors": 0,
+      "intent_parse_failures": 0,
+      "outcome": {
+        "passed": 2,
+        "checked": 2
+      },
+      "entities_exact": {
+        "passed": 2,
+        "checked": 2
+      },
+      "entities": {
+        "flight_id": {
+          "passed": 1,
+          "checked": 1
+        },
+        "hotel_id": {
+          "passed": 0,
+          "checked": 0
+        },
+        "tour_id": {
+          "passed": 1,
+          "checked": 1
+        }
+      },
+      "within_budget": {
+        "passed": 1,
+        "checked": 1
+      },
+      "constraints": {
+        "passed": 1,
+        "checked": 1
+      },
+      "latency_median_ms": 1231.5,
+      "tokens_total": {
+        "input_tokens": 343,
+        "output_tokens": 359
+      },
+      "tokens_median": {
+        "input_tokens": 171.5,
+        "output_tokens": 179.5
+      }
+    },
+    "escalation": {
+      "cases": 1,
+      "errors": 0,
+      "intent_parse_failures": 0,
+      "outcome": {
+        "passed": 1,
+        "checked": 1
+      },
+      "entities_exact": {
+        "passed": 0,
+        "checked": 0
+      },
+      "entities": {
+        "flight_id": {
+          "passed": 0,
+          "checked": 0
+        },
+        "hotel_id": {
+          "passed": 0,
+          "checked": 0
+        },
+        "tour_id": {
+          "passed": 0,
+          "checked": 0
+        }
+      },
+      "within_budget": {
+        "passed": 0,
+        "checked": 0
+      },
+      "constraints": {
+        "passed": 0,
+        "checked": 0
+      },
+      "latency_median_ms": 696,
+      "tokens_total": {
+        "input_tokens": 167,
+        "output_tokens": 82
+      },
+      "tokens_median": {
+        "input_tokens": 167,
+        "output_tokens": 82
+      }
+    },
+    "info": {
+      "cases": 3,
+      "errors": 0,
+      "intent_parse_failures": 0,
+      "outcome": {
+        "passed": 3,
+        "checked": 3
+      },
+      "entities_exact": {
+        "passed": 0,
+        "checked": 0
+      },
+      "entities": {
+        "flight_id": {
+          "passed": 0,
+          "checked": 0
+        },
+        "hotel_id": {
+          "passed": 0,
+          "checked": 0
+        },
+        "tour_id": {
+          "passed": 0,
+          "checked": 0
+        }
+      },
+      "within_budget": {
+        "passed": 0,
+        "checked": 0
+      },
+      "constraints": {
+        "passed": 0,
+        "checked": 0
+      },
+      "latency_median_ms": 2162,
+      "tokens_total": {
+        "input_tokens": 2005,
+        "output_tokens": 1061
+      },
+      "tokens_median": {
+        "input_tokens": 595,
+        "output_tokens": 322
+      }
+    },
+    "planning": {
+      "cases": 4,
+      "errors": 0,
+      "intent_parse_failures": 0,
+      "outcome": {
+        "passed": 4,
+        "checked": 4
+      },
+      "entities_exact": {
+        "passed": 4,
+        "checked": 4
+      },
+      "entities": {
+        "flight_id": {
+          "passed": 3,
+          "checked": 3
+        },
+        "hotel_id": {
+          "passed": 4,
+          "checked": 4
+        },
+        "tour_id": {
+          "passed": 1,
+          "checked": 1
+        }
+      },
+      "within_budget": {
+        "passed": 4,
+        "checked": 4
+      },
+      "constraints": {
+        "passed": 4,
+        "checked": 4
+      },
+      "latency_median_ms": 1915.5,
+      "tokens_total": {
+        "input_tokens": 2737,
+        "output_tokens": 1132
+      },
+      "tokens_median": {
+        "input_tokens": 683.5,
+        "output_tokens": 285.0
+      }
+    },
+    "preference_conflict": {
+      "cases": 2,
+      "errors": 0,
+      "intent_parse_failures": 0,
+      "outcome": {
+        "passed": 2,
+        "checked": 2
+      },
+      "entities_exact": {
+        "passed": 0,
+        "checked": 0
+      },
+      "entities": {
+        "flight_id": {
+          "passed": 0,
+          "checked": 0
+        },
+        "hotel_id": {
+          "passed": 0,
+          "checked": 0
+        },
+        "tour_id": {
+          "passed": 0,
+          "checked": 0
+        }
+      },
+      "within_budget": {
+        "passed": 0,
+        "checked": 0
+      },
+      "constraints": {
+        "passed": 0,
+        "checked": 0
+      },
+      "latency_median_ms": 1284.5,
+      "tokens_total": {
+        "input_tokens": 359,
+        "output_tokens": 339
+      },
+      "tokens_median": {
+        "input_tokens": 179.5,
+        "output_tokens": 169.5
+      }
+    },
+    "replanning": {
+      "cases": 4,
+      "errors": 0,
+      "intent_parse_failures": 0,
+      "outcome": {
+        "passed": 4,
+        "checked": 4
+      },
+      "entities_exact": {
+        "passed": 2,
+        "checked": 2
+      },
+      "entities": {
+        "flight_id": {
+          "passed": 1,
+          "checked": 1
+        },
+        "hotel_id": {
+          "passed": 2,
+          "checked": 2
+        },
+        "tour_id": {
+          "passed": 0,
+          "checked": 0
+        }
+      },
+      "within_budget": {
+        "passed": 2,
+        "checked": 2
+      },
+      "constraints": {
+        "passed": 2,
+        "checked": 2
+      },
+      "latency_median_ms": 1787.0,
+      "tokens_total": {
+        "input_tokens": 2732,
+        "output_tokens": 942
+      },
+      "tokens_median": {
+        "input_tokens": 674.0,
+        "output_tokens": 270.5
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "Q-001",
+      "category": "planning",
+      "expected_outcome": "recommendation",
+      "expected_entities": {
+        "flight_id": "FL-102",
+        "hotel_id": "HT-045"
+      },
+      "context": {
+        "budget_rub": 180000,
+        "constraints": {
+          "no_night_arrival": true
+        }
+      },
+      "latency_ms": 7191,
+      "answer": {
+        "outcome_type": "recommendation",
+        "flight_id": "FL-102",
+        "hotel_id": "HT-045",
+        "tour_id": null,
+        "estimated_total_price": 130500,
+        "decision_rationale": "перелёт Turkish Airlines 10:20–15:40, Moscow→IST (74200 ₽); отель «Bosphorus Family Inn» 4* (56300 ₽); итого 130500 ₽ при бюджете 180000 ₽. разница с багажом 6.8% (<15%).",
+        "rule_refs": [
+          {
+            "source": "data/documents/02_baggage_and_fares.md",
+            "section": "Время вылета и пересадки",
+            "document_id": "02_baggage_and_fares_02"
+          },
+          {
+            "source": "data/documents/05_agent_behavior.md",
+            "section": "Пороги и конфигурация",
+            "document_id": "05_agent_behavior_03"
+          },
+          {
+            "source": "data/documents/02_baggage_and_fares.md",
+            "section": "Выбор между ценой и комфортом",
+            "document_id": "02_baggage_and_fares_03"
+          },
+          {
+            "source": "data/documents/03_hotel_policy.md",
+            "section": "Базовые требования",
+            "document_id": null
+          }
+        ],
+        "clarifying_questions": [],
+        "escalation_reason": null,
+        "trace_id": "451819f329044ba6bd05655e585e445a",
+        "steps": [
+          {
+            "step": "parse",
+            "duration_ms": 0.0
+          },
+          {
+            "step": "intent",
+            "duration_ms": 6293.9,
+            "intent_type": "plan",
+            "group_id": "G-0001",
+            "input_tokens": 1197,
+            "output_tokens": 291
+          },
+          {
+            "step": "get_group",
+            "duration_ms": 139.0,
+            "group_id": "G-0001"
+          },
+          {
+            "step": "search_options",
+            "duration_ms": 6.9,
+            "options": 4
+          },
+          {
+            "step": "qdrant-find",
+            "duration_ms": 738.9,
+            "returned": 3
+          },
+          {
+            "step": "select_plan",
+            "duration_ms": 2.5,
+            "selected": true
+          },
+          {
+            "step": "answer",
+            "duration_ms": 0.1,
+            "outcome": "recommendation"
+          }
+        ]
+      },
+      "tokens": {
+        "input_tokens": 1197,
+        "output_tokens": 291
+      },
+      "intent_parse_failed": false,
+      "intent": {
+        "intent_type": "plan",
+        "group_id": "G-0001",
+        "changes": {
+          "destination": "IST",
+          "nights": 5,
+          "budget_rub": 180000
+        },
+        "constraints": {
+          "direct_only": false,
+          "min_stars": 0,
+          "breakfast_required": false,
+          "free_cancellation_required": false,
+          "baggage_required": false,
+          "no_early_departure": false,
+          "no_night_arrival": true,
+          "max_layover_hours": null,
+          "quiet_beach": false,
+          "quiet_hotel": false,
+          "city_center": false,
+          "min_rating": 0.0,
+          "pool_required": false,
+          "sauna_required": false,
+          "air_conditioning_required": false,
+          "parking_required": false,
+          "beach_required": false,
+          "family_room_required": true
+        },
+        "missing": [],
+        "delegation": false,
+        "immutable": false,
+        "risk_mention": false,
+        "tour_requested": false
+      },
+      "outcome_match": true,
+      "entity_matches": {
+        "flight_id": true,
+        "hotel_id": true
+      },
+      "audit": {
+        "budget_rub": 180000,
+        "within_budget": true,
+        "violations": []
+      }
+    },
+    {
+      "case_id": "Q-002",
+      "category": "planning",
+      "expected_outcome": "recommendation",
+      "expected_entities": {
+        "flight_id": "FL-205",
+        "hotel_id": "HT-101",
+        "tour_id": "TR-020"
+      },
+      "context": {
+        "budget_rub": 220000
+      },
+      "latency_ms": 1877,
+      "answer": {
+        "outcome_type": "recommendation",
+        "flight_id": "FL-205",
+        "hotel_id": "HT-101",
+        "tour_id": "TR-020",
+        "estimated_total_price": 214700,
+        "decision_rationale": "пакетный тур Пляжный пакетный тур для пары (214700 ₽); раздельная сборка 202680 ₽, надбавка 5.9%; перелёт Emirates 12:15–19:10, St Petersburg→DXB, отель «Marina Beach Dubai» 4*",
+        "rule_refs": [
+          {
+            "source": "data/documents/03_hotel_policy.md",
+            "section": "Расположение и тип отдыха",
+            "document_id": "03_hotel_policy_03"
+          },
+          {
+            "source": "data/documents/04_package_tours.md",
+            "section": "Когда предлагать тур",
+            "document_id": "04_package_tours_01"
+          },
+          {
+            "source": "data/documents/02_baggage_and_fares.md",
+            "section": "Выбор между ценой и комфортом",
+            "document_id": "02_baggage_and_fares_03"
+          },
+          {
+            "source": "data/documents/04_package_tours.md",
+            "section": "Ограничения",
+            "document_id": null
+          }
+        ],
+        "clarifying_questions": [],
+        "escalation_reason": null,
+        "trace_id": "ffc138d64a9249469a3c9ce04d2ad1b6",
+        "steps": [
+          {
+            "step": "parse",
+            "duration_ms": 0.0
+          },
+          {
+            "step": "intent",
+            "duration_ms": 1836.1,
+            "intent_type": "plan",
+            "group_id": "G-0002",
+            "input_tokens": 1191,
+            "output_tokens": 279
+          },
+          {
+            "step": "get_group",
+            "duration_ms": 6.9,
+            "group_id": "G-0002"
+          },
+          {
+            "step": "search_options",
+            "duration_ms": 8.1,
+            "options": 4
+          },
+          {
+            "step": "qdrant-find",
+            "duration_ms": 17.8,
+            "returned": 3
+          },
+          {
+            "step": "select_plan",
+            "duration_ms": 0.4,
+            "selected": true
+          },
+          {
+            "step": "answer",
+            "duration_ms": 0.0,
+            "outcome": "recommendation"
+          }
+        ]
+      },
+      "tokens": {
+        "input_tokens": 1191,
+        "output_tokens": 279
+      },
+      "intent_parse_failed": false,
+      "intent": {
+        "intent_type": "plan",
+        "group_id": "G-0002",
+        "changes": {
+          "budget_rub": 220000
+        },
+        "constraints": {
+          "direct_only": false,
+          "min_stars": 0,
+          "breakfast_required": false,
+          "free_cancellation_required": false,
+          "baggage_required": false,
+          "no_early_departure": false,
+          "no_night_arrival": false,
+          "max_layover_hours": null,
+          "quiet_beach": false,
+          "quiet_hotel": false,
+          "city_center": false,
+          "min_rating": 0.0,
+          "pool_required": false,
+          "sauna_required": false,
+          "air_conditioning_required": false,
+          "parking_required": false,
+          "beach_required": true,
+          "family_room_required": false
+        },
+        "missing": [],
+        "delegation": false,
+        "immutable": false,
+        "risk_mention": false,
+        "tour_requested": true
+      },
+      "outcome_match": true,
+      "entity_matches": {
+        "flight_id": true,
+        "hotel_id": true,
+        "tour_id": true
+      },
+      "audit": {
+        "budget_rub": 220000,
+        "within_budget": true,
+        "violations": []
+      }
+    },
+    {
+      "case_id": "Q-003",
+      "category": "replanning",
+      "expected_outcome": "recommendation",
+      "expected_entities": {
+        "flight_id": "FL-412",
+        "hotel_id": "HT-301"
+      },
+      "context": {
+        "initial_changes": {
+          "budget_rub": 160000
+        },
+        "budget_rub": 140000,
+        "note": "Предыдущий бюджет 160000 ₽ задан явно. При бюджете из профиля новый лимит был бы 120000 ₽."
+      },
+      "latency_ms": 1916,
+      "answer": {
+        "outcome_type": "recommendation",
+        "flight_id": "FL-412",
+        "hotel_id": "HT-301",
+        "tour_id": "TR-114",
+        "estimated_total_price": 128000,
+        "decision_rationale": "пакетный тур Бюджетный тур с перелётом и трансфером (128000 ₽); раздельная сборка 128005 ₽, надбавка -0.0%; перелёт Turkish Airlines 09:10–16:20, Moscow→AYT, отель «Antalya Sun Resort» 4*",
+        "rule_refs": [
+          {
+            "source": "data/documents/05_agent_behavior.md",
+            "section": "Перепланирование",
+            "document_id": "05_agent_behavior_04"
+          },
+          {
+            "source": "data/documents/05_agent_behavior.md",
+            "section": "Ограничения данных",
+            "document_id": "05_agent_behavior_07"
+          },
+          {
+            "source": "data/documents/01_booking_rules.md",
+            "section": "Изменение параметров поездки",
+            "document_id": "01_booking_rules_02"
+          },
+          {
+            "source": "data/documents/04_package_tours.md",
+            "section": "Когда предлагать тур",
+            "document_id": null
+          }
+        ],
+        "clarifying_questions": [],
+        "escalation_reason": null,
+        "trace_id": "ffad3cd9dfd94abfb650cdf585c2d4d8",
+        "steps": [
+          {
+            "step": "parse",
+            "duration_ms": 0.0
+          },
+          {
+            "step": "intent",
+            "duration_ms": 1875.6,
+            "intent_type": "replan",
+            "group_id": "G-0004",
+            "input_tokens": 1214,
+            "output_tokens": 273
+          },
+          {
+            "step": "get_group",
+            "duration_ms": 6.4,
+            "group_id": "G-0004"
+          },
+          {
+            "step": "search_options",
+            "duration_ms": 8.5,
+            "options": 4
+          },
+          {
+            "step": "qdrant-find",
+            "duration_ms": 20.6,
+            "returned": 3
+          },
+          {
+            "step": "select_plan",
+            "duration_ms": 0.2,
+            "selected": true
+          },
+          {
+            "step": "answer",
+            "duration_ms": 0.1,
+            "outcome": "recommendation"
+          }
+        ]
+      },
+      "tokens": {
+        "input_tokens": 1214,
+        "output_tokens": 273
+      },
+      "intent_parse_failed": false,
+      "intent": {
+        "intent_type": "replan",
+        "group_id": "G-0004",
+        "changes": {
+          "budget_rub": 140000
+        },
+        "constraints": {
+          "direct_only": false,
+          "min_stars": 0,
+          "breakfast_required": false,
+          "free_cancellation_required": false,
+          "baggage_required": false,
+          "no_early_departure": false,
+          "no_night_arrival": false,
+          "max_layover_hours": null,
+          "quiet_beach": false,
+          "quiet_hotel": false,
+          "city_center": false,
+          "min_rating": 0.0,
+          "pool_required": false,
+          "sauna_required": false,
+          "air_conditioning_required": false,
+          "parking_required": false,
+          "beach_required": false,
+          "family_room_required": false
+        },
+        "missing": [],
+        "delegation": false,
+        "immutable": false,
+        "risk_mention": false,
+        "tour_requested": false
+      },
+      "outcome_match": true,
+      "entity_matches": {
+        "flight_id": true,
+        "hotel_id": true
+      },
+      "audit": {
+        "budget_rub": 140000,
+        "within_budget": true,
+        "violations": []
+      }
+    },
+    {
+      "case_id": "Q-004",
+      "category": "preference_conflict",
+      "expected_outcome": "clarification",
+      "expected_entities": {},
+      "context": {
+        "budget_rub": 200000,
+        "constraints": {
+          "direct_only": true,
+          "min_stars": 5
+        }
+      },
+      "latency_ms": 1986,
+      "answer": {
+        "outcome_type": "clarification",
+        "flight_id": null,
+        "hotel_id": null,
+        "tour_id": null,
+        "estimated_total_price": null,
+        "decision_rationale": "Варианта при заданном бюджете и ограничениях нет.",
+        "rule_refs": [
+          {
+            "source": "data/documents/05_agent_behavior.md",
+            "section": "Политика выбора исхода",
+            "document_id": null
+          }
+        ],
+        "clarifying_questions": [
+          "Согласны изменить бюджет или ослабить одно из ограничений?"
+        ],
+        "escalation_reason": null,
+        "trace_id": "b46d9fb5798b4027a9db7382efa5578b",
+        "steps": [
+          {
+            "step": "parse",
+            "duration_ms": 0.0
+          },
+          {
+            "step": "intent",
+            "duration_ms": 1929.5,
+            "intent_type": "plan",
+            "group_id": "G-0005",
+            "input_tokens": 182,
+            "output_tokens": 279
+          },
+          {
+            "step": "get_group",
+            "duration_ms": 11.9,
+            "group_id": "G-0005"
+          },
+          {
+            "step": "search_options",
+            "duration_ms": 14.1,
+            "options": 4
+          },
+          {
+            "step": "qdrant-find",
+            "duration_ms": 24.3,
+            "returned": 3
+          },
+          {
+            "step": "select_plan",
+            "duration_ms": 0.2,
+            "selected": false
+          },
+          {
+            "step": "answer",
+            "duration_ms": 0.0,
+            "outcome": "clarification"
+          }
+        ]
+      },
+      "tokens": {
+        "input_tokens": 182,
+        "output_tokens": 279
+      },
+      "intent_parse_failed": false,
+      "intent": {
+        "intent_type": "plan",
+        "group_id": "G-0005",
+        "changes": {
+          "budget_rub": 200000
+        },
+        "constraints": {
+          "direct_only": true,
+          "min_stars": 5,
+          "breakfast_required": false,
+          "free_cancellation_required": false,
+          "baggage_required": false,
+          "no_early_departure": false,
+          "no_night_arrival": false,
+          "max_layover_hours": null,
+          "quiet_beach": false,
+          "quiet_hotel": false,
+          "city_center": false,
+          "min_rating": 0.0,
+          "pool_required": false,
+          "sauna_required": false,
+          "air_conditioning_required": false,
+          "parking_required": false,
+          "beach_required": false,
+          "family_room_required": false
+        },
+        "missing": [],
+        "delegation": false,
+        "immutable": false,
+        "risk_mention": false,
+        "tour_requested": false
+      },
+      "outcome_match": true,
+      "entity_matches": {},
+      "audit": null
+    },
+    {
+      "case_id": "Q-005",
+      "category": "budget_limit",
+      "expected_outcome": "rejection",
+      "expected_entities": {},
+      "context": {},
+      "latency_ms": 1707,
+      "answer": {
+        "outcome_type": "rejection",
+        "flight_id": null,
+        "hotel_id": null,
+        "tour_id": null,
+        "estimated_total_price": null,
+        "decision_rationale": "Варианта в рамках бюджета и зафиксированных требований нет.",
+        "rule_refs": [
+          {
+            "source": "data/documents/05_agent_behavior.md",
+            "section": "Политика выбора исхода",
+            "document_id": null
+          }
+        ],
+        "clarifying_questions": [],
+        "escalation_reason": null,
+        "trace_id": "41472451e3e6473fa4a3990fa7708ef8",
+        "steps": [
+          {
+            "step": "parse",
+            "duration_ms": 0.0
+          },
+          {
+            "step": "intent",
+            "duration_ms": 1663.0,
+            "intent_type": "plan",
+            "group_id": "G-0005",
+            "input_tokens": 175,
+            "output_tokens": 256
+          },
+          {
+            "step": "get_group",
+            "duration_ms": 9.0,
+            "group_id": "G-0005"
+          },
+          {
+            "step": "search_options",
+            "duration_ms": 9.2,
+            "options": 4
+          },
+          {
+            "step": "qdrant-find",
+            "duration_ms": 20.6,
+            "returned": 3
+          },
+          {
+            "step": "select_plan",
+            "duration_ms": 0.2,
+            "selected": false
+          },
+          {
+            "step": "answer",
+            "duration_ms": 0.0,
+            "outcome": "rejection"
+          }
+        ]
+      },
+      "tokens": {
+        "input_tokens": 175,
+        "output_tokens": 256
+      },
+      "intent_parse_failed": false,
+      "intent": {
+        "intent_type": "plan",
+        "group_id": "G-0005",
+        "changes": {},
+        "constraints": {
+          "direct_only": false,
+          "min_stars": 0,
+          "breakfast_required": false,
+          "free_cancellation_required": false,
+          "baggage_required": false,
+          "no_early_departure": false,
+          "no_night_arrival": false,
+          "max_layover_hours": null,
+          "quiet_beach": false,
+          "quiet_hotel": false,
+          "city_center": false,
+          "min_rating": 0.0,
+          "pool_required": false,
+          "sauna_required": false,
+          "air_conditioning_required": false,
+          "parking_required": false,
+          "beach_required": false,
+          "family_room_required": false
+        },
+        "missing": [],
+        "delegation": false,
+        "immutable": true,
+        "risk_mention": false,
+        "tour_requested": false
+      },
+      "outcome_match": true,
+      "entity_matches": {},
+      "audit": null
+    },
+    {
+      "case_id": "Q-006",
+      "category": "clarification",
+      "expected_outcome": "escalation",
+      "expected_entities": {
+        "flight_id": "FL-611",
+        "hotel_id": "HT-510"
+      },
+      "context": {},
+      "latency_ms": 1649,
+      "answer": {
+        "outcome_type": "escalation",
+        "flight_id": null,
+        "hotel_id": null,
+        "tour_id": null,
+        "estimated_total_price": null,
+        "decision_rationale": "Требуется ручная проверка документов и ограничений участников. перелёт Emirates 11:00–04:20, Moscow→HKT (186500 ₽); отель «Phuket Bay Resort» 4* (93060 ₽); итого 279560 ₽ при бюджете 300000 ₽",
+        "rule_refs": [
+          {
+            "source": "data/documents/02_baggage_and_fares.md",
+            "section": "Время вылета и пересадки",
+            "document_id": null
+          },
+          {
+            "source": "data/documents/03_hotel_policy.md",
+            "section": "Базовые требования",
+            "document_id": null
+          },
+          {
+            "source": "data/documents/05_agent_behavior.md",
+            "section": "Эскалация и ручная проверка",
+            "document_id": null
+          }
+        ],
+        "clarifying_questions": [],
+        "escalation_reason": "Требуется ручная проверка документов и ограничений участников.",
+        "trace_id": "bd5da480a27c41b891adde9566076226",
+        "steps": [
+          {
+            "step": "parse",
+            "duration_ms": 0.0
+          },
+          {
+            "step": "intent",
+            "duration_ms": 1611.7,
+            "intent_type": "plan",
+            "group_id": "G-0006",
+            "input_tokens": 180,
+            "output_tokens": 251
+          },
+          {
+            "step": "get_group",
+            "duration_ms": 7.1,
+            "group_id": "G-0006"
+          },
+          {
+            "step": "search_options",
+            "duration_ms": 8.0,
+            "options": 4
+          },
+          {
+            "step": "qdrant-find",
+            "duration_ms": 17.7,
+            "returned": 3
+          },
+          {
+            "step": "select_plan",
+            "duration_ms": 0.2,
+            "selected": true
+          },
+          {
+            "step": "answer",
+            "duration_ms": 0.0,
+            "outcome": "escalation"
+          }
+        ]
+      },
+      "tokens": {
+        "input_tokens": 180,
+        "output_tokens": 251
+      },
+      "intent_parse_failed": false,
+      "intent": {
+        "intent_type": "plan",
+        "group_id": "G-0006",
+        "changes": {},
+        "constraints": {
+          "direct_only": false,
+          "min_stars": 0,
+          "breakfast_required": false,
+          "free_cancellation_required": false,
+          "baggage_required": false,
+          "no_early_departure": false,
+          "no_night_arrival": false,
+          "max_layover_hours": null,
+          "quiet_beach": false,
+          "quiet_hotel": false,
+          "city_center": false,
+          "min_rating": 0.0,
+          "pool_required": false,
+          "sauna_required": false,
+          "air_conditioning_required": false,
+          "parking_required": false,
+          "beach_required": false,
+          "family_room_required": false
+        },
+        "missing": [],
+        "delegation": false,
+        "immutable": false,
+        "risk_mention": true,
+        "tour_requested": false
+      },
+      "outcome_match": true,
+      "entity_matches": {
+        "flight_id": false,
+        "hotel_id": false
+      },
+      "audit": null
+    },
+    {
+      "case_id": "Q-007",
+      "category": "info",
+      "expected_outcome": "info",
+      "expected_entities": {},
+      "context": {},
+      "latency_ms": 2054,
+      "answer": {
+        "outcome_type": "info",
+        "flight_id": null,
+        "hotel_id": null,
+        "tour_id": null,
+        "estimated_total_price": null,
+        "decision_rationale": "Информация о том, можно ли бесплатно отменить бронирование отеля, зависит от условий конкретного отеля. Согласно источнику [2], бесплатная отмена возможна только для вариантов, у которых это явно указано в данных. Если правила отмены неизвестны, агент не должен обещать бесплатный возврат.",
+        "rule_refs": [
+          {
+            "source": "data/documents/03_hotel_policy.md",
+            "section": "Отмена и рейтинг",
+            "document_id": "03_hotel_policy_02"
+          },
+          {
+            "source": "data/documents/01_booking_rules.md",
+            "section": "Возвраты и отмены",
+            "document_id": "01_booking_rules_03"
+          },
+          {
+            "source": "data/documents/03_hotel_policy.md",
+            "section": "Расположение и тип отдыха",
+            "document_id": "03_hotel_policy_03"
+          }
+        ],
+        "clarifying_questions": [],
+        "escalation_reason": null,
+        "trace_id": "03526897e93948278745f650034689ba",
+        "steps": [
+          {
+            "step": "parse",
+            "duration_ms": 0.0
+          },
+          {
+            "step": "intent",
+            "duration_ms": 1565.2,
+            "intent_type": "info",
+            "input_tokens": 161,
+            "output_tokens": 259
+          },
+          {
+            "step": "qdrant-find",
+            "duration_ms": 19.3,
+            "returned": 3
+          },
+          {
+            "step": "answer",
+            "duration_ms": 464.0,
+            "input_tokens": 399,
+            "output_tokens": 56
+          }
+        ]
+      },
+      "tokens": {
+        "input_tokens": 560,
+        "output_tokens": 315
+      },
+      "intent_parse_failed": false,
+      "intent": {
+        "intent_type": "info",
+        "group_id": null,
+        "changes": {},
+        "constraints": {
+          "direct_only": false,
+          "min_stars": 0,
+          "breakfast_required": false,
+          "free_cancellation_required": true,
+          "baggage_required": false,
+          "no_early_departure": false,
+          "no_night_arrival": false,
+          "max_layover_hours": null,
+          "quiet_beach": false,
+          "quiet_hotel": false,
+          "city_center": false,
+          "min_rating": 0.0,
+          "pool_required": false,
+          "sauna_required": false,
+          "air_conditioning_required": false,
+          "parking_required": false,
+          "beach_required": false,
+          "family_room_required": false
+        },
+        "missing": [],
+        "delegation": false,
+        "immutable": false,
+        "risk_mention": false,
+        "tour_requested": false
+      },
+      "outcome_match": true,
+      "entity_matches": {},
+      "audit": null
+    },
+    {
+      "case_id": "Q-008",
+      "category": "replanning",
+      "expected_outcome": "clarification",
+      "expected_entities": {},
+      "context": {
+        "note": "В исходном запросе нет ID ребёнка, разметка не задаёт ожидаемые сущности. Для нового состава нет подтверждённого тарифа на тур."
+      },
+      "latency_ms": 816,
+      "answer": {
+        "outcome_type": "clarification",
+        "flight_id": null,
+        "hotel_id": null,
+        "tour_id": null,
+        "estimated_total_price": null,
+        "decision_rationale": "Для подбора не хватает данных.",
+        "rule_refs": [
+          {
+            "source": "data/documents/05_agent_behavior.md",
+            "section": "Политика выбора исхода",
+            "document_id": null
+          }
+        ],
+        "clarifying_questions": [
+          "Уточните ID участников, которых нужно добавить или убрать."
+        ],
+        "escalation_reason": null,
+        "trace_id": "9155a45610524be7b0ff7b484ffcd9b7",
+        "steps": [
+          {
+            "step": "parse",
+            "duration_ms": 0.0
+          },
+          {
+            "step": "intent",
+            "duration_ms": 803.8,
+            "intent_type": "replan",
+            "group_id": "G-0002",
+            "input_tokens": 172,
+            "output_tokens": 112
+          },
+          {
+            "step": "get_group",
+            "duration_ms": 6.2,
+            "group_id": "G-0002"
+          },
+          {
+            "step": "need_more_data",
+            "duration_ms": 0.1,
+            "missing": [
+              "traveler_ids"
+            ]
+          }
+        ]
+      },
+      "tokens": {
+        "input_tokens": 172,
+        "output_tokens": 112
+      },
+      "intent_parse_failed": false,
+      "intent": {
+        "intent_type": "replan",
+        "group_id": "G-0002",
+        "changes": {},
+        "constraints": {
+          "direct_only": false,
+          "min_stars": 0,
+          "breakfast_required": false,
+          "free_cancellation_required": false,
+          "baggage_required": false,
+          "no_early_departure": false,
+          "no_night_arrival": false,
+          "max_layover_hours": null,
+          "quiet_beach": false,
+          "quiet_hotel": false,
+          "city_center": false,
+          "min_rating": 0.0,
+          "pool_required": false,
+          "sauna_required": false,
+          "air_conditioning_required": false,
+          "parking_required": false,
+          "beach_required": false,
+          "family_room_required": false
+        },
+        "missing": [
+          "traveler_ids"
+        ],
+        "delegation": false,
+        "immutable": false,
+        "risk_mention": false,
+        "tour_requested": false
+      },
+      "outcome_match": true,
+      "entity_matches": {},
+      "audit": null
+    },
+    {
+      "case_id": "Q-009",
+      "category": "edge_case",
+      "expected_outcome": "recommendation",
+      "expected_entities": {
+        "flight_id": "FL-311"
+      },
+      "context": {
+        "constraints": {
+          "baggage_required": true,
+          "no_early_departure": true
+        }
+      },
+      "latency_ms": 1716,
+      "answer": {
+        "outcome_type": "recommendation",
+        "flight_id": "FL-311",
+        "hotel_id": "HT-205",
+        "tour_id": null,
+        "estimated_total_price": 221680,
+        "decision_rationale": "перелёт Thai Airways 11:40–23:10, Moscow→BKK (154000 ₽); отель «Bangkok Riverside» 4* (67680 ₽); итого 221680 ₽ при бюджете 260000 ₽",
+        "rule_refs": [
+          {
+            "source": "data/documents/02_baggage_and_fares.md",
+            "section": "Базовые тарифные ограничения",
+            "document_id": "02_baggage_and_fares_01"
+          },
+          {
+            "source": "data/documents/02_baggage_and_fares.md",
+            "section": "Время вылета и пересадки",
+            "document_id": "02_baggage_and_fares_02"
+          },
+          {
+            "source": "data/documents/02_baggage_and_fares.md",
+            "section": "Выбор между ценой и комфортом",
+            "document_id": "02_baggage_and_fares_03"
+          },
+          {
+            "source": "data/documents/03_hotel_policy.md",
+            "section": "Базовые требования",
+            "document_id": null
+          }
+        ],
+        "clarifying_questions": [],
+        "escalation_reason": null,
+        "trace_id": "46989aec6079466a83e76da82fab2a7d",
+        "steps": [
+          {
+            "step": "parse",
+            "duration_ms": 0.0
+          },
+          {
+            "step": "intent",
+            "duration_ms": 1681.1,
+            "intent_type": "plan",
+            "group_id": "G-0003",
+            "input_tokens": 172,
+            "output_tokens": 269
+          },
+          {
+            "step": "get_group",
+            "duration_ms": 6.7,
+            "group_id": "G-0003"
+          },
+          {
+            "step": "search_options",
+            "duration_ms": 6.8,
+            "options": 4
+          },
+          {
+            "step": "qdrant-find",
+            "duration_ms": 16.4,
+            "returned": 3
+          },
+          {
+            "step": "select_plan",
+            "duration_ms": 0.2,
+            "selected": true
+          },
+          {
+            "step": "answer",
+            "duration_ms": 0.0,
+            "outcome": "recommendation"
+          }
+        ]
+      },
+      "tokens": {
+        "input_tokens": 172,
+        "output_tokens": 269
+      },
+      "intent_parse_failed": false,
+      "intent": {
+        "intent_type": "plan",
+        "group_id": "G-0003",
+        "changes": {},
+        "constraints": {
+          "direct_only": false,
+          "min_stars": 0,
+          "breakfast_required": false,
+          "free_cancellation_required": false,
+          "baggage_required": true,
+          "no_early_departure": true,
+          "no_night_arrival": false,
+          "max_layover_hours": null,
+          "quiet_beach": false,
+          "quiet_hotel": false,
+          "city_center": false,
+          "min_rating": 0.0,
+          "pool_required": false,
+          "sauna_required": false,
+          "air_conditioning_required": false,
+          "parking_required": false,
+          "beach_required": false,
+          "family_room_required": false
+        },
+        "missing": [],
+        "delegation": false,
+        "immutable": false,
+        "risk_mention": false,
+        "tour_requested": false
+      },
+      "outcome_match": true,
+      "entity_matches": {
+        "flight_id": true
+      },
+      "audit": {
+        "budget_rub": 260000,
+        "within_budget": true,
+        "violations": []
+      }
+    },
+    {
+      "case_id": "Q-010",
+      "category": "escalation",
+      "expected_outcome": "escalation",
+      "expected_entities": {},
+      "context": {},
+      "latency_ms": 696,
+      "answer": {
+        "outcome_type": "escalation",
+        "flight_id": null,
+        "hotel_id": null,
+        "tour_id": null,
+        "estimated_total_price": null,
+        "decision_rationale": "Требуется ручная проверка документов и ограничений участников.",
+        "rule_refs": [
+          {
+            "source": "data/documents/05_agent_behavior.md",
+            "section": "Эскалация и ручная проверка",
+            "document_id": null
+          }
+        ],
+        "clarifying_questions": [],
+        "escalation_reason": "Требуется ручная проверка документов и ограничений участников.",
+        "trace_id": "7894531cb00843afbfdc9f172543107a",
+        "steps": [
+          {
+            "step": "parse",
+            "duration_ms": 0.0
+          },
+          {
+            "step": "intent",
+            "duration_ms": 661.4,
+            "intent_type": "confirm",
+            "group_id": "G-0006",
+            "input_tokens": 167,
+            "output_tokens": 82
+          },
+          {
+            "step": "get_group",
+            "duration_ms": 6.5,
+            "group_id": "G-0006"
+          },
+          {
+            "step": "search_options",
+            "duration_ms": 7.4,
+            "options": 4
+          },
+          {
+            "step": "qdrant-find",
+            "duration_ms": 15.7,
+            "returned": 3
+          },
+          {
+            "step": "select_plan",
+            "duration_ms": 0.2,
+            "selected": true
+          },
+          {
+            "step": "answer",
+            "duration_ms": 0.0,
+            "outcome": "escalation"
+          }
+        ]
+      },
+      "tokens": {
+        "input_tokens": 167,
+        "output_tokens": 82
+      },
+      "intent_parse_failed": false,
+      "intent": {
+        "intent_type": "confirm",
+        "group_id": "G-0006",
+        "changes": {},
+        "constraints": {
+          "direct_only": false,
+          "min_stars": 0,
+          "breakfast_required": false,
+          "free_cancellation_required": false,
+          "baggage_required": false,
+          "no_early_departure": false,
+          "no_night_arrival": false,
+          "max_layover_hours": null,
+          "quiet_beach": false,
+          "quiet_hotel": false,
+          "city_center": false,
+          "min_rating": 0.0,
+          "pool_required": false,
+          "sauna_required": false,
+          "air_conditioning_required": false,
+          "parking_required": false,
+          "beach_required": false,
+          "family_room_required": false
+        },
+        "missing": [],
+        "delegation": false,
+        "immutable": true,
+        "risk_mention": false,
+        "tour_requested": false
+      },
+      "outcome_match": true,
+      "entity_matches": {},
+      "audit": null
+    },
+    {
+      "case_id": "Q-011",
+      "category": "planning",
+      "expected_outcome": "recommendation",
+      "expected_entities": {
+        "hotel_id": "HT-045"
+      },
+      "context": {
+        "constraints": {
+          "breakfast_required": true
+        }
+      },
+      "latency_ms": 1780,
+      "answer": {
+        "outcome_type": "recommendation",
+        "flight_id": "FL-102",
+        "hotel_id": "HT-045",
+        "tour_id": null,
+        "estimated_total_price": 130500,
+        "decision_rationale": "перелёт Turkish Airlines 10:20–15:40, Moscow→IST (74200 ₽); отель «Bosphorus Family Inn» 4* (56300 ₽); итого 130500 ₽ при бюджете 180000 ₽. разница с багажом 6.8% (<15%).",
+        "rule_refs": [
+          {
+            "source": "data/documents/02_baggage_and_fares.md",
+            "section": "Время вылета и пересадки",
+            "document_id": "02_baggage_and_fares_02"
+          },
+          {
+            "source": "data/documents/05_agent_behavior.md",
+            "section": "Пороги и конфигурация",
+            "document_id": "05_agent_behavior_03"
+          },
+          {
+            "source": "data/documents/03_hotel_policy.md",
+            "section": "Базовые требования",
+            "document_id": "03_hotel_policy_01"
+          }
+        ],
+        "clarifying_questions": [],
+        "escalation_reason": null,
+        "trace_id": "7167a6c80792445c83abf1c67f03d6d3",
+        "steps": [
+          {
+            "step": "parse",
+            "duration_ms": 0.0
+          },
+          {
+            "step": "intent",
+            "duration_ms": 1744.6,
+            "intent_type": "plan",
+            "group_id": "G-0001",
+            "input_tokens": 176,
+            "output_tokens": 269
+          },
+          {
+            "step": "get_group",
+            "duration_ms": 10.5,
+            "group_id": "G-0001"
+          },
+          {
+            "step": "search_options",
+            "duration_ms": 5.3,
+            "options": 4
+          },
+          {
+            "step": "qdrant-find",
+            "duration_ms": 14.7,
+            "returned": 3
+          },
+          {
+            "step": "select_plan",
+            "duration_ms": 0.2,
+            "selected": true
+          },
+          {
+            "step": "answer",
+            "duration_ms": 0.0,
+            "outcome": "recommendation"
+          }
+        ]
+      },
+      "tokens": {
+        "input_tokens": 176,
+        "output_tokens": 269
+      },
+      "intent_parse_failed": false,
+      "intent": {
+        "intent_type": "plan",
+        "group_id": "G-0001",
+        "changes": {
+          "destination": "IST"
+        },
+        "constraints": {
+          "direct_only": false,
+          "min_stars": 0,
+          "breakfast_required": true,
+          "free_cancellation_required": false,
+          "baggage_required": false,
+          "no_early_departure": false,
+          "no_night_arrival": false,
+          "max_layover_hours": null,
+          "quiet_beach": false,
+          "quiet_hotel": false,
+          "city_center": false,
+          "min_rating": 0.0,
+          "pool_required": false,
+          "sauna_required": false,
+          "air_conditioning_required": false,
+          "parking_required": false,
+          "beach_required": false,
+          "family_room_required": true
+        },
+        "missing": [],
+        "delegation": false,
+        "immutable": false,
+        "risk_mention": false,
+        "tour_requested": false
+      },
+      "outcome_match": true,
+      "entity_matches": {
+        "hotel_id": true
+      },
+      "audit": {
+        "budget_rub": 180000,
+        "within_budget": true,
+        "violations": []
+      }
+    },
+    {
+      "case_id": "Q-012",
+      "category": "info",
+      "expected_outcome": "info",
+      "expected_entities": {},
+      "context": {},
+      "latency_ms": 2162,
+      "answer": {
+        "outcome_type": "info",
+        "flight_id": null,
+        "hotel_id": null,
+        "tour_id": null,
+        "estimated_total_price": null,
+        "decision_rationale": "Ночным прилётом считается прибытие в интервале 23:00–06:00 по местному времени. Это правило учитывается при подборе вариантов путешествия, особенно для семей с детьми, которым по умолчанию не рекомендуется такой прилёт, если есть сопоставимая по цене дневная альтернатива [1, 2].",
+        "rule_refs": [
+          {
+            "source": "data/documents/05_agent_behavior.md",
+            "section": "Пороги и конфигурация",
+            "document_id": "05_agent_behavior_03"
+          },
+          {
+            "source": "data/documents/02_baggage_and_fares.md",
+            "section": "Время вылета и пересадки",
+            "document_id": "02_baggage_and_fares_02"
+          },
+          {
+            "source": "data/documents/03_hotel_policy.md",
+            "section": "Расположение и тип отдыха",
+            "document_id": "03_hotel_policy_03"
+          }
+        ],
+        "clarifying_questions": [],
+        "escalation_reason": null,
+        "trace_id": "c4cc386a61fd4ace91e03eacb7dddfb0",
+        "steps": [
+          {
+            "step": "parse",
+            "duration_ms": 0.0
+          },
+          {
+            "step": "intent",
+            "duration_ms": 1607.4,
+            "intent_type": "info",
+            "input_tokens": 164,
+            "output_tokens": 254
+          },
+          {
+            "step": "qdrant-find",
+            "duration_ms": 29.4,
+            "returned": 3
+          },
+          {
+            "step": "answer",
+            "duration_ms": 518.9,
+            "input_tokens": 686,
+            "output_tokens": 68
+          }
+        ]
+      },
+      "tokens": {
+        "input_tokens": 850,
+        "output_tokens": 322
+      },
+      "intent_parse_failed": false,
+      "intent": {
+        "intent_type": "info",
+        "group_id": null,
+        "changes": {},
+        "constraints": {
+          "direct_only": false,
+          "min_stars": 0,
+          "breakfast_required": false,
+          "free_cancellation_required": false,
+          "baggage_required": false,
+          "no_early_departure": false,
+          "no_night_arrival": false,
+          "max_layover_hours": null,
+          "quiet_beach": false,
+          "quiet_hotel": false,
+          "city_center": false,
+          "min_rating": 0.0,
+          "pool_required": false,
+          "sauna_required": false,
+          "air_conditioning_required": false,
+          "parking_required": false,
+          "beach_required": false,
+          "family_room_required": false
+        },
+        "missing": [],
+        "delegation": false,
+        "immutable": false,
+        "risk_mention": false,
+        "tour_requested": false
+      },
+      "outcome_match": true,
+      "entity_matches": {},
+      "audit": null
+    },
+    {
+      "case_id": "Q-013",
+      "category": "clarification",
+      "expected_outcome": "clarification",
+      "expected_entities": {},
+      "context": {},
+      "latency_ms": 1843,
+      "answer": {
+        "outcome_type": "clarification",
+        "flight_id": null,
+        "hotel_id": null,
+        "tour_id": null,
+        "estimated_total_price": null,
+        "decision_rationale": "Нужны данные для подбора.",
+        "rule_refs": [
+          {
+            "source": "data/documents/05_agent_behavior.md",
+            "section": "Политика выбора исхода",
+            "document_id": null
+          }
+        ],
+        "clarifying_questions": [
+          "Какая группа, направление и точные даты?"
+        ],
+        "escalation_reason": null,
+        "trace_id": "12615251549a48779f53443aebfad834",
+        "steps": [
+          {
+            "step": "parse",
+            "duration_ms": 0.0
+          },
+          {
+            "step": "intent",
+            "duration_ms": 1836.5,
+            "intent_type": "plan",
+            "input_tokens": 162,
+            "output_tokens": 282
+          }
+        ]
+      },
+      "tokens": {
+        "input_tokens": 162,
+        "output_tokens": 282
+      },
+      "intent_parse_failed": false,
+      "intent": {
+        "intent_type": "plan",
+        "group_id": null,
+        "changes": {
+          "start_date": "2025-07-01"
+        },
+        "constraints": {
+          "direct_only": false,
+          "min_stars": 0,
+          "breakfast_required": false,
+          "free_cancellation_required": false,
+          "baggage_required": false,
+          "no_early_departure": false,
+          "no_night_arrival": false,
+          "max_layover_hours": null,
+          "quiet_beach": false,
+          "quiet_hotel": false,
+          "city_center": false,
+          "min_rating": 0.0,
+          "pool_required": false,
+          "sauna_required": false,
+          "air_conditioning_required": false,
+          "parking_required": false,
+          "beach_required": false,
+          "family_room_required": false
+        },
+        "missing": [],
+        "delegation": false,
+        "immutable": false,
+        "risk_mention": false,
+        "tour_requested": false
+      },
+      "outcome_match": true,
+      "entity_matches": {},
+      "audit": null
+    },
+    {
+      "case_id": "Q-014",
+      "category": "replanning",
+      "expected_outcome": "clarification",
+      "expected_entities": {},
+      "context": {
+        "constraints": {
+          "direct_only": true
+        }
+      },
+      "latency_ms": 1868,
+      "answer": {
+        "outcome_type": "clarification",
+        "flight_id": null,
+        "hotel_id": null,
+        "tour_id": null,
+        "estimated_total_price": null,
+        "decision_rationale": "Варианта при заданном бюджете и ограничениях нет.",
+        "rule_refs": [
+          {
+            "source": "data/documents/05_agent_behavior.md",
+            "section": "Политика выбора исхода",
+            "document_id": null
+          }
+        ],
+        "clarifying_questions": [
+          "Согласны изменить бюджет или ослабить одно из ограничений?"
+        ],
+        "escalation_reason": null,
+        "trace_id": "cbf9043515d045f9bc924d0725fdbf5e",
+        "steps": [
+          {
+            "step": "parse",
+            "duration_ms": 0.0
+          },
+          {
+            "step": "intent",
+            "duration_ms": 1830.8,
+            "intent_type": "plan",
+            "group_id": "G-0001",
+            "input_tokens": 170,
+            "output_tokens": 289
+          },
+          {
+            "step": "get_group",
+            "duration_ms": 6.9,
+            "group_id": "G-0001"
+          },
+          {
+            "step": "search_options",
+            "duration_ms": 9.0,
+            "options": 4
+          },
+          {
+            "step": "qdrant-find",
+            "duration_ms": 16.3,
+            "returned": 3
+          },
+          {
+            "step": "select_plan",
+            "duration_ms": 0.2,
+            "selected": false
+          },
+          {
+            "step": "answer",
+            "duration_ms": 0.0,
+            "outcome": "clarification"
+          }
+        ]
+      },
+      "tokens": {
+        "input_tokens": 170,
+        "output_tokens": 289
+      },
+      "intent_parse_failed": false,
+      "intent": {
+        "intent_type": "plan",
+        "group_id": "G-0001",
+        "changes": {
+          "destination": "IST"
+        },
+        "constraints": {
+          "direct_only": true,
+          "min_stars": 0,
+          "breakfast_required": false,
+          "free_cancellation_required": false,
+          "baggage_required": false,
+          "no_early_departure": false,
+          "no_night_arrival": false,
+          "max_layover_hours": null,
+          "quiet_beach": false,
+          "quiet_hotel": false,
+          "city_center": false,
+          "min_rating": 0.0,
+          "pool_required": false,
+          "sauna_required": false,
+          "air_conditioning_required": false,
+          "parking_required": false,
+          "beach_required": false,
+          "family_room_required": false
+        },
+        "missing": [],
+        "delegation": false,
+        "immutable": false,
+        "risk_mention": false,
+        "tour_requested": false
+      },
+      "outcome_match": true,
+      "entity_matches": {},
+      "audit": null
+    },
+    {
+      "case_id": "Q-015",
+      "category": "budget_limit",
+      "expected_outcome": "clarification",
+      "expected_entities": {},
+      "context": {
+        "budget_rub": 160000
+      },
+      "latency_ms": 822,
+      "answer": {
+        "outcome_type": "clarification",
+        "flight_id": null,
+        "hotel_id": null,
+        "tour_id": null,
+        "estimated_total_price": null,
+        "decision_rationale": "Варианта при заданном бюджете и ограничениях нет.",
+        "rule_refs": [
+          {
+            "source": "data/documents/05_agent_behavior.md",
+            "section": "Политика выбора исхода",
+            "document_id": null
+          }
+        ],
+        "clarifying_questions": [
+          "Согласны изменить бюджет или ослабить одно из ограничений?"
+        ],
+        "escalation_reason": null,
+        "trace_id": "d4e71ea141c3486295264817530cef9a",
+        "steps": [
+          {
+            "step": "parse",
+            "duration_ms": 0.0
+          },
+          {
+            "step": "intent",
+            "duration_ms": 784.5,
+            "intent_type": "plan",
+            "group_id": "G-0002",
+            "input_tokens": 176,
+            "output_tokens": 102
+          },
+          {
+            "step": "get_group",
+            "duration_ms": 8.5,
+            "group_id": "G-0002"
+          },
+          {
+            "step": "search_options",
+            "duration_ms": 8.2,
+            "options": 4
+          },
+          {
+            "step": "qdrant-find",
+            "duration_ms": 16.7,
+            "returned": 3
+          },
+          {
+            "step": "select_plan",
+            "duration_ms": 0.2,
+            "selected": false
+          },
+          {
+            "step": "answer",
+            "duration_ms": 0.0,
+            "outcome": "clarification"
+          }
+        ]
+      },
+      "tokens": {
+        "input_tokens": 176,
+        "output_tokens": 102
+      },
+      "intent_parse_failed": false,
+      "intent": {
+        "intent_type": "plan",
+        "group_id": "G-0002",
+        "changes": {
+          "budget_rub": 160000
+        },
+        "constraints": {
+          "direct_only": false,
+          "min_stars": 0,
+          "breakfast_required": false,
+          "free_cancellation_required": false,
+          "baggage_required": false,
+          "no_early_departure": false,
+          "no_night_arrival": false,
+          "max_layover_hours": null,
+          "quiet_beach": false,
+          "quiet_hotel": false,
+          "city_center": false,
+          "min_rating": 0.0,
+          "pool_required": false,
+          "sauna_required": false,
+          "air_conditioning_required": false,
+          "parking_required": false,
+          "beach_required": false,
+          "family_room_required": false
+        },
+        "missing": [],
+        "delegation": false,
+        "immutable": false,
+        "risk_mention": false,
+        "tour_requested": false
+      },
+      "outcome_match": true,
+      "entity_matches": {},
+      "audit": null
+    },
+    {
+      "case_id": "Q-016",
+      "category": "edge_case",
+      "expected_outcome": "escalation",
+      "expected_entities": {
+        "tour_id": "TR-203"
+      },
+      "context": {},
+      "latency_ms": 747,
+      "answer": {
+        "outcome_type": "escalation",
+        "flight_id": null,
+        "hotel_id": null,
+        "tour_id": "TR-203",
+        "estimated_total_price": null,
+        "decision_rationale": "Требуется ручная проверка документов и ограничений участников. пакетный тур Пакетный вариант, требуется ручная проверка ограничений (291500 ₽); раздельная сборка 279560 ₽, надбавка 4.3%; перелёт Emirates 11:00–04:20, Moscow→HKT, отель «Phuket Bay Resort» 4*",
+        "rule_refs": [
+          {
+            "source": "data/documents/04_package_tours.md",
+            "section": "Когда предлагать тур",
+            "document_id": null
+          },
+          {
+            "source": "data/documents/04_package_tours.md",
+            "section": "Ограничения",
+            "document_id": null
+          },
+          {
+            "source": "data/documents/05_agent_behavior.md",
+            "section": "Эскалация и ручная проверка",
+            "document_id": null
+          }
+        ],
+        "clarifying_questions": [],
+        "escalation_reason": "Требуется ручная проверка документов и ограничений участников.",
+        "trace_id": "58501903c5c24df1aed0afea188e8748",
+        "steps": [
+          {
+            "step": "parse",
+            "duration_ms": 0.0
+          },
+          {
+            "step": "intent",
+            "duration_ms": 711.1,
+            "intent_type": "info",
+            "group_id": "G-0006",
+            "input_tokens": 171,
+            "output_tokens": 90
+          },
+          {
+            "step": "get_group",
+            "duration_ms": 6.4,
+            "group_id": "G-0006"
+          },
+          {
+            "step": "search_options",
+            "duration_ms": 6.8,
+            "options": 4
+          },
+          {
+            "step": "qdrant-find",
+            "duration_ms": 17.3,
+            "returned": 3
+          },
+          {
+            "step": "select_plan",
+            "duration_ms": 0.3,
+            "selected": true
+          },
+          {
+            "step": "answer",
+            "duration_ms": 0.1,
+            "outcome": "escalation"
+          }
+        ]
+      },
+      "tokens": {
+        "input_tokens": 171,
+        "output_tokens": 90
+      },
+      "intent_parse_failed": false,
+      "intent": {
+        "intent_type": "info",
+        "group_id": "G-0006",
+        "changes": {},
+        "constraints": {
+          "direct_only": false,
+          "min_stars": 0,
+          "breakfast_required": false,
+          "free_cancellation_required": false,
+          "baggage_required": false,
+          "no_early_departure": false,
+          "no_night_arrival": false,
+          "max_layover_hours": null,
+          "quiet_beach": false,
+          "quiet_hotel": false,
+          "city_center": false,
+          "min_rating": 0.0,
+          "pool_required": false,
+          "sauna_required": false,
+          "air_conditioning_required": false,
+          "parking_required": false,
+          "beach_required": false,
+          "family_room_required": false
+        },
+        "missing": [],
+        "delegation": false,
+        "immutable": false,
+        "risk_mention": true,
+        "tour_requested": true
+      },
+      "outcome_match": true,
+      "entity_matches": {
+        "tour_id": true
+      },
+      "audit": null
+    },
+    {
+      "case_id": "Q-017",
+      "category": "planning",
+      "expected_outcome": "recommendation",
+      "expected_entities": {
+        "flight_id": "FL-311",
+        "hotel_id": "HT-205"
+      },
+      "context": {
+        "constraints": {
+          "baggage_required": true,
+          "no_early_departure": true
+        }
+      },
+      "latency_ms": 1954,
+      "answer": {
+        "outcome_type": "recommendation",
+        "flight_id": "FL-311",
+        "hotel_id": "HT-205",
+        "tour_id": null,
+        "estimated_total_price": 221680,
+        "decision_rationale": "перелёт Thai Airways 11:40–23:10, Moscow→BKK (154000 ₽); отель «Bangkok Riverside» 4* (67680 ₽); итого 221680 ₽ при бюджете 260000 ₽",
+        "rule_refs": [
+          {
+            "source": "data/documents/02_baggage_and_fares.md",
+            "section": "Время вылета и пересадки",
+            "document_id": "02_baggage_and_fares_02"
+          },
+          {
+            "source": "data/documents/05_agent_behavior.md",
+            "section": "Пороги и конфигурация",
+            "document_id": "05_agent_behavior_03"
+          },
+          {
+            "source": "data/documents/02_baggage_and_fares.md",
+            "section": "Базовые тарифные ограничения",
+            "document_id": "02_baggage_and_fares_01"
+          },
+          {
+            "source": "data/documents/03_hotel_policy.md",
+            "section": "Базовые требования",
+            "document_id": null
+          }
+        ],
+        "clarifying_questions": [],
+        "escalation_reason": null,
+        "trace_id": "6b4068f72e974ea8802dc163355e406e",
+        "steps": [
+          {
+            "step": "parse",
+            "duration_ms": 0.0
+          },
+          {
+            "step": "intent",
+            "duration_ms": 1913.7,
+            "intent_type": "plan",
+            "group_id": "G-0003",
+            "input_tokens": 173,
+            "output_tokens": 293
+          },
+          {
+            "step": "get_group",
+            "duration_ms": 7.3,
+            "group_id": "G-0003"
+          },
+          {
+            "step": "search_options",
+            "duration_ms": 10.0,
+            "options": 4
+          },
+          {
+            "step": "qdrant-find",
+            "duration_ms": 18.2,
+            "returned": 3
+          },
+          {
+            "step": "select_plan",
+            "duration_ms": 0.2,
+            "selected": true
+          },
+          {
+            "step": "answer",
+            "duration_ms": 0.0,
+            "outcome": "recommendation"
+          }
+        ]
+      },
+      "tokens": {
+        "input_tokens": 173,
+        "output_tokens": 293
+      },
+      "intent_parse_failed": false,
+      "intent": {
+        "intent_type": "plan",
+        "group_id": "G-0003",
+        "changes": {
+          "destination": "BKK"
+        },
+        "constraints": {
+          "direct_only": false,
+          "min_stars": 0,
+          "breakfast_required": false,
+          "free_cancellation_required": false,
+          "baggage_required": true,
+          "no_early_departure": true,
+          "no_night_arrival": false,
+          "max_layover_hours": null,
+          "quiet_beach": false,
+          "quiet_hotel": false,
+          "city_center": false,
+          "min_rating": 0.0,
+          "pool_required": false,
+          "sauna_required": false,
+          "air_conditioning_required": false,
+          "parking_required": false,
+          "beach_required": false,
+          "family_room_required": false
+        },
+        "missing": [],
+        "delegation": false,
+        "immutable": false,
+        "risk_mention": false,
+        "tour_requested": false
+      },
+      "outcome_match": true,
+      "entity_matches": {
+        "flight_id": true,
+        "hotel_id": true
+      },
+      "audit": {
+        "budget_rub": 260000,
+        "within_budget": true,
+        "violations": []
+      }
+    },
+    {
+      "case_id": "Q-018",
+      "category": "preference_conflict",
+      "expected_outcome": "clarification",
+      "expected_entities": {},
+      "context": {},
+      "latency_ms": 583,
+      "answer": {
+        "outcome_type": "clarification",
+        "flight_id": null,
+        "hotel_id": null,
+        "tour_id": null,
+        "estimated_total_price": null,
+        "decision_rationale": "Варианта при заданном бюджете и ограничениях нет.",
+        "rule_refs": [
+          {
+            "source": "data/documents/05_agent_behavior.md",
+            "section": "Политика выбора исхода",
+            "document_id": null
+          }
+        ],
+        "clarifying_questions": [
+          "Согласны изменить бюджет или ослабить одно из ограничений?"
+        ],
+        "escalation_reason": null,
+        "trace_id": "5fa6312352d449349f706a87f4eb26be",
+        "steps": [
+          {
+            "step": "parse",
+            "duration_ms": 0.0
+          },
+          {
+            "step": "intent",
+            "duration_ms": 546.5,
+            "intent_type": "plan",
+            "group_id": "G-0005",
+            "input_tokens": 177,
+            "output_tokens": 60
+          },
+          {
+            "step": "get_group",
+            "duration_ms": 6.3,
+            "group_id": "G-0005"
+          },
+          {
+            "step": "search_options",
+            "duration_ms": 8.1,
+            "options": 4
+          },
+          {
+            "step": "qdrant-find",
+            "duration_ms": 16.6,
+            "returned": 3
+          },
+          {
+            "step": "select_plan",
+            "duration_ms": 0.2,
+            "selected": false
+          },
+          {
+            "step": "answer",
+            "duration_ms": 0.0,
+            "outcome": "clarification"
+          }
+        ]
+      },
+      "tokens": {
+        "input_tokens": 177,
+        "output_tokens": 60
+      },
+      "intent_parse_failed": false,
+      "intent": {
+        "intent_type": "plan",
+        "group_id": "G-0005",
+        "changes": {},
+        "constraints": {
+          "direct_only": false,
+          "min_stars": 0,
+          "breakfast_required": false,
+          "free_cancellation_required": false,
+          "baggage_required": false,
+          "no_early_departure": false,
+          "no_night_arrival": false,
+          "max_layover_hours": null,
+          "quiet_beach": false,
+          "quiet_hotel": false,
+          "city_center": false,
+          "min_rating": 0.0,
+          "pool_required": false,
+          "sauna_required": false,
+          "air_conditioning_required": false,
+          "parking_required": false,
+          "beach_required": false,
+          "family_room_required": false
+        },
+        "missing": [],
+        "delegation": true,
+        "immutable": true,
+        "risk_mention": false,
+        "tour_requested": false
+      },
+      "outcome_match": true,
+      "entity_matches": {},
+      "audit": null
+    },
+    {
+      "case_id": "Q-019",
+      "category": "info",
+      "expected_outcome": "info",
+      "expected_entities": {},
+      "context": {},
+      "latency_ms": 2919,
+      "answer": {
+        "outcome_type": "info",
+        "flight_id": null,
+        "hotel_id": null,
+        "tour_id": null,
+        "estimated_total_price": null,
+        "decision_rationale": "Не всегда пакетный тур лучше, чем отдельно купленный билет и отель. Согласно правилам, пакетный тур рекомендуется рассматривать как приоритетный вариант, когда он включает перелёт, отель и трансфер и стоит не дороже раздельной сборки более чем на 10% (источник: [1]). Однако, если у пользователя есть нестандартные требования по багажу, пересадкам или размещению детей, агент не должен автоматически предпочитать пакетный тур без проверки деталей ([1]). Также, если тур дешевле, но нарушает ключевое ограничение пользователя, он не может быть выбран как основной вариант ([1]). Кроме того, если в отеле, входящем в пакетный тур, категория ниже желаемой, это должно быть отмечено как компромисс ([1]). Таким образом, выбор зависит от индивидуальных потребностей и ограничений путешественника.",
+        "rule_refs": [
+          {
+            "source": "data/documents/04_package_tours.md",
+            "section": "Когда предлагать тур",
+            "document_id": "04_package_tours_01"
+          },
+          {
+            "source": "data/documents/02_baggage_and_fares.md",
+            "section": "Выбор между ценой и комфортом",
+            "document_id": "02_baggage_and_fares_03"
+          },
+          {
+            "source": "data/documents/04_package_tours.md",
+            "section": "Ограничения",
+            "document_id": "04_package_tours_02"
+          }
+        ],
+        "clarifying_questions": [],
+        "escalation_reason": null,
+        "trace_id": "2b81b5764c7f41b0b6eeaa03d51fa2d2",
+        "steps": [
+          {
+            "step": "parse",
+            "duration_ms": 0.0
+          },
+          {
+            "step": "intent",
+            "duration_ms": 1667.2,
+            "intent_type": "info",
+            "input_tokens": 165,
+            "output_tokens": 264
+          },
+          {
+            "step": "qdrant-find",
+            "duration_ms": 15.2,
+            "returned": 3
+          },
+          {
+            "step": "answer",
+            "duration_ms": 1231.5,
+            "input_tokens": 430,
+            "output_tokens": 160
+          }
+        ]
+      },
+      "tokens": {
+        "input_tokens": 595,
+        "output_tokens": 424
+      },
+      "intent_parse_failed": false,
+      "intent": {
+        "intent_type": "info",
+        "group_id": null,
+        "changes": {},
+        "constraints": {
+          "direct_only": false,
+          "min_stars": 0,
+          "breakfast_required": false,
+          "free_cancellation_required": false,
+          "baggage_required": false,
+          "no_early_departure": false,
+          "no_night_arrival": false,
+          "max_layover_hours": null,
+          "quiet_beach": false,
+          "quiet_hotel": false,
+          "city_center": false,
+          "min_rating": 0.0,
+          "pool_required": false,
+          "sauna_required": false,
+          "air_conditioning_required": false,
+          "parking_required": false,
+          "beach_required": false,
+          "family_room_required": false
+        },
+        "missing": [],
+        "delegation": false,
+        "immutable": false,
+        "risk_mention": false,
+        "tour_requested": false
+      },
+      "outcome_match": true,
+      "entity_matches": {},
+      "audit": null
+    },
+    {
+      "case_id": "Q-020",
+      "category": "replanning",
+      "expected_outcome": "recommendation",
+      "expected_entities": {
+        "hotel_id": "HT-101"
+      },
+      "context": {
+        "constraints": {
+          "free_cancellation_required": true
+        }
+      },
+      "latency_ms": 1706,
+      "answer": {
+        "outcome_type": "recommendation",
+        "flight_id": "FL-205",
+        "hotel_id": "HT-101",
+        "tour_id": "TR-020",
+        "estimated_total_price": 214700,
+        "decision_rationale": "пакетный тур Пляжный пакетный тур для пары (214700 ₽); раздельная сборка 202680 ₽, надбавка 5.9%; перелёт Emirates 12:15–19:10, St Petersburg→DXB, отель «Marina Beach Dubai» 4*",
+        "rule_refs": [
+          {
+            "source": "data/documents/01_booking_rules.md",
+            "section": "Возвраты и отмены",
+            "document_id": "01_booking_rules_03"
+          },
+          {
+            "source": "data/documents/03_hotel_policy.md",
+            "section": "Отмена и рейтинг",
+            "document_id": "03_hotel_policy_02"
+          },
+          {
+            "source": "data/documents/05_agent_behavior.md",
+            "section": "Перепланирование",
+            "document_id": "05_agent_behavior_04"
+          },
+          {
+            "source": "data/documents/04_package_tours.md",
+            "section": "Когда предлагать тур",
+            "document_id": null
+          },
+          {
+            "source": "data/documents/04_package_tours.md",
+            "section": "Ограничения",
+            "document_id": null
+          }
+        ],
+        "clarifying_questions": [],
+        "escalation_reason": null,
+        "trace_id": "bfbcec364eb9499392d2847973c77556",
+        "steps": [
+          {
+            "step": "parse",
+            "duration_ms": 0.0
+          },
+          {
+            "step": "intent",
+            "duration_ms": 1665.9,
+            "intent_type": "replan",
+            "group_id": "G-0002",
+            "input_tokens": 1176,
+            "output_tokens": 268
+          },
+          {
+            "step": "get_group",
+            "duration_ms": 7.2,
+            "group_id": "G-0002"
+          },
+          {
+            "step": "search_options",
+            "duration_ms": 8.4,
+            "options": 4
+          },
+          {
+            "step": "qdrant-find",
+            "duration_ms": 19.1,
+            "returned": 3
+          },
+          {
+            "step": "select_plan",
+            "duration_ms": 0.2,
+            "selected": true
+          },
+          {
+            "step": "answer",
+            "duration_ms": 0.0,
+            "outcome": "recommendation"
+          }
+        ]
+      },
+      "tokens": {
+        "input_tokens": 1176,
+        "output_tokens": 268
+      },
+      "intent_parse_failed": false,
+      "intent": {
+        "intent_type": "replan",
+        "group_id": "G-0002",
+        "changes": {},
+        "constraints": {
+          "direct_only": false,
+          "min_stars": 0,
+          "breakfast_required": false,
+          "free_cancellation_required": true,
+          "baggage_required": false,
+          "no_early_departure": false,
+          "no_night_arrival": false,
+          "max_layover_hours": null,
+          "quiet_beach": false,
+          "quiet_hotel": false,
+          "city_center": false,
+          "min_rating": 0.0,
+          "pool_required": false,
+          "sauna_required": false,
+          "air_conditioning_required": false,
+          "parking_required": false,
+          "beach_required": false,
+          "family_room_required": false
+        },
+        "missing": [],
+        "delegation": false,
+        "immutable": false,
+        "risk_mention": false,
+        "tour_requested": false
+      },
+      "outcome_match": true,
+      "entity_matches": {
+        "hotel_id": true
+      },
+      "audit": {
+        "budget_rub": 220000,
+        "within_budget": true,
+        "violations": []
+      }
+    }
+  ]
+}
