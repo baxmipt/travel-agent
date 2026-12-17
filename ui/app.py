@@ -13,7 +13,8 @@ import os
 
 import chainlit as cl
 
-from travel_agent.agent.rules import merge_constraints, select_plan, _flight_label, _hotel_label
+from travel_agent.agent.rules import merge_constraints, _hotel_label
+from travel_agent.agent.options import build_options, upgrade_hints
 from travel_agent.agent.schemas import Constraints
 from travel_agent.agent.trip_request import (
     DESTINATIONS, ORIGINS, EXTRACT_PROMPT, TripRequestDelta, apply_delta,
@@ -87,14 +88,35 @@ def _constraints(req: dict) -> Constraints:
     return Constraints(**fields)
 
 
-def _format(plan, req: dict) -> str:
-    if plan is None:
-        return ("К сожалению, под эти условия варианта нет. Можно поднять бюджет, "
-                "сократить ночи или смягчить требования — скажите, что поменять.")
-    lines = ["✅ **Вот что нашёл:**", "", plan.rationale_parts[0], f"- {plan.rationale_parts[1]}"]
-    lines.append(f"- итого {plan.total_price_rub} ₽" if plan.tour_id else f"- {plan.rationale_parts[2]}")
-    if plan.violations:
-        lines.append(f"\n⚠️ с оговоркой: {', '.join(plan.violations)}")
+def _why(option, options: list, budget: int) -> str:
+    """Короткое честное объяснение, чем вариант хорош, со сравнением — без рекламы."""
+    if option.label == "Экономный":
+        return f"дешевле остальных, экономит деньги при тех же датах"
+    if option.label == "Пакетный тур":
+        cheapest_sep = min((o.total for o in options if o.label != "Пакетный тур"), default=option.total)
+        if option.total < cheapest_sep:
+            return f"выгоднее раздельной сборки на {cheapest_sep - option.total} ₽, перелёт и трансфер уже включены"
+        return "перелёт, отель и трансфер одним пакетом"
+    if option.label == "Лучшее под бюджет":
+        return (f"отель выше классом ({option.hotel['stars']}*, рейтинг {option.hotel['rating']}), "
+                f"укладывается в бюджет с запасом {budget - option.total} ₽")
+    return "подходит под заданные условия"
+
+
+def _format_options(options: list, hints: list[str], req: dict) -> str:
+    if not options:
+        return ("Под эти условия варианта нет. Можно поднять бюджет, сократить ночи "
+                "или смягчить требования — скажите, что поменять, и пересоберу.")
+    budget = req["budget_rub"]
+    lines = [f"Нашёл {len(options)} вариант(а) под ваш бюджет {budget} ₽:\n"]
+    for i, o in enumerate(options, 1):
+        title = o.tour_note if o.tour_id else f"«{_hotel_label(o.hotel)}» {o.hotel['stars']}*"
+        lines.append(f"**{i}. {o.label} — {o.total} ₽**  ·  {title}")
+        lines.append(f"   перелёт {o.flight['airline']} {o.flight_total} ₽ + отель {o.hotel_total} ₽")
+        lines.append(f"   {', '.join(o.features)}")
+        lines.append(f"   _почему_: {_why(o, options, budget)}\n")
+    if hints:
+        lines.append("Можно изменить: " + "; ".join(hints) + ".")
     return "\n".join(lines)
 
 
@@ -135,18 +157,20 @@ async def on_message(message: cl.Message):
         await cl.Message(content=question).send()
         return
 
-    async with cl.Step(name="Подбираю поездку") as step:
+    async with cl.Step(name="Подбираю варианты") as step:
         try:
             search = search_free_request(
                 destination=req["destination"], origin_city=req["origin_city"],
                 nights=req["nights"], travelers_count=req["travelers_count"],
                 budget_rub=req["budget_rub"],
             )
-            plan = select_plan(search, merge_constraints(search, _constraints(req)))
+            merged = merge_constraints(search, _constraints(req))
+            options = build_options(search, merged)
+            hints = upgrade_hints(search, merged, options)
             step.output = _summary(req)
         except ValueError as exc:
             await cl.Message(content=f"{exc}. Уточните направление или параметры.").send()
             return
 
-    await cl.Message(content=f"_Заявка: {_summary(req)}_\n\n" + _format(plan, req)).send()
-    await cl.Message(content="Можно изменить любой параметр — например «пусть будет 180 тысяч» или «давай Казань вместо Сочи».").send()
+    await cl.Message(content=f"_Заявка: {_summary(req)}_\n\n" + _format_options(options, hints, req)).send()
+    await cl.Message(content="Скажите, если что-то поменять — например «пусть будет 180 тысяч», «добавь багаж» или «давай Казань вместо Сочи».").send()
