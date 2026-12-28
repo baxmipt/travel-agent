@@ -46,10 +46,31 @@ uv run python -m travel_agent.mcp_server
 
 Для полного агента подготовьте [индекс Qdrant](homework/rag-mcp/README.md) и локальный `.env` по `.env.example`.
 
+## Поиск по правилам поездок
+
+По умолчанию агент использует `hybrid` из [эксперимента exp2](docs/rag-semantic.md).
+Он объединяет поиск по разделам через Qdrant MCP и BM25, а для одиночного вопроса дополнительно ищет отдельные пункты.
+GigaChat выбирает цитаты и отдельным вызовом проверяет их применимость. При нехватке данных агент указывает, на какую часть вопроса нет ответа.
+При подборе поездки поиск уточняет ссылки на правила. Выбор предложений и расчёт цены остаются в коде планировщика.
+
+Переменная `TRAVEL_RAG_MODE` поддерживает режимы `hybrid`, `qdrant`, `bm25` и `bm25_e5`.
+При недоступности Qdrant агент использует локальный поиск. Для поиска по пунктам без весов E5 доступен BM25.
+Чтобы воспроизвести полную конфигурацию на новой машине, после [настройки Qdrant](homework/rag-mcp/README.md)
+один раз загрузите закреплённую версию E5 в локальный кэш проекта. В подготовленной копии веса уже есть.
+
 ```bash
-uv run --group agent --frozen --env-file .env python -m travel_agent.agent --group G-0002
-uv run --group agent --frozen --env-file .env python -m travel_agent.agent.evaluate
-uv run --group agent --frozen --env-file .env python -m travel_agent.bench.live_fuzz
+uv run --group agent --group rag-e5 --frozen python -c "from travel_agent.rag.embeddings import E5_MODEL, E5_REVISION; from huggingface_hub import snapshot_download; snapshot_download(E5_MODEL, revision=E5_REVISION, cache_dir='.runtime/hf/hub', allow_patterns=['*.json', '*.model', 'model.safetensors'])"
 ```
 
-Тесты: `uv run pytest tests -q`.
+Для запуска агента и проверки на тестовых запросах используются одни и те же группы зависимостей.
+
+```bash
+uv run --group agent --group rag-e5 --frozen --env-file .env python -m travel_agent.agent --group G-0002
+uv run --group agent --group rag-e5 --frozen --env-file .env python -m travel_agent.agent.evaluate
+uv run --group agent --group rag-e5 --frozen --env-file .env python -m travel_agent.bench.live_fuzz
+```
+
+Локальные тесты без обращений к GigaChat запускаются командой `uv run --frozen --group agent --group rag-e5 python -m pytest -q`.
+
+История проверок RAG включает [сравнение методов поиска](docs/rag-experiment.md), [живую генерацию](docs/rag-live.md),
+[проверку цитат](docs/rag-grounding.md), [составные вопросы](docs/rag-compound.md) и [поиск по пунктам](docs/rag-recovery.md).

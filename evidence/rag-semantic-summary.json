@@ -1,0 +1,1276 @@
+{
+  "groups": {
+    "supported": {
+      "exp1": {
+        "n": 28,
+        "passed": 27,
+        "abstained": 0,
+        "partial": 0,
+        "calls": 31,
+        "tokens": 16490,
+        "generation_ms": 9782,
+        "reviewed_pass": 27
+      },
+      "exp2": {
+        "n": 28,
+        "passed": 24,
+        "abstained": 4,
+        "partial": 0,
+        "calls": 53,
+        "tokens": 21581,
+        "generation_ms": 10050,
+        "reviewed_pass": 24
+      }
+    },
+    "unsupported": {
+      "exp1": {
+        "n": 28,
+        "passed": 19,
+        "abstained": 19,
+        "partial": 0,
+        "calls": 48,
+        "tokens": 22385,
+        "generation_ms": 11339,
+        "reviewed_pass": 19
+      },
+      "exp2": {
+        "n": 28,
+        "passed": 28,
+        "abstained": 28,
+        "partial": 0,
+        "calls": 28,
+        "tokens": 17552,
+        "generation_ms": 5437,
+        "reviewed_pass": 28
+      }
+    },
+    "mixed": {
+      "exp1": {
+        "n": 8,
+        "passed": 6,
+        "abstained": 0,
+        "partial": 8,
+        "calls": 16,
+        "tokens": 5307,
+        "generation_ms": 4255,
+        "reviewed_pass": 6
+      },
+      "exp2": {
+        "n": 8,
+        "passed": 6,
+        "abstained": 1,
+        "partial": 7,
+        "calls": 23,
+        "tokens": 5749,
+        "generation_ms": 4780,
+        "reviewed_pass": 6
+      }
+    },
+    "all": {
+      "exp1": {
+        "n": 64,
+        "passed": 52,
+        "abstained": 19,
+        "partial": 8,
+        "calls": 95,
+        "tokens": 44182,
+        "generation_ms": 25376,
+        "reviewed_pass": 52
+      },
+      "exp2": {
+        "n": 64,
+        "passed": 58,
+        "abstained": 33,
+        "partial": 7,
+        "calls": 104,
+        "tokens": 44882,
+        "generation_ms": 20267,
+        "reviewed_pass": 58
+      }
+    }
+  },
+  "pairs": {
+    "exp1": 18,
+    "exp2": 24
+  },
+  "gains": [
+    "N2-03",
+    "N2-07",
+    "N2-09",
+    "N2-13",
+    "N2-14",
+    "N2-18",
+    "N2-22",
+    "N2-23",
+    "N2-24",
+    "P-25"
+  ],
+  "losses": [
+    "P-01",
+    "P-06",
+    "P-15",
+    "P-26"
+  ],
+  "sheet": "8f59b15e3a5ee8ae459840abaf9b36b67806fafa13d52ff156bafc5f35b749a1",
+  "review_matches": true,
+  "calls": 199,
+  "usage": {
+    "input_tokens": 87108,
+    "output_tokens": 1956,
+    "total_tokens": 89064
+  },
+  "dev_calls": 306,
+  "dev_usage": {
+    "input_tokens": 101500,
+    "output_tokens": 3200,
+    "total_tokens": 104700
+  },
+  "dev_passed": {
+    "exp1": 28,
+    "exp2": 29
+  },
+  "dev_n": 35,
+  "combined": {
+    "input_tokens": 188608,
+    "output_tokens": 5156,
+    "total_tokens": 193764
+  },
+  "without_semantic_verdict": {
+    "passed": 58,
+    "changed": [
+      "P-15"
+    ],
+    "verification_calls": 32,
+    "verification_tokens": 4647,
+    "selection_calls": 72,
+    "selection_tokens": 40235
+  },
+  "source_check": {
+    "exp1": {
+      "verbatim": 48,
+      "derived": []
+    },
+    "exp2": {
+      "verbatim": 32,
+      "derived": []
+    }
+  },
+  "results": [
+    {
+      "case": "P-01",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#2"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": false,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": false
+      }
+    },
+    {
+      "case": "N2-01",
+      "exp1": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-02",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_04#1"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_02#1"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-02",
+      "exp1": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-03",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_04#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_04#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-03",
+      "exp1": {
+        "passed": false,
+        "clauses": [
+          "05_agent_behavior_04#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": false
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-04",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#2"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#2"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-04",
+      "exp1": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-05",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-05",
+      "exp1": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-06",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_01#1"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": false,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": false
+      }
+    },
+    {
+      "case": "N2-06",
+      "exp1": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-07",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_01#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_01#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-07",
+      "exp1": {
+        "passed": false,
+        "clauses": [
+          "02_baggage_and_fares_01#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": false
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-08",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#4"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#4"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-08",
+      "exp1": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-09",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#4"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#5"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-09",
+      "exp1": {
+        "passed": false,
+        "clauses": [
+          "05_agent_behavior_03#4"
+        ],
+        "abstained": false,
+        "reviewed_pass": false
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-10",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_03#1",
+          "05_agent_behavior_03#6"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#6"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-10",
+      "exp1": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-11",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_03#2"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_03#2"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-11",
+      "exp1": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-12",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_01#2"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_01#2"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-12",
+      "exp1": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-13",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_01#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_01#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-13",
+      "exp1": {
+        "passed": false,
+        "clauses": [
+          "03_hotel_policy_01#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": false
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-14",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_02#1"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_02#1"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-14",
+      "exp1": {
+        "passed": false,
+        "clauses": [
+          "01_booking_rules_03#1"
+        ],
+        "abstained": false,
+        "reviewed_pass": false
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-15",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_02#2"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": false,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": false
+      }
+    },
+    {
+      "case": "N2-15",
+      "exp1": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-16",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_02#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_02#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-16",
+      "exp1": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-17",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_03#2"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_03#2"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-17",
+      "exp1": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-18",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_03#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_03#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-18",
+      "exp1": {
+        "passed": false,
+        "clauses": [
+          "03_hotel_policy_03#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": false
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-19",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#2"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#2"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-19",
+      "exp1": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-20",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-20",
+      "exp1": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-21",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_02#2"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_02#2"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-21",
+      "exp1": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-22",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_04#5"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_04#5"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-22",
+      "exp1": {
+        "passed": false,
+        "clauses": [
+          "05_agent_behavior_04#5"
+        ],
+        "abstained": false,
+        "reviewed_pass": false
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-23",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_04#4"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_04#4"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-23",
+      "exp1": {
+        "passed": false,
+        "clauses": [
+          "05_agent_behavior_04#4"
+        ],
+        "abstained": false,
+        "reviewed_pass": false
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-24",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_05#1"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_05#1"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-24",
+      "exp1": {
+        "passed": false,
+        "clauses": [
+          "05_agent_behavior_05#1"
+        ],
+        "abstained": false,
+        "reviewed_pass": false
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-25",
+      "exp1": {
+        "passed": false,
+        "clauses": [
+          "01_booking_rules_03#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": false
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_02#4",
+          "05_agent_behavior_02#8"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-25",
+      "exp1": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-26",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_06#4"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": false,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": false
+      }
+    },
+    {
+      "case": "N2-26",
+      "exp1": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-27",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_06#1"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_06#1"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-27",
+      "exp1": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "P-28",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_07#1"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_07#1"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "N2-28",
+      "exp1": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "M2-01",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#1",
+          "05_agent_behavior_05#4"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "M2-02",
+      "exp1": {
+        "passed": false,
+        "clauses": [
+          "05_agent_behavior_04#5"
+        ],
+        "abstained": false,
+        "reviewed_pass": false
+      },
+      "exp2": {
+        "passed": false,
+        "clauses": [],
+        "abstained": true,
+        "reviewed_pass": false
+      }
+    },
+    {
+      "case": "M2-03",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#5"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#5"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "M2-04",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_03#1"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_03#1"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "M2-05",
+      "exp1": {
+        "passed": false,
+        "clauses": [
+          "05_agent_behavior_03#8"
+        ],
+        "abstained": false,
+        "reviewed_pass": false
+      },
+      "exp2": {
+        "passed": false,
+        "clauses": [
+          "05_agent_behavior_03#8"
+        ],
+        "abstained": false,
+        "reviewed_pass": false
+      }
+    },
+    {
+      "case": "M2-06",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_05#2"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_05#2"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "M2-07",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_02#3",
+          "05_agent_behavior_04#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_02#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    },
+    {
+      "case": "M2-08",
+      "exp1": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_06#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      },
+      "exp2": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_06#3"
+        ],
+        "abstained": false,
+        "reviewed_pass": true
+      }
+    }
+  ]
+}

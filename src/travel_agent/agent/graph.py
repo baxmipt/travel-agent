@@ -1,5 +1,6 @@
-import json
+import asyncio
 import inspect
+import json
 import logging
 import re
 import time
@@ -12,10 +13,11 @@ from langchain_core.output_parsers import PydanticOutputParser
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 
+from travel_agent.agent.compound import answer_question
 from travel_agent.agent.destinations import destination_code
 from travel_agent.agent.mcp_clients import ToolClients
+from travel_agent.agent.semantic import answer_with_support
 from travel_agent.agent.prompts import INFO_PROMPT, PARSE_PROMPT, ParsedIntent
-from travel_agent.agent.qdrant import format_context
 from travel_agent.agent.rules import (
     baggage_compromise,
     has_risk,
@@ -211,16 +213,19 @@ def _enforce_contract(answer: dict) -> dict:
     return answer
 
 
-IDENTIFIER = re.compile(r"\b[A-Z]{2}-\d+\b")
-AMOUNT = re.compile(r"\b\d{4,}\b")
-
-
-def _ungrounded(text: str, entries: list[dict]) -> list[str]:
-    """Что в тексте модели не подтверждено источниками: ID и крупные суммы."""
-    sources = " ".join(entry.get("text") or "" for entry in entries)
-    found = [token for token in IDENTIFIER.findall(text) if token not in sources]
-    found += [token for token in AMOUNT.findall(text) if token not in sources]
-    return found
+async def _search_rules(tools, query: str, trace: Trace) -> list[dict]:
+    try:
+        rows = await tools.qdrant_find(query)
+        entries = [e for e in rows if isinstance(e, dict) and e.get("source")
+                   and isinstance(e.get("text"), str) and e["text"].strip()]
+    except Exception as exc:
+        logger.warning("Rule search unavailable (%s)", type(exc).__name__)
+        trace.step("rule_search_failed", error=type(exc).__name__)
+        return []
+    mode = getattr(tools, "rag_mode", "qdrant")
+    trace.step("qdrant-find" if mode in ("qdrant", "hybrid") else "local-search",
+               mode=mode, returned=len(entries))
+    return entries
 
 
 def _ground_refs(answer: AgentAnswer, entries: list[dict]) -> None:
@@ -234,7 +239,6 @@ def _ground_refs(answer: AgentAnswer, entries: list[dict]) -> None:
     answer.rule_refs = grounded + [
         ref for ref in answer.rule_refs if (ref.source, ref.section) not in seen
     ]
-
 
 
 def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=None):
@@ -377,31 +381,32 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
         trace = Trace(state.get("steps"))
         spent = state.get("spent_tokens", 0)
         query = state["turn"]["query"]
-        entries = await tools.qdrant_find(query)
-        trace.step("qdrant-find", returned=len(entries))
-        context = format_context(entries)
-        answer = AgentAnswer("info", decision_rationale="В базе правил не нашлось ответа.")
-        if context:
+
+        async def generate(question, context, prompt=INFO_PROMPT):
+            nonlocal spent
+            if spent >= SESSION_TOKEN_LIMIT:
+                trace.step("session_limit", spent_tokens=spent)
+                return ""
             response = await model.ainvoke([
-                ("system", INFO_PROMPT),
-                ("human", json.dumps({"вопрос": query, "выдержки": context}, ensure_ascii=False)),
+                ("system", prompt),
+                ("human", json.dumps({"вопрос": question, "выдержки": context}, ensure_ascii=False)),
             ])
             trace.step("answer", **_tokens(response))
             spent += sum(_tokens(response).values())
-            text = response.text or ""
-            invented = _ungrounded(text, entries)
-            if invented:
-                trace.step("grounding_failed", tokens=len(invented))
-                answer = _clarify(
-                    "В найденных правилах нет подтверждения части ответа.",
-                    "Уточните вопрос: нужны только сведения из базы правил.",
-                )
-            else:
-                answer.decision_rationale = text or answer.decision_rationale
-                answer.rule_refs = [
-                    RuleRef(entry["source"], entry.get("section") or "", entry.get("document_id"))
-                    for entry in entries if entry.get("source")
-                ]
+            return response.text or ""
+
+        index = tools.clause_index if isinstance(tools, ToolClients) else None
+
+        async def search(text):
+            return await _search_rules(tools, text, trace)
+
+        if index:
+            answer, status = await answer_with_support(
+                query, search, generate, lambda q: asyncio.to_thread(index.rank, q),
+            )
+        else:
+            answer, status = await answer_question(query, search, generate)
+        trace.step("grounding", status=status)
         return {"answer": answer.to_dict(), "steps": trace.steps, "spent_tokens": spent}
 
     async def plan(state: AgentState) -> dict:
@@ -462,8 +467,9 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
         trace.step("search_options", options=len(search["trip_options"]))
 
         constraints = Constraints(**intent["constraints"])
-        rule_entries = await tools.qdrant_find(_rule_query(state["turn"]["query"], effective, constraints))
-        trace.step("qdrant-find", returned=len(rule_entries))
+        rule_entries = await _search_rules(
+            tools, _rule_query(state["turn"]["query"], effective, constraints), trace
+        )
         effective_search = _daytime_search(search) if constraints.no_night_arrival else search
         merged = merge_constraints(effective_search, constraints)
         candidate = select_plan(effective_search, merged, tour_requested=intent["tour_requested"])

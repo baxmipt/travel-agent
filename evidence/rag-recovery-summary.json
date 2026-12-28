@@ -1,0 +1,2990 @@
+{
+  "calls": 288,
+  "usage": {
+    "input_tokens": 127284,
+    "output_tokens": 5913,
+    "total_tokens": 133197
+  },
+  "used_calls": 282,
+  "used_tokens": 130007,
+  "archive": {
+    "n": 137,
+    "failed": [
+      "H-03",
+      "H-07",
+      "H-25",
+      "H-27",
+      "H-33",
+      "H-35",
+      "T-13",
+      "T-15"
+    ],
+    "changed_answers_on_repeat": [
+      "H-40",
+      "V-03"
+    ]
+  },
+  "gains": [
+    "H-03",
+    "H-07",
+    "H-25",
+    "H-27",
+    "H-33",
+    "H-35",
+    "T-13",
+    "T-15"
+  ],
+  "losses": [],
+  "raw_markdown": {
+    "previous": {
+      "verbatim": 159,
+      "derived": [
+        {
+          "case": "H-10",
+          "source": "02_baggage_and_fares_02",
+          "claim": "Вылет в 06:45 ранний. Ранним вылетом считается время отправления до 07:00 по местному времени."
+        },
+        {
+          "case": "H-19",
+          "source": "04_package_tours_01",
+          "claim": "Доплата 8% в пределах порога. Пакетный тур приоритетен при наличии перелёта, отеля и трансфера, если доплата к раздельной покупке составляет не более 10%."
+        },
+        {
+          "case": "H-28",
+          "source": "05_agent_behavior_03",
+          "claim": "Прилёт в 04:10 ночной. Ночным прилётом считается прибытие в интервале 23:00–06:00 по местному времени. Прилёт на следующие сутки определяется по смещению дня."
+        },
+        {
+          "case": "H-40",
+          "source": "05_agent_behavior_03",
+          "claim": "Пакетный тур приоритетен при наличии перелёта, отеля и трансфера, если доплата к раздельной покупке составляет не более 10% и соблюдены ключевые ограничения."
+        },
+        {
+          "case": "R-03",
+          "source": "04_package_tours_01",
+          "claim": "Пакетный тур приоритетен при наличии перелёта, отеля и трансфера, если доплата к раздельной покупке составляет не более 10%."
+        },
+        {
+          "case": "T-01",
+          "source": "02_baggage_and_fares_02",
+          "claim": "Вылет в 07:00 не ранний. Ранним вылетом считается время отправления до 07:00 по местному времени."
+        },
+        {
+          "case": "T-02",
+          "source": "05_agent_behavior_03",
+          "claim": "Прилёт в 05:55 ночной. Ночным прилётом считается прибытие в интервале 23:00–06:00 по местному времени. Прилёт на следующие сутки определяется по смещению дня."
+        },
+        {
+          "case": "T-03",
+          "source": "02_baggage_and_fares_02",
+          "claim": "Пересадка не считается длинной. Длинной пересадкой считается ожидание более 4 часов."
+        },
+        {
+          "case": "T-06",
+          "source": "04_package_tours_01",
+          "claim": "Доплата 10% в пределах порога. Пакетный тур приоритетен при наличии перелёта, отеля и трансфера, если доплата к раздельной покупке составляет не более 10%."
+        },
+        {
+          "case": "C-07",
+          "source": "05_agent_behavior_03",
+          "claim": "Пакетный тур приоритетен при наличии перелёта, отеля и трансфера, если доплата к раздельной покупке составляет не более 10% и соблюдены ключевые ограничения."
+        },
+        {
+          "case": "C-07",
+          "source": "04_package_tours_01",
+          "claim": "Пакетный тур приоритетен при наличии перелёта, отеля и трансфера, если доплата к раздельной покупке составляет не более 10%."
+        },
+        {
+          "case": "V-02",
+          "source": "05_agent_behavior_03",
+          "claim": "Прилёт в 03:15 ночной. Ночным прилётом считается прибытие в интервале 23:00–06:00 по местному времени. Прилёт на следующие сутки определяется по смещению дня."
+        },
+        {
+          "case": "V-06",
+          "source": "05_agent_behavior_03",
+          "claim": "Пакетный тур приоритетен при наличии перелёта, отеля и трансфера, если доплата к раздельной покупке составляет не более 10% и соблюдены ключевые ограничения."
+        },
+        {
+          "case": "B-19",
+          "source": "05_agent_behavior_03",
+          "claim": "Прилёт в 06:00 не ночной. Ночным прилётом считается прибытие в интервале 23:00–06:00 по местному времени. Прилёт на следующие сутки определяется по смещению дня."
+        }
+      ]
+    },
+    "recovery": {
+      "verbatim": 167,
+      "derived": [
+        {
+          "case": "H-10",
+          "source": "02_baggage_and_fares_02",
+          "claim": "Вылет в 06:45 ранний. Ранним вылетом считается время отправления до 07:00 по местному времени."
+        },
+        {
+          "case": "H-19",
+          "source": "04_package_tours_01",
+          "claim": "Доплата 8% в пределах порога. Пакетный тур приоритетен при наличии перелёта, отеля и трансфера, если доплата к раздельной покупке составляет не более 10%."
+        },
+        {
+          "case": "H-28",
+          "source": "05_agent_behavior_03",
+          "claim": "Прилёт в 04:10 ночной. Ночным прилётом считается прибытие в интервале 23:00–06:00 по местному времени. Прилёт на следующие сутки определяется по смещению дня."
+        },
+        {
+          "case": "H-40",
+          "source": "05_agent_behavior_03",
+          "claim": "Пакетный тур приоритетен при наличии перелёта, отеля и трансфера, если доплата к раздельной покупке составляет не более 10% и соблюдены ключевые ограничения."
+        },
+        {
+          "case": "R-03",
+          "source": "04_package_tours_01",
+          "claim": "Пакетный тур приоритетен при наличии перелёта, отеля и трансфера, если доплата к раздельной покупке составляет не более 10%."
+        },
+        {
+          "case": "T-01",
+          "source": "02_baggage_and_fares_02",
+          "claim": "Вылет в 07:00 не ранний. Ранним вылетом считается время отправления до 07:00 по местному времени."
+        },
+        {
+          "case": "T-02",
+          "source": "05_agent_behavior_03",
+          "claim": "Прилёт в 05:55 ночной. Ночным прилётом считается прибытие в интервале 23:00–06:00 по местному времени. Прилёт на следующие сутки определяется по смещению дня."
+        },
+        {
+          "case": "T-03",
+          "source": "02_baggage_and_fares_02",
+          "claim": "Пересадка не считается длинной. Длинной пересадкой считается ожидание более 4 часов."
+        },
+        {
+          "case": "T-06",
+          "source": "04_package_tours_01",
+          "claim": "Доплата 10% в пределах порога. Пакетный тур приоритетен при наличии перелёта, отеля и трансфера, если доплата к раздельной покупке составляет не более 10%."
+        },
+        {
+          "case": "C-07",
+          "source": "05_agent_behavior_03",
+          "claim": "Пакетный тур приоритетен при наличии перелёта, отеля и трансфера, если доплата к раздельной покупке составляет не более 10% и соблюдены ключевые ограничения."
+        },
+        {
+          "case": "C-07",
+          "source": "04_package_tours_01",
+          "claim": "Пакетный тур приоритетен при наличии перелёта, отеля и трансфера, если доплата к раздельной покупке составляет не более 10%."
+        },
+        {
+          "case": "V-02",
+          "source": "05_agent_behavior_03",
+          "claim": "Прилёт в 03:15 ночной. Ночным прилётом считается прибытие в интервале 23:00–06:00 по местному времени. Прилёт на следующие сутки определяется по смещению дня."
+        },
+        {
+          "case": "V-06",
+          "source": "05_agent_behavior_03",
+          "claim": "Пакетный тур приоритетен при наличии перелёта, отеля и трансфера, если доплата к раздельной покупке составляет не более 10% и соблюдены ключевые ограничения."
+        },
+        {
+          "case": "B-19",
+          "source": "05_agent_behavior_03",
+          "claim": "Прилёт в 06:00 не ночной. Ночным прилётом считается прибытие в интервале 23:00–06:00 по местному времени. Прилёт на следующие сутки определяется по смещению дня."
+        }
+      ]
+    }
+  },
+  "sheet": "78e0cf73c609f68b48cc70e655105b32ff2f0198ab3203f99f84c5fa56b6b54d",
+  "review_matches": true,
+  "groups": {
+    "near_miss": {
+      "previous": {
+        "n": 12,
+        "passed": 12,
+        "calls": 12,
+        "tokens": 8213
+      },
+      "recovery": {
+        "n": 12,
+        "passed": 12,
+        "calls": 24,
+        "tokens": 14167
+      }
+    },
+    "all": {
+      "previous": {
+        "n": 169,
+        "passed": 154,
+        "calls": 228,
+        "tokens": 104814
+      },
+      "recovery": {
+        "n": 169,
+        "passed": 162,
+        "calls": 284,
+        "tokens": 130482
+      }
+    },
+    "original": {
+      "previous": {
+        "n": 137,
+        "passed": 128,
+        "calls": 188,
+        "tokens": 85435
+      },
+      "recovery": {
+        "n": 137,
+        "passed": 136,
+        "calls": 234,
+        "tokens": 106873
+      }
+    },
+    "original_negative": {
+      "previous": {
+        "n": 36,
+        "passed": 36,
+        "calls": 36,
+        "tokens": 23241
+      },
+      "recovery": {
+        "n": 36,
+        "passed": 36,
+        "calls": 72,
+        "tokens": 40100
+      }
+    },
+    "negative": {
+      "previous": {
+        "n": 12,
+        "passed": 12,
+        "calls": 12,
+        "tokens": 7912
+      },
+      "recovery": {
+        "n": 12,
+        "passed": 12,
+        "calls": 24,
+        "tokens": 13429
+      }
+    },
+    "challenge": {
+      "previous": {
+        "n": 44,
+        "passed": 37,
+        "calls": 54,
+        "tokens": 25298
+      },
+      "recovery": {
+        "n": 44,
+        "passed": 43,
+        "calls": 61,
+        "tokens": 28293
+      }
+    },
+    "main": {
+      "previous": {
+        "n": 68,
+        "passed": 59,
+        "calls": 85,
+        "tokens": 39242
+      },
+      "recovery": {
+        "n": 68,
+        "passed": 67,
+        "calls": 95,
+        "tokens": 43821
+      }
+    },
+    "two_sections": {
+      "previous": {
+        "n": 12,
+        "passed": 11,
+        "calls": 24,
+        "tokens": 7518
+      },
+      "recovery": {
+        "n": 12,
+        "passed": 11,
+        "calls": 24,
+        "tokens": 7518
+      }
+    },
+    "retrieval": {
+      "previous": {
+        "n": 3,
+        "passed": 3,
+        "calls": 5,
+        "tokens": 1817
+      },
+      "recovery": {
+        "n": 3,
+        "passed": 3,
+        "calls": 5,
+        "tokens": 1817
+      }
+    },
+    "holdout": {
+      "previous": {
+        "n": 24,
+        "passed": 22,
+        "calls": 31,
+        "tokens": 13944
+      },
+      "recovery": {
+        "n": 24,
+        "passed": 24,
+        "calls": 34,
+        "tokens": 15528
+      }
+    },
+    "holdout_negative": {
+      "previous": {
+        "n": 12,
+        "passed": 12,
+        "calls": 12,
+        "tokens": 7116
+      },
+      "recovery": {
+        "n": 12,
+        "passed": 12,
+        "calls": 24,
+        "tokens": 12504
+      }
+    },
+    "compound": {
+      "previous": {
+        "n": 12,
+        "passed": 12,
+        "calls": 25,
+        "tokens": 8508
+      },
+      "recovery": {
+        "n": 12,
+        "passed": 12,
+        "calls": 25,
+        "tokens": 8508
+      }
+    },
+    "mixed": {
+      "previous": {
+        "n": 6,
+        "passed": 6,
+        "calls": 12,
+        "tokens": 3918
+      },
+      "recovery": {
+        "n": 6,
+        "passed": 6,
+        "calls": 12,
+        "tokens": 3918
+      }
+    },
+    "check": {
+      "previous": {
+        "n": 8,
+        "passed": 8,
+        "calls": 17,
+        "tokens": 5954
+      },
+      "recovery": {
+        "n": 8,
+        "passed": 8,
+        "calls": 17,
+        "tokens": 5954
+      }
+    },
+    "check_mixed": {
+      "previous": {
+        "n": 4,
+        "passed": 4,
+        "calls": 8,
+        "tokens": 2755
+      },
+      "recovery": {
+        "n": 4,
+        "passed": 4,
+        "calls": 8,
+        "tokens": 2755
+      }
+    },
+    "blind": {
+      "previous": {
+        "n": 32,
+        "passed": 26,
+        "calls": 40,
+        "tokens": 19379,
+        "masked_pass": 25
+      },
+      "recovery": {
+        "n": 32,
+        "passed": 26,
+        "calls": 50,
+        "tokens": 23609,
+        "masked_pass": 25
+      }
+    },
+    "blind_supported": {
+      "previous": {
+        "n": 20,
+        "passed": 15,
+        "calls": 24,
+        "tokens": 12445,
+        "masked_pass": 14
+      },
+      "recovery": {
+        "n": 20,
+        "passed": 15,
+        "calls": 27,
+        "tokens": 13847,
+        "masked_pass": 14
+      }
+    },
+    "blind_negative": {
+      "previous": {
+        "n": 8,
+        "passed": 7,
+        "calls": 8,
+        "tokens": 4286,
+        "masked_pass": 7
+      },
+      "recovery": {
+        "n": 8,
+        "passed": 7,
+        "calls": 15,
+        "tokens": 7114,
+        "masked_pass": 7
+      }
+    },
+    "blind_mixed": {
+      "previous": {
+        "n": 4,
+        "passed": 4,
+        "calls": 8,
+        "tokens": 2648,
+        "masked_pass": 4
+      },
+      "recovery": {
+        "n": 4,
+        "passed": 4,
+        "calls": 8,
+        "tokens": 2648,
+        "masked_pass": 4
+      }
+    }
+  },
+  "results": [
+    {
+      "case": "X-01",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "X-02",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "X-03",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "X-04",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "X-05",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "X-06",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "X-07",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "X-08",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "X-09",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "X-10",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "X-11",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "X-12",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "N-01",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "N-02",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "N-03",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "N-04",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "N-05",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "N-06",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "N-07",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "N-08",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "N-09",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "N-10",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "N-11",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "N-12",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "H-01",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#2"
+        ]
+      }
+    },
+    {
+      "case": "H-02",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#4"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#4"
+        ]
+      }
+    },
+    {
+      "case": "H-03",
+      "previous": {
+        "passed": false,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_02#3"
+        ]
+      }
+    },
+    {
+      "case": "H-04",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_04#1"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_04#1"
+        ]
+      }
+    },
+    {
+      "case": "H-05",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#2"
+        ]
+      }
+    },
+    {
+      "case": "H-06",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#3"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#3"
+        ]
+      }
+    },
+    {
+      "case": "H-07",
+      "previous": {
+        "passed": false,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_01#1"
+        ]
+      }
+    },
+    {
+      "case": "H-08",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_01#3"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_01#3"
+        ]
+      }
+    },
+    {
+      "case": "H-09",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#4"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#4"
+        ]
+      }
+    },
+    {
+      "case": "H-10",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#1"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#1"
+        ]
+      }
+    },
+    {
+      "case": "H-11",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_03#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_03#2"
+        ]
+      }
+    },
+    {
+      "case": "H-12",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#6"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#6"
+        ]
+      }
+    },
+    {
+      "case": "H-13",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_01#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_01#2"
+        ]
+      }
+    },
+    {
+      "case": "H-14",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_01#4"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_01#4"
+        ]
+      }
+    },
+    {
+      "case": "H-15",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_02#3"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_02#3"
+        ]
+      }
+    },
+    {
+      "case": "H-16",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_02#1"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_02#1"
+        ]
+      }
+    },
+    {
+      "case": "H-17",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_03#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_03#2"
+        ]
+      }
+    },
+    {
+      "case": "H-18",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_03#3"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_03#3"
+        ]
+      }
+    },
+    {
+      "case": "H-19",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#1"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#1"
+        ]
+      }
+    },
+    {
+      "case": "H-20",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#3"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#3"
+        ]
+      }
+    },
+    {
+      "case": "H-21",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_02#3"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_02#3"
+        ]
+      }
+    },
+    {
+      "case": "H-22",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_02#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_02#2"
+        ]
+      }
+    },
+    {
+      "case": "H-23",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_01#7"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_01#7"
+        ]
+      }
+    },
+    {
+      "case": "H-24",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_01#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_01#2"
+        ]
+      }
+    },
+    {
+      "case": "H-25",
+      "previous": {
+        "passed": false,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_02#6",
+          "05_agent_behavior_02#8"
+        ]
+      }
+    },
+    {
+      "case": "H-26",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_02#5"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_02#5"
+        ]
+      }
+    },
+    {
+      "case": "H-27",
+      "previous": {
+        "passed": false,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#5"
+        ]
+      }
+    },
+    {
+      "case": "H-28",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#2"
+        ]
+      }
+    },
+    {
+      "case": "H-29",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_04#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_04#2"
+        ]
+      }
+    },
+    {
+      "case": "H-30",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_04#5"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_04#5"
+        ]
+      }
+    },
+    {
+      "case": "H-31",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_05#1",
+          "05_agent_behavior_05#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_05#1",
+          "05_agent_behavior_05#2"
+        ]
+      }
+    },
+    {
+      "case": "H-32",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#3"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#3"
+        ]
+      }
+    },
+    {
+      "case": "H-33",
+      "previous": {
+        "passed": false,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_06#4"
+        ]
+      }
+    },
+    {
+      "case": "H-34",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_06#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_06#2"
+        ]
+      }
+    },
+    {
+      "case": "H-35",
+      "previous": {
+        "passed": false,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_07#1"
+        ]
+      }
+    },
+    {
+      "case": "H-36",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_07#4"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_07#4"
+        ]
+      }
+    },
+    {
+      "case": "H-37",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#1",
+          "03_hotel_policy_02#3"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#1",
+          "03_hotel_policy_02#3"
+        ]
+      }
+    },
+    {
+      "case": "H-38",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_01#2",
+          "03_hotel_policy_01#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_01#2",
+          "03_hotel_policy_01#2"
+        ]
+      }
+    },
+    {
+      "case": "H-39",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#2",
+          "05_agent_behavior_04#4"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#2",
+          "05_agent_behavior_04#4"
+        ]
+      }
+    },
+    {
+      "case": "H-40",
+      "previous": {
+        "passed": false,
+        "clauses": [
+          "05_agent_behavior_03#7"
+        ]
+      },
+      "recovery": {
+        "passed": false,
+        "clauses": [
+          "05_agent_behavior_03#7"
+        ]
+      }
+    },
+    {
+      "case": "H-41",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#4",
+          "05_agent_behavior_07#1"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#4",
+          "05_agent_behavior_07#1"
+        ]
+      }
+    },
+    {
+      "case": "H-42",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#3",
+          "04_package_tours_02#3"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#3",
+          "04_package_tours_02#3"
+        ]
+      }
+    },
+    {
+      "case": "H-43",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_02#2",
+          "03_hotel_policy_03#1"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_02#2",
+          "03_hotel_policy_03#1"
+        ]
+      }
+    },
+    {
+      "case": "H-44",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_02#3",
+          "05_agent_behavior_04#3",
+          "05_agent_behavior_07#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_02#3",
+          "05_agent_behavior_04#3",
+          "05_agent_behavior_07#2"
+        ]
+      }
+    },
+    {
+      "case": "R-01",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#1"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#1"
+        ]
+      }
+    },
+    {
+      "case": "R-02",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#3",
+          "05_agent_behavior_03#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#3",
+          "05_agent_behavior_03#2"
+        ]
+      }
+    },
+    {
+      "case": "R-03",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#1",
+          "04_package_tours_02#1",
+          "04_package_tours_02#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#1",
+          "04_package_tours_02#1",
+          "04_package_tours_02#2"
+        ]
+      }
+    },
+    {
+      "case": "T-01",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#1"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#1"
+        ]
+      }
+    },
+    {
+      "case": "T-02",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#2"
+        ]
+      }
+    },
+    {
+      "case": "T-03",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#4"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#4"
+        ]
+      }
+    },
+    {
+      "case": "T-04",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_03#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_03#2"
+        ]
+      }
+    },
+    {
+      "case": "T-05",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_03#1"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_03#1"
+        ]
+      }
+    },
+    {
+      "case": "T-06",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#1"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#1"
+        ]
+      }
+    },
+    {
+      "case": "T-07",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#3"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#3"
+        ]
+      }
+    },
+    {
+      "case": "T-08",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_01#3"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_01#3"
+        ]
+      }
+    },
+    {
+      "case": "T-09",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_02#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_02#2"
+        ]
+      }
+    },
+    {
+      "case": "T-10",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_01#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_01#2"
+        ]
+      }
+    },
+    {
+      "case": "T-11",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_03#1"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_03#1"
+        ]
+      }
+    },
+    {
+      "case": "T-12",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_01#2",
+          "05_agent_behavior_03#5"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_01#2",
+          "05_agent_behavior_03#5"
+        ]
+      }
+    },
+    {
+      "case": "T-13",
+      "previous": {
+        "passed": false,
+        "clauses": [
+          "05_agent_behavior_02#6"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#2"
+        ]
+      }
+    },
+    {
+      "case": "T-14",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_02#1"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_02#1"
+        ]
+      }
+    },
+    {
+      "case": "T-15",
+      "previous": {
+        "passed": false,
+        "clauses": [
+          "04_package_tours_02#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#3"
+        ]
+      }
+    },
+    {
+      "case": "T-16",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_02#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_02#2"
+        ]
+      }
+    },
+    {
+      "case": "T-17",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_05#3"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_05#3"
+        ]
+      }
+    },
+    {
+      "case": "T-18",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_04#4"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_04#4"
+        ]
+      }
+    },
+    {
+      "case": "T-19",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_07#3"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_07#3"
+        ]
+      }
+    },
+    {
+      "case": "T-20",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_01#4",
+          "05_agent_behavior_01#7"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_01#4",
+          "05_agent_behavior_01#7"
+        ]
+      }
+    },
+    {
+      "case": "T-21",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#2",
+          "05_agent_behavior_04#1"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#2",
+          "05_agent_behavior_04#1"
+        ]
+      }
+    },
+    {
+      "case": "T-22",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_02#2",
+          "03_hotel_policy_03#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_02#2",
+          "03_hotel_policy_03#2"
+        ]
+      }
+    },
+    {
+      "case": "T-23",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#4",
+          "05_agent_behavior_07#1"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#4",
+          "05_agent_behavior_07#1"
+        ]
+      }
+    },
+    {
+      "case": "T-24",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#3",
+          "04_package_tours_02#3"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#3",
+          "04_package_tours_02#3"
+        ]
+      }
+    },
+    {
+      "case": "U-01",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "U-02",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "U-03",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "U-04",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "U-05",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "U-06",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "U-07",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "U-08",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "U-09",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "U-10",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "U-11",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "U-12",
+      "previous": {
+        "passed": true,
+        "clauses": []
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": []
+      }
+    },
+    {
+      "case": "C-01",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#2",
+          "01_booking_rules_01#4"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#2",
+          "01_booking_rules_01#4"
+        ]
+      }
+    },
+    {
+      "case": "C-02",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#4",
+          "05_agent_behavior_03#1"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#4",
+          "05_agent_behavior_03#1"
+        ]
+      }
+    },
+    {
+      "case": "C-03",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#1",
+          "03_hotel_policy_03#3"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#1",
+          "03_hotel_policy_03#3"
+        ]
+      }
+    },
+    {
+      "case": "C-04",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_02#3",
+          "05_agent_behavior_04#1",
+          "05_agent_behavior_04#3"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_02#3",
+          "05_agent_behavior_04#1",
+          "05_agent_behavior_04#3"
+        ]
+      }
+    },
+    {
+      "case": "C-05",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_01#2",
+          "03_hotel_policy_01#3",
+          "05_agent_behavior_03#8"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_01#2",
+          "03_hotel_policy_01#3",
+          "05_agent_behavior_03#8"
+        ]
+      }
+    },
+    {
+      "case": "C-06",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_03#2",
+          "03_hotel_policy_02#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_03#2",
+          "03_hotel_policy_02#2"
+        ]
+      }
+    },
+    {
+      "case": "C-07",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#1",
+          "04_package_tours_02#2",
+          "05_agent_behavior_03#7"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#1",
+          "04_package_tours_02#2",
+          "05_agent_behavior_03#7"
+        ]
+      }
+    },
+    {
+      "case": "C-08",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#3",
+          "05_agent_behavior_03#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#3",
+          "05_agent_behavior_03#2"
+        ]
+      }
+    },
+    {
+      "case": "C-09",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_01#3",
+          "02_baggage_and_fares_03#1"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_01#3",
+          "02_baggage_and_fares_03#1"
+        ]
+      }
+    },
+    {
+      "case": "C-10",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_07#1",
+          "05_agent_behavior_07#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_07#1",
+          "05_agent_behavior_07#2"
+        ]
+      }
+    },
+    {
+      "case": "C-11",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_02#1",
+          "05_agent_behavior_05#4"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_02#1",
+          "05_agent_behavior_05#4"
+        ]
+      }
+    },
+    {
+      "case": "C-12",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#1",
+          "03_hotel_policy_03#1",
+          "05_agent_behavior_03#1"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#1",
+          "03_hotel_policy_03#1",
+          "05_agent_behavior_03#1"
+        ]
+      }
+    },
+    {
+      "case": "M-01",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#2"
+        ]
+      }
+    },
+    {
+      "case": "M-02",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_01#3"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_01#3"
+        ]
+      }
+    },
+    {
+      "case": "M-03",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_04#1"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_04#1"
+        ]
+      }
+    },
+    {
+      "case": "M-04",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_01#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_01#2"
+        ]
+      }
+    },
+    {
+      "case": "M-05",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#4"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#4"
+        ]
+      }
+    },
+    {
+      "case": "M-06",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#2"
+        ]
+      }
+    },
+    {
+      "case": "V-01",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_01#3",
+          "03_hotel_policy_03#3",
+          "05_agent_behavior_03#8"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_01#3",
+          "03_hotel_policy_03#3",
+          "05_agent_behavior_03#8"
+        ]
+      }
+    },
+    {
+      "case": "V-02",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#3",
+          "05_agent_behavior_03#2"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#3",
+          "05_agent_behavior_03#2"
+        ]
+      }
+    },
+    {
+      "case": "V-03",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#4",
+          "02_baggage_and_fares_02#5",
+          "05_agent_behavior_03#4"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#4",
+          "02_baggage_and_fares_02#5",
+          "05_agent_behavior_03#4"
+        ]
+      }
+    },
+    {
+      "case": "V-04",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_02#1",
+          "03_hotel_policy_02#3"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_02#1",
+          "03_hotel_policy_02#3"
+        ]
+      }
+    },
+    {
+      "case": "V-05",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_02#2",
+          "01_booking_rules_02#3",
+          "05_agent_behavior_04#2",
+          "05_agent_behavior_04#3"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_02#2",
+          "01_booking_rules_02#3",
+          "05_agent_behavior_04#2",
+          "05_agent_behavior_04#3"
+        ]
+      }
+    },
+    {
+      "case": "V-06",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_01#2",
+          "05_agent_behavior_03#7"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_01#2",
+          "05_agent_behavior_03#7"
+        ]
+      }
+    },
+    {
+      "case": "V-07",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_01#3",
+          "03_hotel_policy_01#4"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "03_hotel_policy_01#3",
+          "03_hotel_policy_01#4"
+        ]
+      }
+    },
+    {
+      "case": "V-08",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#2",
+          "05_agent_behavior_03#1",
+          "05_agent_behavior_07#3"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#2",
+          "05_agent_behavior_03#1",
+          "05_agent_behavior_07#3"
+        ]
+      }
+    },
+    {
+      "case": "V-09",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#4"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#4"
+        ]
+      }
+    },
+    {
+      "case": "V-10",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_03#1"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_03#1"
+        ]
+      }
+    },
+    {
+      "case": "V-11",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#9"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#9"
+        ]
+      }
+    },
+    {
+      "case": "V-12",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#3"
+        ]
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#3"
+        ]
+      }
+    },
+    {
+      "case": "B-01",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_04#3"
+        ],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_04#3"
+        ],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-02",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_01#1"
+        ],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_01#1"
+        ],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-03",
+      "previous": {
+        "passed": false,
+        "clauses": [
+          "05_agent_behavior_02#6"
+        ],
+        "masked_pass": false
+      },
+      "recovery": {
+        "passed": false,
+        "clauses": [
+          "05_agent_behavior_02#6"
+        ],
+        "masked_pass": false
+      }
+    },
+    {
+      "case": "B-04",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#5"
+        ],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#5"
+        ],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-05",
+      "previous": {
+        "passed": false,
+        "clauses": [
+          "05_agent_behavior_01#2",
+          "05_agent_behavior_01#5",
+          "05_agent_behavior_05#2",
+          "05_agent_behavior_05#3"
+        ],
+        "masked_pass": false
+      },
+      "recovery": {
+        "passed": false,
+        "clauses": [
+          "05_agent_behavior_01#2",
+          "05_agent_behavior_01#5",
+          "05_agent_behavior_05#2",
+          "05_agent_behavior_05#3"
+        ],
+        "masked_pass": false
+      }
+    },
+    {
+      "case": "B-06",
+      "previous": {
+        "passed": false,
+        "clauses": [],
+        "masked_pass": false
+      },
+      "recovery": {
+        "passed": false,
+        "clauses": [],
+        "masked_pass": false
+      }
+    },
+    {
+      "case": "B-07",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#2"
+        ],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#2"
+        ],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-08",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#3"
+        ],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_03#3"
+        ],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-09",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_04#5"
+        ],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_04#5"
+        ],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-10",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#2"
+        ],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#2"
+        ],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-11",
+      "previous": {
+        "passed": false,
+        "clauses": [
+          "05_agent_behavior_04#4"
+        ],
+        "masked_pass": false
+      },
+      "recovery": {
+        "passed": false,
+        "clauses": [
+          "05_agent_behavior_04#4"
+        ],
+        "masked_pass": false
+      }
+    },
+    {
+      "case": "B-12",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#8"
+        ],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#8"
+        ],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-13",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_01#2"
+        ],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_01#2"
+        ],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-14",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#3"
+        ],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "04_package_tours_01#3"
+        ],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-15",
+      "previous": {
+        "passed": false,
+        "clauses": [],
+        "masked_pass": false
+      },
+      "recovery": {
+        "passed": false,
+        "clauses": [
+          "01_booking_rules_01#1"
+        ],
+        "masked_pass": false
+      }
+    },
+    {
+      "case": "B-16",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_02#1"
+        ],
+        "masked_pass": false
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_02#1"
+        ],
+        "masked_pass": false
+      }
+    },
+    {
+      "case": "B-17",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#2",
+          "03_hotel_policy_03#1"
+        ],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#2",
+          "03_hotel_policy_03#1"
+        ],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-18",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_02#2",
+          "05_agent_behavior_04#2"
+        ],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_02#2",
+          "05_agent_behavior_04#2"
+        ],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-19",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#2",
+          "05_agent_behavior_05#4"
+        ],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "05_agent_behavior_03#2",
+          "05_agent_behavior_05#4"
+        ],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-20",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#4",
+          "01_booking_rules_03#2"
+        ],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#4",
+          "01_booking_rules_03#2"
+        ],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-21",
+      "previous": {
+        "passed": true,
+        "clauses": [],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-22",
+      "previous": {
+        "passed": true,
+        "clauses": [],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-23",
+      "previous": {
+        "passed": true,
+        "clauses": [],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-24",
+      "previous": {
+        "passed": true,
+        "clauses": [],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-25",
+      "previous": {
+        "passed": false,
+        "clauses": [
+          "02_baggage_and_fares_02#5"
+        ],
+        "masked_pass": false
+      },
+      "recovery": {
+        "passed": false,
+        "clauses": [
+          "02_baggage_and_fares_02#5"
+        ],
+        "masked_pass": false
+      }
+    },
+    {
+      "case": "B-26",
+      "previous": {
+        "passed": true,
+        "clauses": [],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-27",
+      "previous": {
+        "passed": true,
+        "clauses": [],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-28",
+      "previous": {
+        "passed": true,
+        "clauses": [],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-29",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#3",
+          "05_agent_behavior_05#4"
+        ],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#3",
+          "05_agent_behavior_05#4"
+        ],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-30",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#4"
+        ],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "01_booking_rules_01#4"
+        ],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-31",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#5"
+        ],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_02#5"
+        ],
+        "masked_pass": true
+      }
+    },
+    {
+      "case": "B-32",
+      "previous": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_01#3"
+        ],
+        "masked_pass": true
+      },
+      "recovery": {
+        "passed": true,
+        "clauses": [
+          "02_baggage_and_fares_01#3"
+        ],
+        "masked_pass": true
+      }
+    }
+  ]
+}
