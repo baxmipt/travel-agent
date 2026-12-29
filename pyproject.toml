@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { name = "baxmipt", email = "325981956+baxmipt@users.noreply.github.com" }
 ]
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.14"
 dependencies = [
     "langchain-core>=1.8,<2",
     "langgraph>=1.2,<2",
@@ -30,4 +30,23 @@ homework-agent = [
     "deepagents==0.7.30",
     "fastmcp==4.1.6",
     "langchain==1.4.9",
+]
+observability = [
+    "mlflow-tracing==3.19.0",
+]
+web = [
+    { include-group = "agent" },
+    { include-group = "observability" },
+    "chainlit==2.3.0",
+    "langchain-core==1.9.5",
+    "fastapi==0.115.14",
+    "python-dotenv==1.2.4",
+]
+
+[tool.uv]
+conflicts = [
+    [
+        { group = "web" },
+        { group = "homework-agent" },
+    ],
 ]

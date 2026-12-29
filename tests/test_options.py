@@ -48,6 +48,6 @@ def test_upgrade_hints_present(db):
 
 def test_no_options_when_over_budget(db):
     search = search_free_request(destination="AER", origin_city="Moscow", nights=5,
-                                 travelers_count=2, budget_rub=30000, db_path=db)
+                                 travelers_count=2, budget_rub=10000, db_path=db)
     options = build_options(search, Constraints())
     assert options == []

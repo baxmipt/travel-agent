@@ -93,3 +93,25 @@ async def test_info_rejects_invented_price():
                                 {"configurable": {"thread_id": "g-3"}})
     answer = state["answer"]
     assert "45000" not in (answer["decision_rationale"] or "")
+
+
+@pytest.mark.anyio
+async def test_info_preserves_the_direction_of_the_package_price_threshold():
+    source = {
+        "rank": 1,
+        "source": "data/documents/04_package_tours.md",
+        "section": "Когда предлагать тур",
+        "document_id": "04_package_tours_01",
+        "text": "Тур приоритетен, если стоит не дороже раздельной сборки более чем на 10%.",
+    }
+    graph = make([source], "Тур приоритетен при надбавке более чем на 10%.")
+    state = await graph.ainvoke(
+        {"turn": {"query": "Всегда ли пакетный тур лучше, чем отдельно билет и отель?"}},
+        {"configurable": {"thread_id": "package-policy"}},
+    )
+    answer = state["answer"]
+    assert answer["outcome_type"] == "info"
+    assert "не превышает 10%" in answer["decision_rationale"]
+    assert "надбавке более чем на 10%" not in answer["decision_rationale"]
+    assert "[1]" in answer["decision_rationale"]
+    assert answer["rule_refs"][0]["document_id"] == "04_package_tours_01"

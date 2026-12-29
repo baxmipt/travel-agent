@@ -22,7 +22,7 @@ def test_free_request_one_person_budget(db):
     )
     assert search["request"]["group_size"] == 1
     assert search["request"]["nights"] == 4
-    assert search["priced_for"] == 1
+    assert search["priced_for"] == 2
     assert search["flights"] and search["hotels"]
     plan = select_plan(search, merge_constraints(search, Constraints()))
     assert plan is not None

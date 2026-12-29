@@ -1,0 +1,15 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "travel-agent": "./src/travel_agent/agent/studio.py:make_graph"
+  },
+  "http": {
+    "cors": {
+      "allow_origins": ["https://smith.langchain.com"],
+      "allow_methods": ["*"],
+      "allow_headers": ["*"],
+      "allow_private_network": true
+    }
+  },
+  "env": ".env"
+}

@@ -136,10 +136,8 @@ def merge_constraints(search: dict, request: Constraints) -> Constraints:
     return merged
 
 
-def pair_violations(flight: dict, hotel: dict, constraints: Constraints, total: int, budget: int) -> list[str]:
+def hotel_violations(hotel: dict, constraints: Constraints) -> list[str]:
     violations = []
-    if constraints.direct_only and not flight.get("is_direct"):
-        violations.append("direct_only")
     if constraints.min_stars and hotel["stars"] < constraints.min_stars:
         violations.append("min_stars")
     if constraints.breakfast_required and not hotel["breakfast_included"]:
@@ -148,16 +146,6 @@ def pair_violations(flight: dict, hotel: dict, constraints: Constraints, total: 
         violations.append("free_cancellation")
     if constraints.quiet_hotel and re.search(NOISY_HOTEL, (hotel.get("notes") or "").casefold()):
         violations.append("noisy_hotel")
-    if constraints.baggage_required and not flight["baggage_included"]:
-        violations.append("baggage")
-    if constraints.no_early_departure and is_early(flight["departure_time"]):
-        violations.append("early_departure")
-    if constraints.max_layover_hours is not None:
-        kind = layover_class(flight)
-        if kind == "long":
-            violations.append("long_layover")
-        elif kind == "unknown" and flight.get("stops", 0) > 0 and constraints.max_layover_hours <= 2:
-            violations.append("layover_unknown")
     if constraints.min_rating and hotel["rating"] < constraints.min_rating:
         violations.append("min_rating")
     for field_name, column, tag in (
@@ -170,6 +158,24 @@ def pair_violations(flight: dict, hotel: dict, constraints: Constraints, total: 
     ):
         if getattr(constraints, field_name) and not hotel.get(column):
             violations.append(tag)
+    return violations
+
+
+def pair_violations(flight: dict, hotel: dict, constraints: Constraints, total: int, budget: int) -> list[str]:
+    violations = []
+    if constraints.direct_only and not flight.get("is_direct"):
+        violations.append("direct_only")
+    violations.extend(hotel_violations(hotel, constraints))
+    if constraints.baggage_required and not flight["baggage_included"]:
+        violations.append("baggage")
+    if constraints.no_early_departure and is_early(flight["departure_time"]):
+        violations.append("early_departure")
+    if constraints.max_layover_hours is not None:
+        kind = layover_class(flight)
+        if kind == "long":
+            violations.append("long_layover")
+        elif kind == "unknown" and flight.get("stops", 0) > 0 and constraints.max_layover_hours <= 2:
+            violations.append("layover_unknown")
     if total > budget:
         violations.append("budget")
     return violations

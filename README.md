@@ -53,3 +53,19 @@ uv run --group agent --frozen --env-file .env python -m travel_agent.bench.live_
 ```
 
 Тесты: `uv run pytest tests -q`.
+
+## Общая версия веб-чата
+
+Ветка `agent/ui-smart`. Создайте локальный `.env` по `.env.example` и укажите свой ключ GigaChat.
+
+```bash
+git fetch origin
+git switch agent/ui-smart
+git pull --ff-only
+uv sync --locked --group web
+uv run --locked --group web python -m travel_agent.db.build
+uv run --locked --group web --env-file .env chainlit run ui/app.py --host 127.0.0.1 --port 51339 --headless
+```
+
+[Запуск MLflow и состав общей версии](docs/team-setup.md).
+[Презентация, схема, ноутбуки и результаты проверки](docs/defense/).
