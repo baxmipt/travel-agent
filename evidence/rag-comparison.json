@@ -1,0 +1,1880 @@
+{
+  "corpus_sha256": "c4211342a9d2775206dffc09a9a487704eff702eca5f5de2f36b2a7c11e697fd",
+  "cases_sha256": "96ec45374ade0aa5bc9732a7783fc5e4b70b6e9d0708139d6570be88734d2122",
+  "sections": 18,
+  "k": 3,
+  "hybrid_depth": 6,
+  "qdrant_encoder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "e5_encoder": "intfloat/multilingual-e5-small",
+  "e5_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "repeats": 3,
+  "seed": 101,
+  "selection_split": "challenge",
+  "selection_order": [
+    "recall",
+    "ndcg",
+    "mrr",
+    "lower_p50"
+  ],
+  "winner": "hybrid",
+  "metrics": {
+    "qdrant": {
+      "challenge": {
+        "n": 44,
+        "hit": 0.7954545454545454,
+        "recall": 0.7613636363636364,
+        "complete": 0.7272727272727273,
+        "mrr": 0.625,
+        "ndcg": 0.6517810859577982
+      },
+      "retrieval": {
+        "n": 24,
+        "hit": 0.9583333333333334,
+        "recall": 0.9583333333333334,
+        "complete": 0.9583333333333334,
+        "mrr": 0.8125,
+        "ndcg": 0.84635458541094
+      },
+      "negative": {
+        "n": 12,
+        "empty": 0
+      },
+      "latency_ms": {
+        "n": 240,
+        "p50": 17.023,
+        "p95": 30.743
+      }
+    },
+    "bm25": {
+      "challenge": {
+        "n": 44,
+        "hit": 0.7727272727272727,
+        "recall": 0.7613636363636364,
+        "complete": 0.75,
+        "mrr": 0.7007575757575758,
+        "ndcg": 0.7100926578712935
+      },
+      "retrieval": {
+        "n": 24,
+        "hit": 1.0,
+        "recall": 1.0,
+        "complete": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "negative": {
+        "n": 12,
+        "empty": 6
+      },
+      "latency_ms": {
+        "n": 240,
+        "p50": 0.568,
+        "p95": 1.407
+      }
+    },
+    "bm25_e5": {
+      "challenge": {
+        "n": 44,
+        "hit": 0.8409090909090909,
+        "recall": 0.8295454545454546,
+        "complete": 0.8181818181818182,
+        "mrr": 0.7462121212121212,
+        "ndcg": 0.760213096748042
+      },
+      "retrieval": {
+        "n": 24,
+        "hit": 1.0,
+        "recall": 1.0,
+        "complete": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "negative": {
+        "n": 12,
+        "empty": 1
+      },
+      "latency_ms": {
+        "n": 240,
+        "p50": 30.542,
+        "p95": 39.311
+      }
+    },
+    "hybrid": {
+      "challenge": {
+        "n": 44,
+        "hit": 0.8863636363636364,
+        "recall": 0.8863636363636364,
+        "complete": 0.8863636363636364,
+        "mrr": 0.7954545454545454,
+        "ndcg": 0.8164922100597277
+      },
+      "retrieval": {
+        "n": 24,
+        "hit": 1.0,
+        "recall": 1.0,
+        "complete": 1.0,
+        "mrr": 0.8958333333333334,
+        "ndcg": 0.923110365327387
+      },
+      "negative": {
+        "n": 12,
+        "empty": 0
+      },
+      "latency_ms": {
+        "n": 240,
+        "p50": 13.782,
+        "p95": 17.309
+      }
+    }
+  },
+  "winner_vs": {
+    "qdrant": {
+      "mean_recall_delta": 0.125,
+      "paired_bootstrap_95": [
+        0.0,
+        0.25
+      ],
+      "wins": 9,
+      "losses": 2
+    },
+    "bm25": {
+      "mean_recall_delta": 0.125,
+      "paired_bootstrap_95": [
+        0.022727272727272728,
+        0.25
+      ],
+      "wins": 7,
+      "losses": 1
+    },
+    "bm25_e5": {
+      "mean_recall_delta": 0.056818181818181816,
+      "paired_bootstrap_95": [
+        -0.045454545454545456,
+        0.17045454545454544
+      ],
+      "wins": 5,
+      "losses": 2
+    }
+  },
+  "rankings": {
+    "H-01": {
+      "qdrant": [
+        "01_booking_rules_01",
+        "01_booking_rules_03",
+        "05_agent_behavior_07"
+      ],
+      "bm25": [
+        "01_booking_rules_01",
+        "05_agent_behavior_06"
+      ],
+      "bm25_e5": [
+        "01_booking_rules_01",
+        "05_agent_behavior_06",
+        "05_agent_behavior_03"
+      ],
+      "hybrid": [
+        "01_booking_rules_01",
+        "01_booking_rules_03",
+        "05_agent_behavior_06"
+      ]
+    },
+    "H-02": {
+      "qdrant": [
+        "01_booking_rules_03",
+        "03_hotel_policy_02",
+        "05_agent_behavior_01"
+      ],
+      "bm25": [
+        "01_booking_rules_01",
+        "05_agent_behavior_06",
+        "05_agent_behavior_01"
+      ],
+      "bm25_e5": [
+        "05_agent_behavior_06",
+        "01_booking_rules_01",
+        "05_agent_behavior_01"
+      ],
+      "hybrid": [
+        "01_booking_rules_01",
+        "05_agent_behavior_01",
+        "05_agent_behavior_04"
+      ]
+    },
+    "H-03": {
+      "qdrant": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03",
+        "01_booking_rules_01"
+      ],
+      "bm25": [
+        "04_package_tours_01",
+        "03_hotel_policy_03",
+        "03_hotel_policy_01"
+      ],
+      "bm25_e5": [
+        "03_hotel_policy_02",
+        "03_hotel_policy_01",
+        "03_hotel_policy_03"
+      ],
+      "hybrid": [
+        "03_hotel_policy_03",
+        "01_booking_rules_01",
+        "03_hotel_policy_01"
+      ]
+    },
+    "H-04": {
+      "qdrant": [
+        "05_agent_behavior_04",
+        "02_baggage_and_fares_01",
+        "01_booking_rules_03"
+      ],
+      "bm25": [
+        "05_agent_behavior_07",
+        "05_agent_behavior_06",
+        "05_agent_behavior_04"
+      ],
+      "bm25_e5": [
+        "05_agent_behavior_07",
+        "05_agent_behavior_04",
+        "05_agent_behavior_06"
+      ],
+      "hybrid": [
+        "05_agent_behavior_04",
+        "05_agent_behavior_07",
+        "02_baggage_and_fares_01"
+      ]
+    },
+    "H-05": {
+      "qdrant": [
+        "01_booking_rules_03",
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03"
+      ],
+      "bm25": [
+        "01_booking_rules_03",
+        "05_agent_behavior_01"
+      ],
+      "bm25_e5": [
+        "01_booking_rules_03",
+        "05_agent_behavior_01",
+        "01_booking_rules_01"
+      ],
+      "hybrid": [
+        "01_booking_rules_03",
+        "02_baggage_and_fares_01",
+        "05_agent_behavior_01"
+      ]
+    },
+    "H-06": {
+      "qdrant": [
+        "01_booking_rules_03",
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03"
+      ],
+      "bm25": [
+        "01_booking_rules_03",
+        "02_baggage_and_fares_01",
+        "04_package_tours_02"
+      ],
+      "bm25_e5": [
+        "01_booking_rules_03",
+        "02_baggage_and_fares_01",
+        "04_package_tours_02"
+      ],
+      "hybrid": [
+        "01_booking_rules_03",
+        "02_baggage_and_fares_01",
+        "04_package_tours_02"
+      ]
+    },
+    "H-07": {
+      "qdrant": [
+        "02_baggage_and_fares_03",
+        "02_baggage_and_fares_01",
+        "03_hotel_policy_01"
+      ],
+      "bm25": [
+        "02_baggage_and_fares_03",
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03"
+      ],
+      "bm25_e5": [
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02"
+      ],
+      "hybrid": [
+        "02_baggage_and_fares_03",
+        "02_baggage_and_fares_02",
+        "04_package_tours_02"
+      ]
+    },
+    "H-08": {
+      "qdrant": [
+        "02_baggage_and_fares_03",
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_02"
+      ],
+      "bm25": [
+        "01_booking_rules_01",
+        "04_package_tours_01",
+        "05_agent_behavior_01"
+      ],
+      "bm25_e5": [
+        "01_booking_rules_01",
+        "04_package_tours_01",
+        "05_agent_behavior_01"
+      ],
+      "hybrid": [
+        "02_baggage_and_fares_03",
+        "01_booking_rules_01",
+        "02_baggage_and_fares_01"
+      ]
+    },
+    "H-09": {
+      "qdrant": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_07"
+      ],
+      "bm25": [
+        "02_baggage_and_fares_02",
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_03"
+      ],
+      "bm25_e5": [
+        "02_baggage_and_fares_03",
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03"
+      ],
+      "hybrid": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_03"
+      ]
+    },
+    "H-10": {
+      "qdrant": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02",
+        "01_booking_rules_01"
+      ],
+      "bm25": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_03"
+      ],
+      "bm25_e5": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_03"
+      ],
+      "hybrid": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02",
+        "02_baggage_and_fares_03"
+      ]
+    },
+    "H-11": {
+      "qdrant": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_03"
+      ],
+      "bm25": [
+        "02_baggage_and_fares_03",
+        "04_package_tours_01",
+        "05_agent_behavior_02"
+      ],
+      "bm25_e5": [
+        "02_baggage_and_fares_03",
+        "02_baggage_and_fares_01",
+        "04_package_tours_01"
+      ],
+      "hybrid": [
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_01"
+      ]
+    },
+    "H-12": {
+      "qdrant": [
+        "02_baggage_and_fares_03",
+        "02_baggage_and_fares_01",
+        "05_agent_behavior_07"
+      ],
+      "bm25": [
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_03",
+        "05_agent_behavior_04"
+      ],
+      "bm25_e5": [
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_03",
+        "05_agent_behavior_04"
+      ],
+      "hybrid": [
+        "02_baggage_and_fares_03",
+        "02_baggage_and_fares_01",
+        "05_agent_behavior_03"
+      ]
+    },
+    "H-13": {
+      "qdrant": [
+        "03_hotel_policy_01",
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02"
+      ],
+      "bm25": [
+        "04_package_tours_01",
+        "02_baggage_and_fares_03",
+        "02_baggage_and_fares_01"
+      ],
+      "bm25_e5": [
+        "04_package_tours_01",
+        "03_hotel_policy_02",
+        "02_baggage_and_fares_01"
+      ],
+      "hybrid": [
+        "05_agent_behavior_02",
+        "03_hotel_policy_01",
+        "04_package_tours_01"
+      ]
+    },
+    "H-14": {
+      "qdrant": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02",
+        "03_hotel_policy_01"
+      ],
+      "bm25": [
+        "03_hotel_policy_01",
+        "05_agent_behavior_03"
+      ],
+      "bm25_e5": [
+        "03_hotel_policy_01",
+        "05_agent_behavior_03",
+        "01_booking_rules_02"
+      ],
+      "hybrid": [
+        "05_agent_behavior_03",
+        "03_hotel_policy_01",
+        "02_baggage_and_fares_02"
+      ]
+    },
+    "H-15": {
+      "qdrant": [
+        "03_hotel_policy_03",
+        "03_hotel_policy_02",
+        "03_hotel_policy_01"
+      ],
+      "bm25": [
+        "02_baggage_and_fares_01",
+        "03_hotel_policy_01",
+        "02_baggage_and_fares_03"
+      ],
+      "bm25_e5": [
+        "03_hotel_policy_01",
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03"
+      ],
+      "hybrid": [
+        "03_hotel_policy_01",
+        "03_hotel_policy_03",
+        "03_hotel_policy_02"
+      ]
+    },
+    "H-16": {
+      "qdrant": [
+        "03_hotel_policy_03",
+        "03_hotel_policy_02",
+        "03_hotel_policy_01"
+      ],
+      "bm25": [
+        "03_hotel_policy_02",
+        "05_agent_behavior_04",
+        "03_hotel_policy_03"
+      ],
+      "bm25_e5": [
+        "03_hotel_policy_02",
+        "05_agent_behavior_04",
+        "03_hotel_policy_03"
+      ],
+      "hybrid": [
+        "03_hotel_policy_02",
+        "03_hotel_policy_03",
+        "05_agent_behavior_04"
+      ]
+    },
+    "H-17": {
+      "qdrant": [
+        "03_hotel_policy_03",
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03"
+      ],
+      "bm25": [
+        "01_booking_rules_01"
+      ],
+      "bm25_e5": [
+        "01_booking_rules_01",
+        "03_hotel_policy_03",
+        "05_agent_behavior_03"
+      ],
+      "hybrid": [
+        "03_hotel_policy_03",
+        "01_booking_rules_01",
+        "02_baggage_and_fares_02"
+      ]
+    },
+    "H-18": {
+      "qdrant": [
+        "03_hotel_policy_03",
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03"
+      ],
+      "bm25": [],
+      "bm25_e5": [
+        "03_hotel_policy_03",
+        "05_agent_behavior_03",
+        "03_hotel_policy_02"
+      ],
+      "hybrid": [
+        "03_hotel_policy_03",
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03"
+      ]
+    },
+    "H-19": {
+      "qdrant": [
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_07",
+        "02_baggage_and_fares_01"
+      ],
+      "bm25": [
+        "04_package_tours_01",
+        "05_agent_behavior_03",
+        "03_hotel_policy_03"
+      ],
+      "bm25_e5": [
+        "04_package_tours_01",
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_03"
+      ],
+      "hybrid": [
+        "02_baggage_and_fares_03",
+        "04_package_tours_01",
+        "02_baggage_and_fares_01"
+      ]
+    },
+    "H-20": {
+      "qdrant": [
+        "04_package_tours_02",
+        "04_package_tours_01",
+        "05_agent_behavior_07"
+      ],
+      "bm25": [
+        "04_package_tours_01",
+        "01_booking_rules_01",
+        "04_package_tours_02"
+      ],
+      "bm25_e5": [
+        "04_package_tours_01",
+        "01_booking_rules_01",
+        "04_package_tours_02"
+      ],
+      "hybrid": [
+        "04_package_tours_01",
+        "04_package_tours_02",
+        "01_booking_rules_01"
+      ]
+    },
+    "H-21": {
+      "qdrant": [
+        "03_hotel_policy_01",
+        "03_hotel_policy_02",
+        "04_package_tours_01"
+      ],
+      "bm25": [
+        "05_agent_behavior_03",
+        "04_package_tours_02",
+        "04_package_tours_01"
+      ],
+      "bm25_e5": [
+        "04_package_tours_01",
+        "04_package_tours_02",
+        "05_agent_behavior_03"
+      ],
+      "hybrid": [
+        "03_hotel_policy_01",
+        "04_package_tours_02",
+        "04_package_tours_01"
+      ]
+    },
+    "H-22": {
+      "qdrant": [
+        "02_baggage_and_fares_01",
+        "04_package_tours_02",
+        "02_baggage_and_fares_03"
+      ],
+      "bm25": [
+        "04_package_tours_02",
+        "03_hotel_policy_01",
+        "02_baggage_and_fares_01"
+      ],
+      "bm25_e5": [
+        "04_package_tours_02",
+        "03_hotel_policy_01",
+        "02_baggage_and_fares_01"
+      ],
+      "hybrid": [
+        "04_package_tours_02",
+        "02_baggage_and_fares_01",
+        "03_hotel_policy_01"
+      ]
+    },
+    "H-23": {
+      "qdrant": [
+        "05_agent_behavior_06",
+        "05_agent_behavior_01",
+        "05_agent_behavior_02"
+      ],
+      "bm25": [
+        "05_agent_behavior_01",
+        "03_hotel_policy_03",
+        "03_hotel_policy_02"
+      ],
+      "bm25_e5": [
+        "05_agent_behavior_01",
+        "03_hotel_policy_03",
+        "03_hotel_policy_02"
+      ],
+      "hybrid": [
+        "05_agent_behavior_01",
+        "05_agent_behavior_06",
+        "03_hotel_policy_03"
+      ]
+    },
+    "H-24": {
+      "qdrant": [
+        "05_agent_behavior_01",
+        "05_agent_behavior_06",
+        "01_booking_rules_03"
+      ],
+      "bm25": [
+        "01_booking_rules_02",
+        "05_agent_behavior_06",
+        "05_agent_behavior_01"
+      ],
+      "bm25_e5": [
+        "05_agent_behavior_06",
+        "05_agent_behavior_01",
+        "03_hotel_policy_01"
+      ],
+      "hybrid": [
+        "05_agent_behavior_01",
+        "05_agent_behavior_06",
+        "03_hotel_policy_01"
+      ]
+    },
+    "H-25": {
+      "qdrant": [
+        "01_booking_rules_03",
+        "05_agent_behavior_05",
+        "04_package_tours_02"
+      ],
+      "bm25": [
+        "01_booking_rules_01",
+        "05_agent_behavior_01",
+        "02_baggage_and_fares_03"
+      ],
+      "bm25_e5": [
+        "05_agent_behavior_01",
+        "05_agent_behavior_02",
+        "01_booking_rules_01"
+      ],
+      "hybrid": [
+        "01_booking_rules_01",
+        "02_baggage_and_fares_03",
+        "01_booking_rules_03"
+      ]
+    },
+    "H-26": {
+      "qdrant": [
+        "03_hotel_policy_02",
+        "05_agent_behavior_04",
+        "01_booking_rules_03"
+      ],
+      "bm25": [
+        "01_booking_rules_01",
+        "03_hotel_policy_02",
+        "05_agent_behavior_04"
+      ],
+      "bm25_e5": [
+        "03_hotel_policy_02",
+        "01_booking_rules_01",
+        "05_agent_behavior_04"
+      ],
+      "hybrid": [
+        "03_hotel_policy_02",
+        "05_agent_behavior_04",
+        "05_agent_behavior_02"
+      ]
+    },
+    "H-27": {
+      "qdrant": [
+        "05_agent_behavior_07",
+        "02_baggage_and_fares_02",
+        "02_baggage_and_fares_01"
+      ],
+      "bm25": [
+        "05_agent_behavior_04",
+        "02_baggage_and_fares_01",
+        "05_agent_behavior_03"
+      ],
+      "bm25_e5": [
+        "05_agent_behavior_04",
+        "02_baggage_and_fares_01",
+        "05_agent_behavior_03"
+      ],
+      "hybrid": [
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_07"
+      ]
+    },
+    "H-28": {
+      "qdrant": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02",
+        "01_booking_rules_01"
+      ],
+      "bm25": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02",
+        "04_package_tours_01"
+      ],
+      "bm25_e5": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02",
+        "04_package_tours_01"
+      ],
+      "hybrid": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02",
+        "01_booking_rules_01"
+      ]
+    },
+    "H-29": {
+      "qdrant": [
+        "02_baggage_and_fares_01",
+        "05_agent_behavior_04",
+        "03_hotel_policy_01"
+      ],
+      "bm25": [
+        "05_agent_behavior_04",
+        "05_agent_behavior_02",
+        "01_booking_rules_02"
+      ],
+      "bm25_e5": [
+        "05_agent_behavior_04",
+        "01_booking_rules_02",
+        "05_agent_behavior_02"
+      ],
+      "hybrid": [
+        "05_agent_behavior_04",
+        "02_baggage_and_fares_01",
+        "01_booking_rules_03"
+      ]
+    },
+    "H-30": {
+      "qdrant": [
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_07"
+      ],
+      "bm25": [
+        "05_agent_behavior_04",
+        "05_agent_behavior_07",
+        "02_baggage_and_fares_03"
+      ],
+      "bm25_e5": [
+        "05_agent_behavior_04",
+        "05_agent_behavior_07",
+        "02_baggage_and_fares_03"
+      ],
+      "hybrid": [
+        "05_agent_behavior_04",
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_07"
+      ]
+    },
+    "H-31": {
+      "qdrant": [
+        "05_agent_behavior_05",
+        "05_agent_behavior_02",
+        "03_hotel_policy_02"
+      ],
+      "bm25": [
+        "05_agent_behavior_05",
+        "01_booking_rules_02",
+        "05_agent_behavior_01"
+      ],
+      "bm25_e5": [
+        "05_agent_behavior_05",
+        "05_agent_behavior_01",
+        "05_agent_behavior_02"
+      ],
+      "hybrid": [
+        "05_agent_behavior_05",
+        "05_agent_behavior_02",
+        "04_package_tours_02"
+      ]
+    },
+    "H-32": {
+      "qdrant": [
+        "01_booking_rules_01",
+        "05_agent_behavior_05",
+        "01_booking_rules_03"
+      ],
+      "bm25": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03",
+        "01_booking_rules_01"
+      ],
+      "bm25_e5": [
+        "01_booking_rules_01",
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02"
+      ],
+      "hybrid": [
+        "01_booking_rules_01",
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03"
+      ]
+    },
+    "H-33": {
+      "qdrant": [
+        "01_booking_rules_03",
+        "05_agent_behavior_06",
+        "05_agent_behavior_01"
+      ],
+      "bm25": [
+        "02_baggage_and_fares_01",
+        "01_booking_rules_02",
+        "04_package_tours_02"
+      ],
+      "bm25_e5": [
+        "05_agent_behavior_07",
+        "04_package_tours_02",
+        "01_booking_rules_02"
+      ],
+      "hybrid": [
+        "04_package_tours_02",
+        "05_agent_behavior_02",
+        "01_booking_rules_03"
+      ]
+    },
+    "H-34": {
+      "qdrant": [
+        "05_agent_behavior_06",
+        "05_agent_behavior_01",
+        "05_agent_behavior_02"
+      ],
+      "bm25": [
+        "05_agent_behavior_06",
+        "05_agent_behavior_05",
+        "05_agent_behavior_04"
+      ],
+      "bm25_e5": [
+        "05_agent_behavior_06",
+        "05_agent_behavior_05",
+        "03_hotel_policy_01"
+      ],
+      "hybrid": [
+        "05_agent_behavior_06",
+        "05_agent_behavior_05",
+        "05_agent_behavior_01"
+      ]
+    },
+    "H-35": {
+      "qdrant": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_07"
+      ],
+      "bm25": [
+        "05_agent_behavior_07",
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_04"
+      ],
+      "bm25_e5": [
+        "05_agent_behavior_07",
+        "05_agent_behavior_04",
+        "02_baggage_and_fares_03"
+      ],
+      "hybrid": [
+        "05_agent_behavior_07",
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_02"
+      ]
+    },
+    "H-36": {
+      "qdrant": [
+        "05_agent_behavior_07",
+        "05_agent_behavior_04",
+        "02_baggage_and_fares_03"
+      ],
+      "bm25": [
+        "05_agent_behavior_07",
+        "01_booking_rules_02",
+        "05_agent_behavior_04"
+      ],
+      "bm25_e5": [
+        "05_agent_behavior_07",
+        "01_booking_rules_02",
+        "03_hotel_policy_02"
+      ],
+      "hybrid": [
+        "05_agent_behavior_07",
+        "05_agent_behavior_04",
+        "02_baggage_and_fares_01"
+      ]
+    },
+    "H-37": {
+      "qdrant": [
+        "03_hotel_policy_02",
+        "05_agent_behavior_04",
+        "01_booking_rules_03"
+      ],
+      "bm25": [
+        "03_hotel_policy_02",
+        "01_booking_rules_03",
+        "03_hotel_policy_03"
+      ],
+      "bm25_e5": [
+        "03_hotel_policy_02",
+        "01_booking_rules_03",
+        "05_agent_behavior_01"
+      ],
+      "hybrid": [
+        "03_hotel_policy_02",
+        "01_booking_rules_03",
+        "05_agent_behavior_05"
+      ]
+    },
+    "H-38": {
+      "qdrant": [
+        "03_hotel_policy_01",
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03"
+      ],
+      "bm25": [
+        "03_hotel_policy_01",
+        "02_baggage_and_fares_01",
+        "05_agent_behavior_03"
+      ],
+      "bm25_e5": [
+        "02_baggage_and_fares_01",
+        "03_hotel_policy_01",
+        "02_baggage_and_fares_03"
+      ],
+      "hybrid": [
+        "03_hotel_policy_01",
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03"
+      ]
+    },
+    "H-39": {
+      "qdrant": [
+        "05_agent_behavior_07",
+        "01_booking_rules_01",
+        "05_agent_behavior_04"
+      ],
+      "bm25": [
+        "01_booking_rules_03",
+        "05_agent_behavior_04",
+        "01_booking_rules_02"
+      ],
+      "bm25_e5": [
+        "01_booking_rules_03",
+        "05_agent_behavior_04",
+        "01_booking_rules_02"
+      ],
+      "hybrid": [
+        "05_agent_behavior_07",
+        "01_booking_rules_03",
+        "05_agent_behavior_04"
+      ]
+    },
+    "H-40": {
+      "qdrant": [
+        "05_agent_behavior_07",
+        "02_baggage_and_fares_03",
+        "02_baggage_and_fares_02"
+      ],
+      "bm25": [
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_03",
+        "04_package_tours_01"
+      ],
+      "bm25_e5": [
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_03",
+        "04_package_tours_01"
+      ],
+      "hybrid": [
+        "02_baggage_and_fares_03",
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03"
+      ]
+    },
+    "H-41": {
+      "qdrant": [
+        "05_agent_behavior_07",
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02"
+      ],
+      "bm25": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03",
+        "05_agent_behavior_06"
+      ],
+      "bm25_e5": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_06"
+      ],
+      "hybrid": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03",
+        "05_agent_behavior_07"
+      ]
+    },
+    "H-42": {
+      "qdrant": [
+        "03_hotel_policy_02",
+        "04_package_tours_02",
+        "03_hotel_policy_03"
+      ],
+      "bm25": [
+        "04_package_tours_01",
+        "04_package_tours_02",
+        "05_agent_behavior_03"
+      ],
+      "bm25_e5": [
+        "04_package_tours_02",
+        "04_package_tours_01",
+        "05_agent_behavior_03"
+      ],
+      "hybrid": [
+        "04_package_tours_02",
+        "04_package_tours_01",
+        "03_hotel_policy_02"
+      ]
+    },
+    "H-43": {
+      "qdrant": [
+        "03_hotel_policy_03",
+        "03_hotel_policy_02",
+        "03_hotel_policy_01"
+      ],
+      "bm25": [
+        "03_hotel_policy_03",
+        "03_hotel_policy_02",
+        "05_agent_behavior_02"
+      ],
+      "bm25_e5": [
+        "03_hotel_policy_03",
+        "03_hotel_policy_02",
+        "01_booking_rules_02"
+      ],
+      "hybrid": [
+        "03_hotel_policy_03",
+        "03_hotel_policy_02",
+        "01_booking_rules_02"
+      ]
+    },
+    "H-44": {
+      "qdrant": [
+        "01_booking_rules_01",
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03"
+      ],
+      "bm25": [
+        "05_agent_behavior_07",
+        "01_booking_rules_02",
+        "05_agent_behavior_02"
+      ],
+      "bm25_e5": [
+        "01_booking_rules_02",
+        "05_agent_behavior_04",
+        "05_agent_behavior_07"
+      ],
+      "hybrid": [
+        "05_agent_behavior_07",
+        "01_booking_rules_02",
+        "02_baggage_and_fares_02"
+      ]
+    },
+    "N-01": {
+      "qdrant": [
+        "03_hotel_policy_01",
+        "02_baggage_and_fares_03",
+        "02_baggage_and_fares_01"
+      ],
+      "bm25": [
+        "05_agent_behavior_05",
+        "02_baggage_and_fares_01",
+        "05_agent_behavior_01"
+      ],
+      "bm25_e5": [
+        "05_agent_behavior_05",
+        "05_agent_behavior_01",
+        "02_baggage_and_fares_01"
+      ],
+      "hybrid": [
+        "02_baggage_and_fares_01",
+        "03_hotel_policy_01",
+        "05_agent_behavior_05"
+      ]
+    },
+    "N-02": {
+      "qdrant": [
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_07"
+      ],
+      "bm25": [
+        "01_booking_rules_02",
+        "05_agent_behavior_03",
+        "05_agent_behavior_01"
+      ],
+      "bm25_e5": [
+        "01_booking_rules_02",
+        "05_agent_behavior_03",
+        "05_agent_behavior_01"
+      ],
+      "hybrid": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_01",
+        "01_booking_rules_02"
+      ]
+    },
+    "N-03": {
+      "qdrant": [
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02"
+      ],
+      "bm25": [],
+      "bm25_e5": [
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02"
+      ],
+      "hybrid": [
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02"
+      ]
+    },
+    "N-04": {
+      "qdrant": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_07",
+        "05_agent_behavior_03"
+      ],
+      "bm25": [
+        "01_booking_rules_03",
+        "03_hotel_policy_02",
+        "05_agent_behavior_05"
+      ],
+      "bm25_e5": [
+        "01_booking_rules_03",
+        "03_hotel_policy_02",
+        "05_agent_behavior_03"
+      ],
+      "hybrid": [
+        "01_booking_rules_03",
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02"
+      ]
+    },
+    "N-05": {
+      "qdrant": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03",
+        "01_booking_rules_01"
+      ],
+      "bm25": [
+        "02_baggage_and_fares_01"
+      ],
+      "bm25_e5": [
+        "02_baggage_and_fares_01",
+        "05_agent_behavior_05",
+        "05_agent_behavior_03"
+      ],
+      "hybrid": [
+        "02_baggage_and_fares_02",
+        "02_baggage_and_fares_01",
+        "05_agent_behavior_03"
+      ]
+    },
+    "N-06": {
+      "qdrant": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03",
+        "03_hotel_policy_01"
+      ],
+      "bm25": [
+        "03_hotel_policy_03",
+        "05_agent_behavior_03",
+        "04_package_tours_02"
+      ],
+      "bm25_e5": [
+        "03_hotel_policy_03",
+        "05_agent_behavior_03",
+        "03_hotel_policy_01"
+      ],
+      "hybrid": [
+        "05_agent_behavior_03",
+        "03_hotel_policy_03",
+        "03_hotel_policy_01"
+      ]
+    },
+    "N-07": {
+      "qdrant": [
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_07",
+        "02_baggage_and_fares_01"
+      ],
+      "bm25": [
+        "04_package_tours_01",
+        "05_agent_behavior_03",
+        "01_booking_rules_02"
+      ],
+      "bm25_e5": [
+        "05_agent_behavior_03",
+        "04_package_tours_01",
+        "01_booking_rules_02"
+      ],
+      "hybrid": [
+        "04_package_tours_01",
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_07"
+      ]
+    },
+    "N-08": {
+      "qdrant": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_07",
+        "05_agent_behavior_03"
+      ],
+      "bm25": [],
+      "bm25_e5": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02",
+        "02_baggage_and_fares_03"
+      ],
+      "hybrid": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_07",
+        "05_agent_behavior_03"
+      ]
+    },
+    "N-09": {
+      "qdrant": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02",
+        "03_hotel_policy_03"
+      ],
+      "bm25": [],
+      "bm25_e5": [
+        "05_agent_behavior_03"
+      ],
+      "hybrid": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02",
+        "03_hotel_policy_03"
+      ]
+    },
+    "N-10": {
+      "qdrant": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_02"
+      ],
+      "bm25": [],
+      "bm25_e5": [
+        "03_hotel_policy_02",
+        "04_package_tours_01",
+        "03_hotel_policy_01"
+      ],
+      "hybrid": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_02"
+      ]
+    },
+    "N-11": {
+      "qdrant": [
+        "03_hotel_policy_01",
+        "05_agent_behavior_07",
+        "05_agent_behavior_03"
+      ],
+      "bm25": [],
+      "bm25_e5": [],
+      "hybrid": [
+        "03_hotel_policy_01",
+        "05_agent_behavior_07",
+        "05_agent_behavior_03"
+      ]
+    },
+    "N-12": {
+      "qdrant": [
+        "05_agent_behavior_06",
+        "05_agent_behavior_05",
+        "05_agent_behavior_03"
+      ],
+      "bm25": [],
+      "bm25_e5": [
+        "05_agent_behavior_06",
+        "03_hotel_policy_02",
+        "03_hotel_policy_03"
+      ],
+      "hybrid": [
+        "05_agent_behavior_06",
+        "05_agent_behavior_05",
+        "05_agent_behavior_03"
+      ]
+    },
+    "R-01": {
+      "qdrant": [
+        "03_hotel_policy_02",
+        "01_booking_rules_03",
+        "03_hotel_policy_03"
+      ],
+      "bm25": [
+        "01_booking_rules_03",
+        "01_booking_rules_01",
+        "01_booking_rules_02"
+      ],
+      "bm25_e5": [
+        "01_booking_rules_03",
+        "01_booking_rules_01",
+        "01_booking_rules_02"
+      ],
+      "hybrid": [
+        "01_booking_rules_03",
+        "03_hotel_policy_03",
+        "03_hotel_policy_01"
+      ]
+    },
+    "R-02": {
+      "qdrant": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02",
+        "03_hotel_policy_03"
+      ],
+      "bm25": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03",
+        "01_booking_rules_01"
+      ],
+      "bm25_e5": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03",
+        "01_booking_rules_01"
+      ],
+      "hybrid": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02",
+        "03_hotel_policy_01"
+      ]
+    },
+    "R-03": {
+      "qdrant": [
+        "04_package_tours_01",
+        "02_baggage_and_fares_03",
+        "04_package_tours_02"
+      ],
+      "bm25": [
+        "04_package_tours_01",
+        "04_package_tours_02",
+        "05_agent_behavior_07"
+      ],
+      "bm25_e5": [
+        "04_package_tours_01",
+        "04_package_tours_02",
+        "05_agent_behavior_03"
+      ],
+      "hybrid": [
+        "04_package_tours_01",
+        "04_package_tours_02",
+        "02_baggage_and_fares_03"
+      ]
+    },
+    "R-04": {
+      "qdrant": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03",
+        "01_booking_rules_01"
+      ],
+      "bm25": [
+        "01_booking_rules_01",
+        "02_baggage_and_fares_02",
+        "04_package_tours_01"
+      ],
+      "bm25_e5": [
+        "01_booking_rules_01",
+        "02_baggage_and_fares_02",
+        "04_package_tours_01"
+      ],
+      "hybrid": [
+        "02_baggage_and_fares_02",
+        "01_booking_rules_01",
+        "05_agent_behavior_03"
+      ]
+    },
+    "R-05": {
+      "qdrant": [
+        "05_agent_behavior_04",
+        "03_hotel_policy_02",
+        "01_booking_rules_02"
+      ],
+      "bm25": [
+        "01_booking_rules_02",
+        "05_agent_behavior_04",
+        "01_booking_rules_03"
+      ],
+      "bm25_e5": [
+        "01_booking_rules_02",
+        "05_agent_behavior_04",
+        "01_booking_rules_03"
+      ],
+      "hybrid": [
+        "05_agent_behavior_04",
+        "01_booking_rules_02",
+        "05_agent_behavior_02"
+      ]
+    },
+    "R-06": {
+      "qdrant": [
+        "05_agent_behavior_04",
+        "05_agent_behavior_07",
+        "01_booking_rules_02"
+      ],
+      "bm25": [
+        "01_booking_rules_02",
+        "05_agent_behavior_04",
+        "05_agent_behavior_07"
+      ],
+      "bm25_e5": [
+        "01_booking_rules_02",
+        "05_agent_behavior_04",
+        "05_agent_behavior_07"
+      ],
+      "hybrid": [
+        "05_agent_behavior_04",
+        "01_booking_rules_02",
+        "05_agent_behavior_07"
+      ]
+    },
+    "R-07": {
+      "qdrant": [
+        "01_booking_rules_03",
+        "01_booking_rules_01",
+        "05_agent_behavior_02"
+      ],
+      "bm25": [
+        "01_booking_rules_03",
+        "03_hotel_policy_02",
+        "05_agent_behavior_05"
+      ],
+      "bm25_e5": [
+        "01_booking_rules_03",
+        "03_hotel_policy_02",
+        "05_agent_behavior_05"
+      ],
+      "hybrid": [
+        "01_booking_rules_03",
+        "01_booking_rules_01",
+        "03_hotel_policy_02"
+      ]
+    },
+    "R-08": {
+      "qdrant": [
+        "01_booking_rules_03",
+        "02_baggage_and_fares_01",
+        "05_agent_behavior_07"
+      ],
+      "bm25": [
+        "01_booking_rules_03",
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03"
+      ],
+      "bm25_e5": [
+        "01_booking_rules_03",
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03"
+      ],
+      "hybrid": [
+        "01_booking_rules_03",
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03"
+      ]
+    },
+    "R-09": {
+      "qdrant": [
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03",
+        "04_package_tours_02"
+      ],
+      "bm25": [
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_03"
+      ],
+      "bm25_e5": [
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_03"
+      ],
+      "hybrid": [
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03",
+        "04_package_tours_01"
+      ]
+    },
+    "R-10": {
+      "qdrant": [
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03",
+        "04_package_tours_02"
+      ],
+      "bm25": [
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_05"
+      ],
+      "bm25_e5": [
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_05"
+      ],
+      "hybrid": [
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03",
+        "04_package_tours_02"
+      ]
+    },
+    "R-11": {
+      "qdrant": [
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03",
+        "04_package_tours_02"
+      ],
+      "bm25": [
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_03"
+      ],
+      "bm25_e5": [
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_03"
+      ],
+      "hybrid": [
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03",
+        "04_package_tours_02"
+      ]
+    },
+    "R-12": {
+      "qdrant": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02",
+        "01_booking_rules_01"
+      ],
+      "bm25": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03",
+        "01_booking_rules_01"
+      ],
+      "bm25_e5": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03",
+        "01_booking_rules_01"
+      ],
+      "hybrid": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02",
+        "01_booking_rules_01"
+      ]
+    },
+    "R-13": {
+      "qdrant": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_07",
+        "05_agent_behavior_03"
+      ],
+      "bm25": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03",
+        "03_hotel_policy_03"
+      ],
+      "bm25_e5": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03",
+        "05_agent_behavior_07"
+      ],
+      "hybrid": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_03",
+        "05_agent_behavior_07"
+      ]
+    },
+    "R-14": {
+      "qdrant": [
+        "02_baggage_and_fares_03",
+        "02_baggage_and_fares_01",
+        "04_package_tours_02"
+      ],
+      "bm25": [
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_01"
+      ],
+      "bm25_e5": [
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_01"
+      ],
+      "hybrid": [
+        "02_baggage_and_fares_03",
+        "02_baggage_and_fares_01",
+        "05_agent_behavior_03"
+      ]
+    },
+    "R-15": {
+      "qdrant": [
+        "02_baggage_and_fares_03",
+        "02_baggage_and_fares_01",
+        "05_agent_behavior_07"
+      ],
+      "bm25": [
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02"
+      ],
+      "bm25_e5": [
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02"
+      ],
+      "hybrid": [
+        "02_baggage_and_fares_03",
+        "02_baggage_and_fares_01",
+        "05_agent_behavior_03"
+      ]
+    },
+    "R-16": {
+      "qdrant": [
+        "03_hotel_policy_01",
+        "05_agent_behavior_04",
+        "05_agent_behavior_03"
+      ],
+      "bm25": [
+        "03_hotel_policy_01",
+        "04_package_tours_01",
+        "05_agent_behavior_03"
+      ],
+      "bm25_e5": [
+        "03_hotel_policy_01",
+        "05_agent_behavior_03",
+        "03_hotel_policy_02"
+      ],
+      "hybrid": [
+        "03_hotel_policy_01",
+        "05_agent_behavior_03",
+        "05_agent_behavior_02"
+      ]
+    },
+    "R-17": {
+      "qdrant": [
+        "03_hotel_policy_01",
+        "03_hotel_policy_03",
+        "03_hotel_policy_02"
+      ],
+      "bm25": [
+        "03_hotel_policy_01",
+        "03_hotel_policy_03",
+        "05_agent_behavior_03"
+      ],
+      "bm25_e5": [
+        "03_hotel_policy_01",
+        "03_hotel_policy_03",
+        "05_agent_behavior_03"
+      ],
+      "hybrid": [
+        "03_hotel_policy_01",
+        "03_hotel_policy_03",
+        "04_package_tours_01"
+      ]
+    },
+    "R-18": {
+      "qdrant": [
+        "03_hotel_policy_01",
+        "03_hotel_policy_02",
+        "03_hotel_policy_03"
+      ],
+      "bm25": [
+        "03_hotel_policy_01",
+        "05_agent_behavior_03",
+        "03_hotel_policy_02"
+      ],
+      "bm25_e5": [
+        "03_hotel_policy_01",
+        "05_agent_behavior_03",
+        "03_hotel_policy_02"
+      ],
+      "hybrid": [
+        "03_hotel_policy_01",
+        "03_hotel_policy_02",
+        "03_hotel_policy_03"
+      ]
+    },
+    "R-19": {
+      "qdrant": [
+        "03_hotel_policy_02",
+        "03_hotel_policy_01",
+        "03_hotel_policy_03"
+      ],
+      "bm25": [
+        "03_hotel_policy_02",
+        "05_agent_behavior_03",
+        "03_hotel_policy_01"
+      ],
+      "bm25_e5": [
+        "03_hotel_policy_02",
+        "05_agent_behavior_03",
+        "03_hotel_policy_01"
+      ],
+      "hybrid": [
+        "03_hotel_policy_02",
+        "03_hotel_policy_01",
+        "04_package_tours_02"
+      ]
+    },
+    "R-20": {
+      "qdrant": [
+        "03_hotel_policy_02",
+        "03_hotel_policy_01",
+        "01_booking_rules_03"
+      ],
+      "bm25": [
+        "03_hotel_policy_02",
+        "03_hotel_policy_03",
+        "05_agent_behavior_02"
+      ],
+      "bm25_e5": [
+        "03_hotel_policy_02",
+        "03_hotel_policy_03",
+        "03_hotel_policy_01"
+      ],
+      "hybrid": [
+        "03_hotel_policy_02",
+        "03_hotel_policy_01",
+        "04_package_tours_02"
+      ]
+    },
+    "R-21": {
+      "qdrant": [
+        "03_hotel_policy_03",
+        "04_package_tours_01",
+        "02_baggage_and_fares_03"
+      ],
+      "bm25": [
+        "03_hotel_policy_03",
+        "04_package_tours_01",
+        "05_agent_behavior_03"
+      ],
+      "bm25_e5": [
+        "03_hotel_policy_03",
+        "04_package_tours_01",
+        "05_agent_behavior_03"
+      ],
+      "hybrid": [
+        "03_hotel_policy_03",
+        "04_package_tours_01",
+        "03_hotel_policy_01"
+      ]
+    },
+    "R-22": {
+      "qdrant": [
+        "03_hotel_policy_03",
+        "03_hotel_policy_02",
+        "03_hotel_policy_01"
+      ],
+      "bm25": [
+        "03_hotel_policy_03",
+        "03_hotel_policy_02",
+        "04_package_tours_02"
+      ],
+      "bm25_e5": [
+        "03_hotel_policy_03",
+        "03_hotel_policy_02",
+        "03_hotel_policy_01"
+      ],
+      "hybrid": [
+        "03_hotel_policy_03",
+        "03_hotel_policy_02",
+        "03_hotel_policy_01"
+      ]
+    },
+    "R-23": {
+      "qdrant": [
+        "02_baggage_and_fares_03",
+        "05_agent_behavior_07",
+        "02_baggage_and_fares_01"
+      ],
+      "bm25": [
+        "04_package_tours_01",
+        "03_hotel_policy_03",
+        "05_agent_behavior_04"
+      ],
+      "bm25_e5": [
+        "04_package_tours_01",
+        "05_agent_behavior_03",
+        "05_agent_behavior_04"
+      ],
+      "hybrid": [
+        "04_package_tours_01",
+        "04_package_tours_02",
+        "02_baggage_and_fares_03"
+      ]
+    },
+    "R-24": {
+      "qdrant": [
+        "04_package_tours_02",
+        "02_baggage_and_fares_01",
+        "04_package_tours_01"
+      ],
+      "bm25": [
+        "04_package_tours_02",
+        "05_agent_behavior_03",
+        "05_agent_behavior_04"
+      ],
+      "bm25_e5": [
+        "04_package_tours_02",
+        "05_agent_behavior_03",
+        "04_package_tours_01"
+      ],
+      "hybrid": [
+        "04_package_tours_02",
+        "05_agent_behavior_04",
+        "04_package_tours_01"
+      ]
+    }
+  }
+}

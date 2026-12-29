@@ -1,0 +1,206 @@
+{
+  "model": "recorded intents and live GigaChat responses matched by prompt, question and context",
+  "mode": "hybrid",
+  "cases": [
+    {
+      "case": "Q-001",
+      "outcome": "recommendation",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-002",
+      "outcome": "recommendation",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-003",
+      "outcome": "recommendation",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-004",
+      "outcome": "clarification",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-005",
+      "outcome": "rejection",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-006",
+      "outcome": "escalation",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": [
+        "flight_id",
+        "hotel_id"
+      ]
+    },
+    {
+      "case": "Q-007",
+      "outcome": "info",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": [],
+      "answer": "Бесплатная отмена допускается только для вариантов, у которых это явно указано в данных. [1]",
+      "sources": [
+        "01_booking_rules_03",
+        "03_hotel_policy_03",
+        "03_hotel_policy_01"
+      ],
+      "answered": true
+    },
+    {
+      "case": "Q-008",
+      "outcome": "clarification",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": null,
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-009",
+      "outcome": "recommendation",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-010",
+      "outcome": "escalation",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-011",
+      "outcome": "recommendation",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-012",
+      "outcome": "info",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": [],
+      "answer": "Ночным прилётом считается прибытие в интервале 23:00–06:00 по местному времени. Прилёт на следующие сутки определяется по смещению дня. [1]",
+      "sources": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02",
+        "03_hotel_policy_01"
+      ],
+      "answered": true
+    },
+    {
+      "case": "Q-013",
+      "outcome": "clarification",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": null,
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-014",
+      "outcome": "clarification",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-015",
+      "outcome": "clarification",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-016",
+      "outcome": "escalation",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-017",
+      "outcome": "recommendation",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-018",
+      "outcome": "clarification",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-019",
+      "outcome": "info",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": [],
+      "answer": "Если тур дешевле, но нарушает ключевое ограничение пользователя, он не может быть выбран как основной вариант. [2]",
+      "sources": [
+        "04_package_tours_01",
+        "04_package_tours_02",
+        "02_baggage_and_fares_03"
+      ],
+      "answered": true
+    },
+    {
+      "case": "Q-020",
+      "outcome": "recommendation",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    }
+  ],
+  "summary": {
+    "cases": 20,
+    "errors": 0,
+    "intent_parse_failures": 0,
+    "outcome": {
+      "passed": 20,
+      "checked": 20
+    },
+    "entities_exact": {
+      "passed": 8,
+      "checked": 9
+    },
+    "entities": {
+      "flight_id": {
+        "passed": 5,
+        "checked": 6
+      },
+      "hotel_id": {
+        "passed": 6,
+        "checked": 7
+      },
+      "tour_id": {
+        "passed": 2,
+        "checked": 2
+      }
+    },
+    "within_budget": {
+      "passed": 7,
+      "checked": 7
+    },
+    "constraints": {
+      "passed": 7,
+      "checked": 7
+    }
+  },
+  "same_outcome_ids_price_without_rag": 20
+}

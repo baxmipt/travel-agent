@@ -12,13 +12,20 @@ dependencies = [
     "langgraph>=1.2,<2",
     "mcp>=2,<3",
     "pydantic>=2,<3",
+    "pymorphy3>=2.0,<3",
 ]
 
 [build-system]
 requires = ["uv_build>=0.13.1,<0.14.0"]
 build-backend = "uv_build"
 
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
 [dependency-groups]
+rag-e5 = [
+    "sentence-transformers>=5,<7",
+]
 dev = [
     "pytest>=9.2.0",
 ]

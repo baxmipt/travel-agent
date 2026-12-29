@@ -1,0 +1,206 @@
+{
+  "model": "recorded intents and info answers, citations remapped by source and section",
+  "mode": "hybrid",
+  "cases": [
+    {
+      "case": "Q-001",
+      "outcome": "recommendation",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-002",
+      "outcome": "recommendation",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-003",
+      "outcome": "recommendation",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-004",
+      "outcome": "clarification",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-005",
+      "outcome": "rejection",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-006",
+      "outcome": "escalation",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": [
+        "flight_id",
+        "hotel_id"
+      ]
+    },
+    {
+      "case": "Q-007",
+      "outcome": "info",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": [],
+      "answer": "Информация о том, можно ли бесплатно отменить бронирование отеля, зависит от условий конкретного отеля. Согласно источнику [1], бесплатная отмена возможна только для вариантов, у которых это явно указано в данных. Если правила отмены неизвестны, агент не должен обещать бесплатный возврат.",
+      "sources": [
+        "01_booking_rules_03",
+        "03_hotel_policy_03",
+        "03_hotel_policy_01"
+      ],
+      "answered": true
+    },
+    {
+      "case": "Q-008",
+      "outcome": "clarification",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": null,
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-009",
+      "outcome": "recommendation",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-010",
+      "outcome": "escalation",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-011",
+      "outcome": "recommendation",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-012",
+      "outcome": "info",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": [],
+      "answer": "Ночным прилётом считается прибытие в интервале 23:00–06:00 по местному времени. Это правило учитывается при подборе вариантов путешествия, особенно для семей с детьми, которым по умолчанию не рекомендуется такой прилёт, если есть сопоставимая по цене дневная альтернатива [1, 2].",
+      "sources": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02",
+        "03_hotel_policy_01"
+      ],
+      "answered": true
+    },
+    {
+      "case": "Q-013",
+      "outcome": "clarification",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": null,
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-014",
+      "outcome": "clarification",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-015",
+      "outcome": "clarification",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-016",
+      "outcome": "escalation",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-017",
+      "outcome": "recommendation",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-018",
+      "outcome": "clarification",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    },
+    {
+      "case": "Q-019",
+      "outcome": "info",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": [],
+      "answer": "Пакетный тур приоритетен, если включает перелёт, отель и трансфер, а доплата к раздельной покупке составляет не более 10% [1].\nНе всегда пакетный тур лучше, чем отдельно купленные билеты и отель.\nСогласно правилам подбора пакетных туров, агент должен учитывать несколько факторов:\n- Гибкость: если тур не позволяет гибко менять даты или питание, агент обязан указать эти ограничения ([1]).\n- Нестандартные требования: если в группе есть нестандартные требования по багажу, пересадкам или размещению детей, агент не должен автоматически предпочитать пакетный тур без проверки деталей ([2]).\n- Ключевые ограничения пользователя: если тур дешевле, но нарушает ключевые ограничения пользователя, он не может быть выбран как основной вариант ([2]).\n- Категория отеля: если в туре включен отель ниже желаемой категории, агент обязан отметить это как компромисс ([2]).\nТаким образом, выбор зависит от индивидуальных потребностей и ограничений путешественника.",
+      "sources": [
+        "04_package_tours_01",
+        "04_package_tours_02",
+        "02_baggage_and_fares_03"
+      ],
+      "answered": true
+    },
+    {
+      "case": "Q-020",
+      "outcome": "recommendation",
+      "same_outcome_ids_price_without_rag": true,
+      "retrieval": "hybrid",
+      "mismatched_entities": []
+    }
+  ],
+  "summary": {
+    "cases": 20,
+    "errors": 0,
+    "intent_parse_failures": 0,
+    "outcome": {
+      "passed": 20,
+      "checked": 20
+    },
+    "entities_exact": {
+      "passed": 8,
+      "checked": 9
+    },
+    "entities": {
+      "flight_id": {
+        "passed": 5,
+        "checked": 6
+      },
+      "hotel_id": {
+        "passed": 6,
+        "checked": 7
+      },
+      "tour_id": {
+        "passed": 2,
+        "checked": 2
+      }
+    },
+    "within_budget": {
+      "passed": 7,
+      "checked": 7
+    },
+    "constraints": {
+      "passed": 7,
+      "checked": 7
+    }
+  },
+  "same_outcome_ids_price_without_rag": 20
+}
