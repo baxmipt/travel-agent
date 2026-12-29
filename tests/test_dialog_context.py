@@ -31,6 +31,29 @@ def test_short_origin_one_way_and_today():
     assert bind_short_reply("сегодня", ("start_date", "end_date")).start_date == date.today().isoformat()
 
 
+def test_boolean_reply_is_bound_only_to_one_asked_boolean():
+    for field in ("baggage_required", "with_child"):
+        for text, value in (("Да", True), ("Ага!", True), ("Yes", True), ("Нет", False), ("No", False)):
+            assert bind_short_reply(text, (field,)).model_dump(exclude_none=True) == {field: value}
+    assert bind_short_reply("Да", ("baggage_required", "with_child")) is None
+    assert bind_short_reply("Да", ("budget_rub", "confirm")) is None
+    assert bind_short_reply("Да, но только если бесплатно", ("baggage_required",)) is None
+    with pytest.raises(ReplyValidationError, match="тип поездки"):
+        bind_short_reply("Да", ("round_trip", "flight_needed"))
+
+
+def test_baggage_answer_preserves_other_trip_fields():
+    original = {"destination": "AER", "origin_city": "Moscow", "flight_needed": True,
+                "round_trip": True, "travelers_count": 5, "with_child": False,
+                "budget_rub": 35000, "visa_risk": True}
+    for text, value in (("Да", True), ("Да, нужен", True), ("Багаж нужен", True),
+                        ("Нет", False), ("Нет, не нужен", False), ("Достаточно ручной клади", False)):
+        request = original.copy()
+        delta = bind_short_reply(text, ("baggage_required",))
+        apply_delta(request, delta)
+        assert request == {**original, "baggage_required": value}
+
+
 def test_model_cannot_invent_a_destination_or_price_for_a_number():
     request = {"destination": "AER", "origin_city": "St Petersburg", "budget_rub": 90000}
     apply_delta(request, TripRequestDelta(destination_code="IST", origin_city="Moscow"), text="Москва")

@@ -16,6 +16,12 @@ def bind_short_reply(text: str, fields) -> TripRequestDelta | None:
     message = text.casefold().strip().rstrip(".!?").strip()
     if not fields:
         return None
+    if fields in ({"baggage_required"}, {"with_child"}):
+        answers = {"да": True, "ага": True, "угу": True, "конечно": True,
+                   "yes": True, "yeah": True, "yep": True, "sure": True,
+                   "нет": False, "неа": False, "no": False, "nope": False}
+        if message in answers:
+            return TripRequestDelta(**{next(iter(fields)): answers[message]})
     counts = fields & {"nights", "travelers_count", "rooms_count", "budget_rub"}
     number = re.fullmatch(r"[+-]?\d+(?:[.,]\d+)?", message)
     if number:
@@ -52,7 +58,10 @@ def bind_short_reply(text: str, fields) -> TripRequestDelta | None:
         if message in offsets:
             return TripRequestDelta(start_date=(date.today() + timedelta(days=offsets[message])).isoformat())
     if fields == {"baggage_required"}:
-        if re.fullmatch(r"(?:в руках понесу|ручная кладь|только ручная кладь|carry[- ]on(?: only)?)", message):
+        if re.fullmatch(r"(?:да[,\s]+)?(?:багаж )?нужен(?: багаж)?", message):
+            return TripRequestDelta(baggage_required=True)
+        if re.fullmatch(r"(?:нет[,\s]+)?(?:багаж )?не нужен(?: багаж)?|"
+                        r"в руках понесу|(?:только )?ручная кладь|достаточно ручной клади|carry[- ]on(?: only)?", message):
             return TripRequestDelta(baggage_required=False)
     return None
 
