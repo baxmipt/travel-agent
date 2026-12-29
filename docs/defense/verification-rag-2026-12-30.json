@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-30",
+  "scope": "Проверка интеграции exp2 и регрессий веб-чата с живым GigaChat",
+  "source_sha256": "b3f5f22c0ecbc24094b782a8153f487ac2ff5ac18b92e1e3b99ba8ac10d6e1c3",
+  "rag_source_commit": "673552768983f36d6876df7fffecfc9b504eef4b",
+  "repository_tests": {
+    "passed": 241,
+    "failed": 0
+  },
+  "live": {
+    "port": 51339,
+    "sessions": 30,
+    "turns": 105,
+    "passed_sessions": 30,
+    "failed_sessions": 0,
+    "regression_sessions": 19,
+    "regression_turns": 90,
+    "rag_sessions": 11,
+    "rag_turns": 15,
+    "trace_roots_verified": 105,
+    "trace_errors": 0,
+    "checks": [
+      "Состояние заявки и карточки",
+      "Кризисная пауза и возобновление",
+      "Города, даты, бюджет и перелёт",
+      "Справки без изменения заявки",
+      "Английские вопросы и ответы",
+      "Частичный ответ и отказ при отсутствии данных",
+      "Реальные hybrid Qdrant и BM25 + E5",
+      "Токены и стоимость в MLflow"
+    ]
+  },
+  "index": {
+    "sections": 18,
+    "documents": 5,
+    "clauses": 80,
+    "remote": "Qdrant MCP",
+    "ranker": "BM25 + E5",
+    "path": ".runtime/knowledge-base-exp2-2026-12-30"
+  },
+  "unchanged_graph_functions": {
+    "prepare_input": true,
+    "parse": true,
+    "route": true,
+    "without_group": true,
+    "get_group": true,
+    "prepare_request": true,
+    "search_catalog": true,
+    "apply_constraints": true,
+    "select_answer": true,
+    "finish": true
+  },
+  "rag_live_usage": {
+    "llm_calls": 42,
+    "usage": {
+      "input_tokens": 8392,
+      "output_tokens": 1108,
+      "cache_read_input_tokens": 45287
+    },
+    "estimated_cost_rub": 0.6175,
+    "currency": "RUB",
+    "is_estimate": true
+  }
+}

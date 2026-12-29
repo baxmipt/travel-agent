@@ -1,40 +1,235 @@
 <mxfile host="app.diagrams.net">
-  <diagram id="travel-agent" name="Архитектура">
-    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1169" pageHeight="827">
+  <diagram id="overview" name="Архитектура">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1440" pageHeight="810" background="#F5F8FB">
       <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
-        <mxCell id="entry" value="Терминал&#xa;Запрос и ID группы" style="rounded=1;whiteSpace=wrap;fillColor=#F3F8FA;strokeColor=#597B87;fontSize=15;" vertex="1" parent="1">
-          <mxGeometry x="40" y="120" width="200" height="80" as="geometry"/>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="canvas" value="" style="fillColor=#F5F8FB;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="0" width="1440" height="810" />
         </mxCell>
-        <mxCell id="graph" value="LangGraph&#xa;Разбор запроса, маршрутизация и ответ" style="rounded=1;whiteSpace=wrap;fillColor=#DDF2EF;strokeColor=#006E64;fontSize=15;" vertex="1" parent="1">
-          <mxGeometry x="330" y="110" width="320" height="100" as="geometry"/>
+        <mxCell id="title" value="Travel-agent · архитектура" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=36;fontColor=#172D40;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="38" width="1320" height="47" />
         </mxCell>
-        <mxCell id="output" value="Ответ&#xa;Исход, вариант и обоснование" style="rounded=1;whiteSpace=wrap;fillColor=#F3F8FA;strokeColor=#597B87;fontSize=15;" vertex="1" parent="1">
-          <mxGeometry x="740" y="120" width="230" height="80" as="geometry"/>
+        <mxCell id="subtitle" value="Веб-чат собирает свободную заявку. Консоль работает с профилем учебной группы." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=19;fontColor=#42586A;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="87" width="1320" height="30" />
         </mxCell>
-        <mxCell id="model" value="GigaChat&#xa;Извлечение параметров и ответы по правилам" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#597B87;fontSize=14;" vertex="1" parent="1">
-          <mxGeometry x="350" y="10" width="280" height="70" as="geometry"/>
+        <mxCell id="web-lane" value="" style="rounded=1;arcSize=4;fillColor=#E8F6F2;strokeColor=#E8F6F2;strokeWidth=1;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="139" width="640" height="518" />
         </mxCell>
-        <mxCell id="rules" value="Правила подбора&#xa;Бюджет, ограничения и риски" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#597B87;fontSize=14;" vertex="1" parent="1">
-          <mxGeometry x="40" y="310" width="240" height="80" as="geometry"/>
+        <mxCell id="web-title" value="Веб-чат" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=25;fontColor=#076D64;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="84" y="154" width="590" height="34" />
         </mxCell>
-        <mxCell id="db" value="MCP · SQLite&#xa;Профили и предложения" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#597B87;fontSize=14;" vertex="1" parent="1">
-          <mxGeometry x="320" y="310" width="240" height="80" as="geometry"/>
+        <mxCell id="web-subtitle" value="Свободный диалог в браузере" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=15;fontColor=#42586A;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="84" y="189" width="590" height="24" />
         </mxCell>
-        <mxCell id="rag" value="MCP · Qdrant&#xa;Поиск по пяти документам" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#597B87;fontSize=14;" vertex="1" parent="1">
-          <mxGeometry x="600" y="310" width="240" height="80" as="geometry"/>
+        <mxCell id="web-0" value="&lt;div style=&quot;font-size:19px;font-weight:700;color:#076D64&quot;&gt;Реплика пользователя&lt;/div&gt;&lt;div style=&quot;font-size:15px;line-height:1.26;color:#42586A;margin-top:3px&quot;&gt;Город, даты, состав и пожелания&lt;/div&gt;" style="rounded=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#DCE6ED;strokeWidth=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=14;spacingRight=12;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="84" y="224" width="345" height="52" />
         </mxCell>
-        <mxCell id="memory" value="Состояние диалога&#xa;Группа, новые параметры и прошлый вариант" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#597B87;fontSize=14;" vertex="1" parent="1">
-          <mxGeometry x="860" y="310" width="240" height="80" as="geometry"/>
+        <mxCell id="web-1" value="&lt;div style=&quot;font-size:19px;font-weight:700;color:#076D64&quot;&gt;Chainlit&lt;/div&gt;&lt;div style=&quot;font-size:15px;line-height:1.26;color:#42586A;margin-top:3px&quot;&gt;Слияние полей, уточнения и ручная проверка&lt;br&gt;Память заявки в сессии чата&lt;/div&gt;" style="rounded=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#DCE6ED;strokeWidth=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=14;spacingRight=12;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="84" y="302" width="345" height="81" />
         </mxCell>
-        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#006E64;" edge="1" parent="1" source="entry" target="graph"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#006E64;" edge="1" parent="1" source="graph" target="output"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#006E64;" edge="1" parent="1" source="graph" target="model"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#006E64;" edge="1" parent="1" source="graph" target="rules"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#006E64;" edge="1" parent="1" source="graph" target="db"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#006E64;" edge="1" parent="1" source="graph" target="rag"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#006E64;" edge="1" parent="1" source="graph" target="memory"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="web-main-1" edge="1" parent="1" source="web-0" target="web-1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#076D64;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="web-2" value="&lt;div style=&quot;font-size:19px;font-weight:700;color:#076D64&quot;&gt;Подбор и сравнение&lt;/div&gt;&lt;div style=&quot;font-size:15px;line-height:1.26;color:#42586A;margin-top:3px&quot;&gt;merge_constraints → build_options&lt;br&gt;Отдельный подбор отеля без перелёта&lt;/div&gt;" style="rounded=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#DCE6ED;strokeWidth=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=14;spacingRight=12;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="84" y="416" width="345" height="79" />
+        </mxCell>
+        <mxCell id="web-main-2" edge="1" parent="1" source="web-1" target="web-2" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#076D64;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="web-3" value="&lt;div style=&quot;font-size:19px;font-weight:700;color:#076D64&quot;&gt;Ответ в чате&lt;/div&gt;&lt;div style=&quot;font-size:15px;line-height:1.26;color:#42586A;margin-top:3px&quot;&gt;Карточки с ценами, уточнение&lt;br&gt;или пауза для проверки документов&lt;/div&gt;" style="rounded=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#DCE6ED;strokeWidth=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=14;spacingRight=12;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="84" y="528" width="345" height="74" />
+        </mxCell>
+        <mxCell id="web-main-3" edge="1" parent="1" source="web-2" target="web-3" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#076D64;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="web-io-0" value="&lt;div style=&quot;font-size:17px;font-weight:700;color:#076D64&quot;&gt;GigaChat&lt;/div&gt;&lt;div style=&quot;font-size:14px;line-height:1.26;color:#42586A;margin-top:3px&quot;&gt;Текст → TripRequestDelta&lt;br&gt;Вступления и справки&lt;/div&gt;" style="rounded=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#DCE6ED;strokeWidth=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=14;spacingRight=12;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="462" y="225" width="214" height="71" />
+        </mxCell>
+        <mxCell id="web-connection-0" edge="1" parent="1" source="web-1" target="web-io-0" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#076D64;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="438" y="318.2" />
+              <mxPoint x="438" y="260.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="web-io-1" value="&lt;div style=&quot;font-size:17px;font-weight:700;color:#076D64&quot;&gt;SQLite напрямую&lt;/div&gt;&lt;div style=&quot;font-size:14px;line-height:1.26;color:#42586A;margin-top:3px&quot;&gt;search_free_request&lt;br&gt;Рейсы, отели и туры&lt;/div&gt;" style="rounded=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#DCE6ED;strokeWidth=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=14;spacingRight=12;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="462" y="307" width="214" height="71" />
+        </mxCell>
+        <mxCell id="web-connection-1" edge="1" parent="1" source="web-1" target="web-io-1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#076D64;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="web-io-2" value="&lt;div style=&quot;font-size:17px;font-weight:700;color:#076D64&quot;&gt;Файлы правил&lt;/div&gt;&lt;div style=&quot;font-size:14px;line-height:1.26;color:#42586A;margin-top:3px&quot;&gt;Текст .md в промпте&lt;br&gt;при ответе на справку&lt;/div&gt;" style="rounded=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#DCE6ED;strokeWidth=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=14;spacingRight=12;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="462" y="419" width="214" height="71" />
+        </mxCell>
+        <mxCell id="web-connection-2" edge="1" parent="1" source="web-1" target="web-io-2" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#076D64;exitX=1;exitY=0.82;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="454" y="368.42" />
+              <mxPoint x="454" y="454.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cli-lane" value="" style="rounded=1;arcSize=4;fillColor=#EEF2FC;strokeColor=#EEF2FC;strokeWidth=1;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="740" y="139" width="640" height="518" />
+        </mxCell>
+        <mxCell id="cli-title" value="Консоль" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=25;fontColor=#354F9B;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="764" y="154" width="590" height="34" />
+        </mxCell>
+        <mxCell id="cli-subtitle" value="Учебная группа и подробная трасса" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=15;fontColor=#42586A;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="764" y="189" width="590" height="24" />
+        </mxCell>
+        <mxCell id="cli-0" value="&lt;div style=&quot;font-size:19px;font-weight:700;color:#354F9B&quot;&gt;Запрос пользователя&lt;/div&gt;&lt;div style=&quot;font-size:15px;line-height:1.26;color:#42586A;margin-top:3px&quot;&gt;Для подбора передаётся ID группы&lt;/div&gt;" style="rounded=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#DCE6ED;strokeWidth=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=14;spacingRight=12;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="764" y="224" width="345" height="52" />
+        </mxCell>
+        <mxCell id="cli-1" value="&lt;div style=&quot;font-size:19px;font-weight:700;color:#354F9B&quot;&gt;LangGraph&lt;/div&gt;&lt;div style=&quot;font-size:15px;line-height:1.26;color:#42586A;margin-top:3px&quot;&gt;Разбор, маршрутизация и проверка исхода&lt;br&gt;Память графа в процессе по thread_id&lt;/div&gt;" style="rounded=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#DCE6ED;strokeWidth=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=14;spacingRight=12;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="764" y="302" width="345" height="81" />
+        </mxCell>
+        <mxCell id="cli-main-1" edge="1" parent="1" source="cli-0" target="cli-1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#354F9B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="cli-2" value="&lt;div style=&quot;font-size:19px;font-weight:700;color:#354F9B&quot;&gt;Проверка и выбор плана&lt;/div&gt;&lt;div style=&quot;font-size:15px;line-height:1.26;color:#42586A;margin-top:3px&quot;&gt;merge_constraints → select_plan&lt;br&gt;Профиль, ограничения и бюджет&lt;/div&gt;" style="rounded=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#DCE6ED;strokeWidth=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=14;spacingRight=12;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="764" y="416" width="345" height="79" />
+        </mxCell>
+        <mxCell id="cli-main-2" edge="1" parent="1" source="cli-1" target="cli-2" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#354F9B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="cli-3" value="&lt;div style=&quot;font-size:19px;font-weight:700;color:#354F9B&quot;&gt;Ответ в терминале&lt;/div&gt;&lt;div style=&quot;font-size:15px;line-height:1.26;color:#42586A;margin-top:3px&quot;&gt;Тип исхода, цены и обоснование&lt;br&gt;Ссылки на правила и трасса шагов&lt;/div&gt;" style="rounded=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#DCE6ED;strokeWidth=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=14;spacingRight=12;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="764" y="528" width="345" height="74" />
+        </mxCell>
+        <mxCell id="cli-main-3" edge="1" parent="1" source="cli-2" target="cli-3" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#354F9B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="cli-io-0" value="&lt;div style=&quot;font-size:17px;font-weight:700;color:#354F9B&quot;&gt;GigaChat&lt;/div&gt;&lt;div style=&quot;font-size:14px;line-height:1.26;color:#42586A;margin-top:3px&quot;&gt;Текст → ParsedIntent&lt;br&gt;Ответы по выдержкам&lt;/div&gt;" style="rounded=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#DCE6ED;strokeWidth=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=14;spacingRight=12;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1142" y="225" width="214" height="71" />
+        </mxCell>
+        <mxCell id="cli-connection-0" edge="1" parent="1" source="cli-1" target="cli-io-0" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#354F9B;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1118" y="318.2" />
+              <mxPoint x="1118" y="260.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cli-io-1" value="&lt;div style=&quot;font-size:17px;font-weight:700;color:#354F9B&quot;&gt;SQLite через MCP&lt;/div&gt;&lt;div style=&quot;font-size:14px;line-height:1.26;color:#42586A;margin-top:3px&quot;&gt;get_group и search_options&lt;br&gt;Профили и предложения&lt;/div&gt;" style="rounded=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#DCE6ED;strokeWidth=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=14;spacingRight=12;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1142" y="307" width="214" height="71" />
+        </mxCell>
+        <mxCell id="cli-connection-1" edge="1" parent="1" source="cli-1" target="cli-io-1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#354F9B;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="cli-io-2" value="&lt;div style=&quot;font-size:17px;font-weight:700;color:#354F9B&quot;&gt;Qdrant через MCP&lt;/div&gt;&lt;div style=&quot;font-size:14px;line-height:1.26;color:#42586A;margin-top:3px&quot;&gt;Выдержки для справок&lt;br&gt;Ссылки при подборе&lt;/div&gt;" style="rounded=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#DCE6ED;strokeWidth=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=14;spacingRight=12;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1142" y="419" width="214" height="71" />
+        </mxCell>
+        <mxCell id="cli-connection-2" edge="1" parent="1" source="cli-1" target="cli-io-2" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#354F9B;exitX=1;exitY=0.82;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1134" y="368.42" />
+              <mxPoint x="1134" y="454.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="shared" value="" style="rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#DCE6ED;strokeWidth=1;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="687" width="1320" height="79" />
+        </mxCell>
+        <mxCell id="shared-title" value="Общие зависимости" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=18;fontColor=#172D40;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="85" y="700" width="1260" height="25" />
+        </mxCell>
+        <mxCell id="shared-body" value="GigaChat · каталог SQLite · документы правил · проверки бюджета, багажа и отеля в Python" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=17;fontColor=#42586A;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="85" y="729" width="1260" height="23" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="examples" name="Примеры для защиты">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1440" pageHeight="810" background="#F5F8FB">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="canvas" value="" style="fillColor=#F5F8FB;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="0" width="1440" height="810" />
+        </mxCell>
+        <mxCell id="title" value="Что происходит с запросом" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=36;fontColor=#172D40;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="38" width="1320" height="47" />
+        </mxCell>
+        <mxCell id="subtitle" value="Примеры из сохранённых прогонов веб-чата и консольного агента." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=19;fontColor=#42586A;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="87" width="1320" height="30" />
+        </mxCell>
+        <mxCell id="web-example" value="" style="rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#DCE6ED;strokeWidth=1;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="141" width="640" height="360" />
+        </mxCell>
+        <mxCell id="web-example-band" value="" style="rounded=1;arcSize=4;fillColor=#E8F6F2;strokeColor=#E8F6F2;strokeWidth=1;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="61" y="142" width="638" height="45" />
+        </mxCell>
+        <mxCell id="web-example-title" value="Веб-чат · смена бюджета" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=19;fontColor=#076D64;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="82" y="149" width="596" height="30" />
+        </mxCell>
+        <mxCell id="web-example-text-0" value="&lt;b style=&quot;color:#076D64&quot;&gt;Реплика&lt;/b&gt;&lt;br&gt;«Хм, давай ужмёмся до 205 тысяч. Всё остальное оставь»." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#172D40;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="82" y="198" width="596" height="49" />
+        </mxCell>
+        <mxCell id="web-example-text-1" value="&lt;b style=&quot;color:#076D64&quot;&gt;Что задано в промпте&lt;/b&gt;&lt;br&gt;Явный лимит записывать в budget_rub." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#172D40;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="82" y="251" width="596" height="49" />
+        </mxCell>
+        <mxCell id="web-example-text-2" value="&lt;b style=&quot;color:#076D64&quot;&gt;Разобранный запрос&lt;/b&gt;&lt;br&gt;budget_rub = 205000, модель также вернула поле cheaper." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#172D40;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="82" y="304" width="596" height="49" />
+        </mxCell>
+        <mxCell id="web-example-text-3" value="&lt;b style=&quot;color:#076D64&quot;&gt;Что сделал чат&lt;/b&gt;&lt;br&gt;Сохранил явный лимит 205 000 ₽ и остальные поля.&lt;br&gt;Оставил варианты за 180 480 ₽ и 202 680 ₽." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#172D40;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="82" y="357" width="596" height="70" />
+        </mxCell>
+        <mxCell id="cli-example" value="" style="rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#DCE6ED;strokeWidth=1;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="740" y="141" width="640" height="360" />
+        </mxCell>
+        <mxCell id="cli-example-band" value="" style="rounded=1;arcSize=4;fillColor=#EEF2FC;strokeColor=#EEF2FC;strokeWidth=1;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="741" y="142" width="638" height="45" />
+        </mxCell>
+        <mxCell id="cli-example-title" value="Консоль · подбор по профилю" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=19;fontColor=#354F9B;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="762" y="149" width="596" height="30" />
+        </mxCell>
+        <mxCell id="cli-example-text-0" value="&lt;b style=&quot;color:#354F9B&quot;&gt;Реплика · Q-011&lt;/b&gt;&lt;br&gt;«Подбери семейную поездку в Стамбул&lt;br&gt;и не предлагай варианты без завтрака»." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#172D40;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="762" y="198" width="596" height="70" />
+        </mxCell>
+        <mxCell id="cli-example-text-1" value="&lt;b style=&quot;color:#354F9B&quot;&gt;Что задано в промпте&lt;/b&gt;&lt;br&gt;Явные требования идут в constraints, остальное берётся из профиля." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#172D40;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="762" y="272" width="596" height="49" />
+        </mxCell>
+        <mxCell id="cli-example-text-2" value="&lt;b style=&quot;color:#354F9B&quot;&gt;Разобранный запрос&lt;/b&gt;&lt;br&gt;intent_type = plan, breakfast_required = true." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#172D40;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="762" y="325" width="596" height="49" />
+        </mxCell>
+        <mxCell id="cli-example-text-3" value="&lt;b style=&quot;color:#354F9B&quot;&gt;Что сделал граф&lt;/b&gt;&lt;br&gt;get_group → search_options → qdrant-find → select_plan.&lt;br&gt;Перелёт и отель с завтраком за 130 500 ₽ при лимите 180 000 ₽." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#172D40;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="762" y="378" width="596" height="70" />
+        </mxCell>
+        <mxCell id="profile-example" value="" style="rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#DCE6ED;strokeWidth=1;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="525" width="640" height="223" />
+        </mxCell>
+        <mxCell id="profile-example-band" value="" style="rounded=1;arcSize=4;fillColor=#EEF2FC;strokeColor=#EEF2FC;strokeWidth=1;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="61" y="526" width="638" height="45" />
+        </mxCell>
+        <mxCell id="profile-example-title" value="Консоль · комментарий меняет план G-0002" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=19;fontColor=#354F9B;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="82" y="533" width="596" height="30" />
+        </mxCell>
+        <mxCell id="profile-example-text-0" value="&lt;b style=&quot;color:#354F9B&quot;&gt;Контрольная проверка · бюджет 240 000 ₽&lt;/b&gt;&lt;br&gt;Базовый вариант: тур TR-020 за 214 700 ₽." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#172D40;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="82" y="582" width="596" height="49" />
+        </mxCell>
+        <mxCell id="profile-example-text-1" value="&lt;b style=&quot;color:#354F9B&quot;&gt;Комментарий в профиле · «Отель не ниже 5 звёзд»&lt;/b&gt;&lt;br&gt;Выбран FL-205 + HT-108 за 221 100 ₽. Порог задаёт merge_constraints." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#172D40;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="82" y="635" width="596" height="49" />
+        </mxCell>
+        <mxCell id="rag-example" value="" style="rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#DCE6ED;strokeWidth=1;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="740" y="525" width="640" height="223" />
+        </mxCell>
+        <mxCell id="rag-example-band" value="" style="rounded=1;arcSize=4;fillColor=#EEF2FC;strokeColor=#EEF2FC;strokeWidth=1;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="741" y="526" width="638" height="45" />
+        </mxCell>
+        <mxCell id="rag-example-title" value="Как справка получает источник · Q-012" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=19;fontColor=#354F9B;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="762" y="533" width="596" height="30" />
+        </mxCell>
+        <mxCell id="rag-example-text-0" value="&lt;b style=&quot;color:#354F9B&quot;&gt;Запрос о ночном прилёте&lt;/b&gt;&lt;br&gt;GigaChat классифицирует как info. MCP получает выдержку из Qdrant." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#172D40;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="762" y="582" width="596" height="49" />
+        </mxCell>
+        <mxCell id="rag-example-text-1" value="&lt;b style=&quot;color:#354F9B&quot;&gt;Найденное правило · 05_agent_behavior_03&lt;/b&gt;&lt;br&gt;Ночной прилёт с 23:00 до 06:00 по местному времени.&lt;br&gt;Этот интервал и ссылка на источник вошли в ответ." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#172D40;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="762" y="635" width="596" height="70" />
+        </mxCell>
+        <mxCell id="evidence" value="Источники: веб-прогон 28.12 · evidence/passport-evaluation.json от 17.12 · проверка комментариев 09.12" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=15;fontColor=#42586A;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="765" width="1320" height="24" />
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

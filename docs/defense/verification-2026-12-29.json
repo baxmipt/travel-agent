@@ -1,0 +1,15 @@
+{
+  "port": 51339,
+  "cases": 19,
+  "turns": 90,
+  "original_sessions": 2,
+  "original_turns": 20,
+  "additional_sessions": 5,
+  "old_regression_sessions": 12,
+  "old_regression_turns": 38,
+  "state_and_trace_checks": "passed",
+  "source_sha256": "71f804186a95ef4bffd41352a901bf57ac475069ef59504f89e9dc1c0c59ded1",
+  "regression_oracle_correction": "Для заявки только на отель без города вылета убрано ошибочное ожидание Moscow. Проверки города и маршрута для перелётов сохранены.",
+  "unit_tests_passed": 110,
+  "source": "dialog-context-final-2026-12-29"
+}

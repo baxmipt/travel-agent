@@ -1,0 +1,531 @@
+{
+  "review_matches": true,
+  "calls": 429,
+  "usage": {
+    "input_tokens": 191611,
+    "output_tokens": 11821,
+    "total_tokens": 203432
+  },
+  "final_calls": 413,
+  "final_usage": {
+    "input_tokens": 186182,
+    "output_tokens": 11329,
+    "total_tokens": 197511
+  },
+  "groups": {
+    "near_miss": {
+      "hybrid": {
+        "baseline": {
+          "n": 12,
+          "calls": 12,
+          "tokens": 8450,
+          "abstained": 12
+        },
+        "compound": {
+          "n": 12,
+          "calls": 12,
+          "tokens": 8450,
+          "abstained": 12
+        }
+      }
+    },
+    "all": {
+      "hybrid": {
+        "baseline": {
+          "n": 137,
+          "calls": 137,
+          "tokens": 77575,
+          "abstained": 36,
+          "cited_all": 68,
+          "review_pass": 62
+        },
+        "compound": {
+          "n": 137,
+          "calls": 188,
+          "tokens": 81409,
+          "abstained": 36,
+          "cited_all": 93,
+          "review_pass": 93
+        }
+      },
+      "qdrant": {
+        "baseline": {
+          "n": 59,
+          "calls": 59,
+          "tokens": 33670,
+          "abstained": 12,
+          "cited_all": 30,
+          "review_pass": 29
+        },
+        "compound": {
+          "n": 59,
+          "calls": 71,
+          "tokens": 34135,
+          "abstained": 12,
+          "cited_all": 38,
+          "review_pass": 37
+        }
+      },
+      "bm25": {
+        "baseline": {
+          "n": 59,
+          "calls": 52,
+          "tokens": 28745,
+          "abstained": 12,
+          "cited_all": 30,
+          "review_pass": 29
+        },
+        "compound": {
+          "n": 59,
+          "calls": 64,
+          "tokens": 28867,
+          "abstained": 12,
+          "cited_all": 37,
+          "review_pass": 37
+        }
+      },
+      "bm25_e5": {
+        "baseline": {
+          "n": 59,
+          "calls": 58,
+          "tokens": 30707,
+          "abstained": 12,
+          "cited_all": 29,
+          "review_pass": 28
+        },
+        "compound": {
+          "n": 59,
+          "calls": 70,
+          "tokens": 30856,
+          "abstained": 12,
+          "cited_all": 38,
+          "review_pass": 38
+        }
+      }
+    },
+    "without_answer": {
+      "hybrid": {
+        "baseline": {
+          "n": 36,
+          "calls": 36,
+          "tokens": 23113,
+          "abstained": 36
+        },
+        "compound": {
+          "n": 36,
+          "calls": 36,
+          "tokens": 23113,
+          "abstained": 36
+        }
+      },
+      "qdrant": {
+        "baseline": {
+          "n": 12,
+          "calls": 12,
+          "tokens": 7596,
+          "abstained": 12
+        },
+        "compound": {
+          "n": 12,
+          "calls": 12,
+          "tokens": 7596,
+          "abstained": 12
+        }
+      },
+      "bm25": {
+        "baseline": {
+          "n": 12,
+          "calls": 6,
+          "tokens": 3205,
+          "abstained": 12
+        },
+        "compound": {
+          "n": 12,
+          "calls": 6,
+          "tokens": 3205,
+          "abstained": 12
+        }
+      },
+      "bm25_e5": {
+        "baseline": {
+          "n": 12,
+          "calls": 11,
+          "tokens": 5795,
+          "abstained": 12
+        },
+        "compound": {
+          "n": 12,
+          "calls": 11,
+          "tokens": 5795,
+          "abstained": 12
+        }
+      }
+    },
+    "negative": {
+      "qdrant": {
+        "baseline": {
+          "n": 12,
+          "calls": 12,
+          "tokens": 7596,
+          "abstained": 12
+        },
+        "compound": {
+          "n": 12,
+          "calls": 12,
+          "tokens": 7596,
+          "abstained": 12
+        }
+      },
+      "bm25": {
+        "baseline": {
+          "n": 12,
+          "calls": 6,
+          "tokens": 3205,
+          "abstained": 12
+        },
+        "compound": {
+          "n": 12,
+          "calls": 6,
+          "tokens": 3205,
+          "abstained": 12
+        }
+      },
+      "bm25_e5": {
+        "baseline": {
+          "n": 12,
+          "calls": 11,
+          "tokens": 5795,
+          "abstained": 12
+        },
+        "compound": {
+          "n": 12,
+          "calls": 11,
+          "tokens": 5795,
+          "abstained": 12
+        }
+      },
+      "hybrid": {
+        "baseline": {
+          "n": 12,
+          "calls": 12,
+          "tokens": 7547,
+          "abstained": 12
+        },
+        "compound": {
+          "n": 12,
+          "calls": 12,
+          "tokens": 7547,
+          "abstained": 12
+        }
+      }
+    },
+    "challenge": {
+      "qdrant": {
+        "baseline": {
+          "n": 44,
+          "calls": 44,
+          "tokens": 24577,
+          "cited_all": 29,
+          "review_pass": 28
+        },
+        "compound": {
+          "n": 44,
+          "calls": 54,
+          "tokens": 24698,
+          "cited_all": 35,
+          "review_pass": 34
+        }
+      },
+      "bm25": {
+        "baseline": {
+          "n": 44,
+          "calls": 43,
+          "tokens": 23942,
+          "cited_all": 29,
+          "review_pass": 28
+        },
+        "compound": {
+          "n": 44,
+          "calls": 53,
+          "tokens": 23721,
+          "cited_all": 34,
+          "review_pass": 34
+        }
+      },
+      "bm25_e5": {
+        "baseline": {
+          "n": 44,
+          "calls": 44,
+          "tokens": 23099,
+          "cited_all": 28,
+          "review_pass": 27
+        },
+        "compound": {
+          "n": 44,
+          "calls": 54,
+          "tokens": 23380,
+          "cited_all": 35,
+          "review_pass": 35
+        }
+      },
+      "hybrid": {
+        "baseline": {
+          "n": 44,
+          "calls": 44,
+          "tokens": 21144,
+          "cited_all": 33,
+          "review_pass": 32
+        },
+        "compound": {
+          "n": 44,
+          "calls": 54,
+          "tokens": 21582,
+          "cited_all": 38,
+          "review_pass": 38
+        }
+      }
+    },
+    "multi_source": {
+      "qdrant": {
+        "baseline": {
+          "n": 8,
+          "calls": 8,
+          "tokens": 4302,
+          "cited_all": 2,
+          "review_pass": 2
+        },
+        "compound": {
+          "n": 8,
+          "calls": 16,
+          "tokens": 4886,
+          "cited_all": 8,
+          "review_pass": 8
+        }
+      },
+      "bm25": {
+        "baseline": {
+          "n": 8,
+          "calls": 8,
+          "tokens": 4933,
+          "cited_all": 3,
+          "review_pass": 3
+        },
+        "compound": {
+          "n": 8,
+          "calls": 16,
+          "tokens": 4640,
+          "cited_all": 8,
+          "review_pass": 8
+        }
+      },
+      "bm25_e5": {
+        "baseline": {
+          "n": 8,
+          "calls": 8,
+          "tokens": 4321,
+          "cited_all": 1,
+          "review_pass": 1
+        },
+        "compound": {
+          "n": 8,
+          "calls": 16,
+          "tokens": 4777,
+          "cited_all": 8,
+          "review_pass": 8
+        }
+      },
+      "hybrid": {
+        "baseline": {
+          "n": 12,
+          "calls": 12,
+          "tokens": 5637,
+          "cited_all": 5,
+          "review_pass": 5
+        },
+        "compound": {
+          "n": 12,
+          "calls": 24,
+          "tokens": 6491,
+          "cited_all": 12,
+          "review_pass": 12
+        }
+      }
+    },
+    "retrieval": {
+      "qdrant": {
+        "baseline": {
+          "n": 3,
+          "calls": 3,
+          "tokens": 1497,
+          "cited_all": 1,
+          "review_pass": 1
+        },
+        "compound": {
+          "n": 3,
+          "calls": 5,
+          "tokens": 1841,
+          "cited_all": 3,
+          "review_pass": 3
+        }
+      },
+      "bm25": {
+        "baseline": {
+          "n": 3,
+          "calls": 3,
+          "tokens": 1598,
+          "cited_all": 1,
+          "review_pass": 1
+        },
+        "compound": {
+          "n": 3,
+          "calls": 5,
+          "tokens": 1941,
+          "cited_all": 3,
+          "review_pass": 3
+        }
+      },
+      "bm25_e5": {
+        "baseline": {
+          "n": 3,
+          "calls": 3,
+          "tokens": 1813,
+          "cited_all": 1,
+          "review_pass": 1
+        },
+        "compound": {
+          "n": 3,
+          "calls": 5,
+          "tokens": 1681,
+          "cited_all": 3,
+          "review_pass": 3
+        }
+      },
+      "hybrid": {
+        "baseline": {
+          "n": 3,
+          "calls": 3,
+          "tokens": 1158,
+          "cited_all": 1,
+          "review_pass": 1
+        },
+        "compound": {
+          "n": 3,
+          "calls": 5,
+          "tokens": 1689,
+          "cited_all": 3,
+          "review_pass": 3
+        }
+      }
+    },
+    "holdout": {
+      "hybrid": {
+        "baseline": {
+          "n": 24,
+          "calls": 24,
+          "tokens": 13693,
+          "cited_all": 19,
+          "review_pass": 19
+        },
+        "compound": {
+          "n": 24,
+          "calls": 31,
+          "tokens": 13820,
+          "cited_all": 22,
+          "review_pass": 22
+        }
+      }
+    },
+    "holdout_negative": {
+      "hybrid": {
+        "baseline": {
+          "n": 12,
+          "calls": 12,
+          "tokens": 7116,
+          "abstained": 12
+        },
+        "compound": {
+          "n": 12,
+          "calls": 12,
+          "tokens": 7116,
+          "abstained": 12
+        }
+      }
+    },
+    "compound": {
+      "hybrid": {
+        "baseline": {
+          "n": 12,
+          "calls": 12,
+          "tokens": 7381,
+          "cited_all": 10,
+          "review_pass": 6
+        },
+        "compound": {
+          "n": 12,
+          "calls": 25,
+          "tokens": 8509,
+          "cited_all": 12,
+          "review_pass": 12,
+          "before_adjustment": 11
+        }
+      }
+    },
+    "mixed": {
+      "hybrid": {
+        "baseline": {
+          "n": 6,
+          "calls": 6,
+          "tokens": 3781,
+          "cited_all": 0,
+          "review_pass": 0
+        },
+        "compound": {
+          "n": 6,
+          "calls": 12,
+          "tokens": 3918,
+          "cited_all": 6,
+          "review_pass": 6,
+          "before_adjustment": 6
+        }
+      }
+    },
+    "check": {
+      "hybrid": {
+        "baseline": {
+          "n": 8,
+          "calls": 8,
+          "tokens": 4814,
+          "cited_all": 5,
+          "review_pass": 4
+        },
+        "compound": {
+          "n": 8,
+          "calls": 17,
+          "tokens": 6023,
+          "cited_all": 8,
+          "review_pass": 8,
+          "before_adjustment": 7
+        }
+      }
+    },
+    "check_mixed": {
+      "hybrid": {
+        "baseline": {
+          "n": 4,
+          "calls": 4,
+          "tokens": 2491,
+          "cited_all": 0,
+          "review_pass": 0
+        },
+        "compound": {
+          "n": 4,
+          "calls": 8,
+          "tokens": 2755,
+          "cited_all": 4,
+          "review_pass": 4,
+          "before_adjustment": 3
+        }
+      }
+    }
+  }
+}

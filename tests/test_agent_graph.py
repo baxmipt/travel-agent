@@ -155,6 +155,10 @@ async def test_tour_request_phrase_enables_tour_for_family(tmp_path):
     )
     assert escalated["answer"]["outcome_type"] == "escalation"
     assert escalated["answer"]["tour_id"] == "TR-203"
+    assert escalated["answer"]["flight_id"] is None
+    offer = escalated["answer"]["preliminary_offer"]
+    assert (offer["flight_id"], offer["hotel_id"], offer["tour_id"]) == ("FL-611", "HT-510", "TR-203")
+    assert "Предварительный вариант" in escalated["answer"]["decision_rationale"]
 
     explicit = await graph.ainvoke(
         {"turn": {"query": "Оформи тур на Пхукет", "group_id": "G-0006"}}, config

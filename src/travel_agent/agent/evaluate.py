@@ -30,7 +30,10 @@ async def audit_recommendation(state, tools, context):
                     if row["flight_id"] == flight_id and row["hotel_id"] == hotel_id
                     and row.get("tour_id") == tour_id), None)
     if matched is None or matched["total_price_rub"] is None:
-        return {"budget_rub": budget, "within_budget": None, "violations": ["unavailable_offer"]}
+        return {
+            "budget_rub": budget, "within_budget": None,
+            "price_matches": False, "violations": ["unavailable_offer"],
+        }
 
     price = matched["total_price_rub"]
     flight = next(row for row in search["flights"] if row["flight_id"] == flight_id)
@@ -38,13 +41,17 @@ async def audit_recommendation(state, tools, context):
     violations = pair_violations(flight, hotel, constraints, price, budget)
     if constraints.no_night_arrival and is_night(flight["arrival_time"]):
         violations.append("night_arrival")
-    if price != answer["estimated_total_price"]:
+    price_matches = price == answer["estimated_total_price"]
+    if not price_matches:
         violations.append("price_mismatch")
     if budget != request["budget_rub"]:
         violations.append("budget_context_mismatch")
     if "allowed_pairs" in context and [flight_id, hotel_id] not in context["allowed_pairs"]:
         violations.append("sql_oracle")
-    return {"budget_rub": budget, "within_budget": price <= budget, "violations": violations}
+    return {
+        "budget_rub": budget, "within_budget": price <= budget,
+        "price_matches": price_matches, "violations": violations,
+    }
 
 
 async def evaluate(graph, tools, cases, contexts):
@@ -78,8 +85,9 @@ async def evaluate(graph, tools, cases, contexts):
             if answer["steps"][-1]["step"] == "guard":
                 row["error"] = answer["steps"][-1]["error"]
             row["outcome_match"] = answer["outcome_type"] == row["expected_outcome"]
+            offer = answer.get("preliminary_offer") or answer
             row["entity_matches"] = {
-                key: answer.get(key) == value for key, value in row["expected_entities"].items()
+                key: offer.get(key) == value for key, value in row["expected_entities"].items()
             }
             row["audit"] = await audit_recommendation(state, tools, context)
         except Exception as exc:
@@ -93,18 +101,26 @@ def summarize(rows):
         return {"passed": sum(values), "checked": len(values)}
 
     answers = [row for row in rows if "answer" in row and "error" not in row]
-    audits = [row["audit"] for row in answers if row.get("audit") is not None]
-    entity_matches = [row["entity_matches"] for row in answers]
+    audits = [
+        row.get("audit") or {}
+        for row in rows if (row.get("answer") or {}).get("outcome_type") == "recommendation"
+    ]
+    entity_matches = [
+        {key: "error" not in row and row.get("entity_matches", {}).get(key, False)
+         for key in row["expected_entities"]}
+        for row in rows
+    ]
     return {
         "cases": len(rows),
         "errors": sum("error" in row for row in rows),
-        "intent_parse_failures": sum(row["intent_parse_failed"] for row in answers),
-        "outcome": ratio([row["outcome_match"] for row in answers]),
+        "intent_parse_failures": sum(row.get("intent_parse_failed", False) for row in rows),
+        "outcome": ratio(["error" not in row and row.get("outcome_match", False) for row in rows]),
         "entities_exact": ratio([all(matches.values()) for matches in entity_matches if matches]),
         "entities": {key: ratio([matches[key] for matches in entity_matches if key in matches])
                      for key in ENTITY_FIELDS},
-        "within_budget": ratio([audit["within_budget"] for audit in audits if audit["within_budget"] is not None]),
-        "constraints": ratio([not audit["violations"] for audit in audits]),
+        "within_budget": ratio([audit.get("within_budget") is True for audit in audits]),
+        "price_matches": ratio([audit.get("price_matches") is True for audit in audits]),
+        "constraints": ratio([audit.get("violations") == [] for audit in audits]),
         "latency_median_ms": median(row["latency_ms"] for row in answers) if answers else None,
         "tokens_total": {key: sum(row["tokens"][key] for row in answers) for key in TOKEN_KEYS},
         "tokens_median": {key: median(row["tokens"][key] for row in answers) if answers else None

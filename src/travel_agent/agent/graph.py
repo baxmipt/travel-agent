@@ -1,3 +1,4 @@
+import asyncio
 import json
 import inspect
 import logging
@@ -13,10 +14,15 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 
 from travel_agent.agent.destinations import destination_code
+from travel_agent.agent.compound import answer_question
+from travel_agent.agent.dialog import answer_dialog
+from travel_agent.agent.grounding import NO_ANSWER
 from travel_agent.agent.mcp_clients import ToolClients
 from travel_agent.agent.prompts import INFO_PROMPT, PARSE_PROMPT, ParsedIntent
 from travel_agent.agent.qdrant import format_context
+from travel_agent.agent.semantic import answer_with_support
 from travel_agent.agent.rules import (
+    TOUR_PREMIUM_MAX,
     baggage_compromise,
     has_risk,
     is_night,
@@ -88,6 +94,29 @@ class AgentState(TypedDict, total=False):
     intent_parse_failed: bool
 
 
+class TurnWork(TypedDict, total=False):
+    group_id: str | None
+    previous_trip: TripMemory | None
+    model_input: str
+    group: dict
+    changes: dict
+    effective: dict
+    baseline_risk: bool
+    catalog: dict
+    eligible_catalog: dict
+    merged_constraints: dict
+    rule_query: str
+    sources: list[dict]
+    context: str
+    draft: str
+    rag_answer: dict
+    rag_status: str
+
+
+class WorkflowState(AgentState, total=False):
+    work: TurnWork
+
+
 class Trace:
     def __init__(self, steps: list | None = None):
         self.steps = list(steps or [])
@@ -128,7 +157,10 @@ def _escalate(candidate: PlanCandidate | None = None) -> AgentAnswer:
     reason = "Требуется ручная проверка документов и ограничений участников."
     answer = _candidate_answer(candidate, "escalation") if candidate else AgentAnswer("escalation")
     answer.escalation_reason = reason
-    answer.decision_rationale = f"{reason} {answer.decision_rationale}".strip()
+    answer.decision_rationale = (
+        f"{reason} Предварительный вариант для ручной проверки. {answer.decision_rationale}"
+        if candidate else reason
+    )
     answer.rule_refs.append(RuleRef(BEHAVIOR, "Эскалация и ручная проверка"))
     return answer
 
@@ -202,6 +234,12 @@ def _enforce_contract(answer: dict) -> dict:
                                 "Уточните бюджет или ограничения поездки.")
             return fallback.to_dict()
     else:
+        if (outcome == "escalation" and answer.get("flight_id") and answer.get("hotel_id")
+                and isinstance(answer.get("estimated_total_price"), int)):
+            answer["preliminary_offer"] = {
+                key: answer.get(key)
+                for key in ("flight_id", "hotel_id", "tour_id", "estimated_total_price")
+            }
         answer["flight_id"] = None
         answer["hotel_id"] = None
         answer["tour_id"] = None if outcome != "escalation" else answer.get("tour_id")
@@ -236,18 +274,51 @@ def _ground_refs(answer: AgentAnswer, entries: list[dict]) -> None:
     ]
 
 
+def _package_price_policy(query: str, entries: list[dict]) -> str | None:
+    query = query.casefold()
+    if not (re.search(r"\b(?:пакет|тур)\w*\b", query)
+            and re.search(r"\b(?:отдельн|раздельн|выгод|дорог|дороже|надбав|предпочт|приоритет)\w*\b|10\s*%", query)):
+        return None
+    source = next((entry for entry in entries if entry.get("document_id") == "04_package_tours_01"), None)
+    if source is None:
+        return None
+    return (
+        "Пакет с перелётом, отелем и трансфером рассматривается как приоритетный, если надбавка "
+        f"к раздельной покупке не превышает {TOUR_PREMIUM_MAX:.0%} и соблюдены требования поездки. "
+        "При большей надбавке пакет не получает приоритет по цене. "
+        f"[{source['rank']}]"
+    )
 
-def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=None):
+
+
+async def _search_rules(tools, query: str, trace: Trace) -> list[dict]:
+    try:
+        rows = await tools.qdrant_find(query)
+        entries = [e for e in rows if isinstance(e, dict) and e.get("source")
+                   and isinstance(e.get("text"), str) and e["text"].strip()]
+    except Exception as exc:
+        logger.warning("Rule search unavailable (%s)", type(exc).__name__)
+        trace.step("rule_search_failed", error=type(exc).__name__)
+        return []
+    mode = getattr(tools, "rag_mode", "qdrant")
+    trace.step("qdrant-find" if mode in ("qdrant", "hybrid") else "local-search",
+               mode=mode, returned=len(entries))
+    return entries
+
+
+def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=None, rag_dialog=True):
     parser = PydanticOutputParser(pydantic_object=ParsedIntent)
 
-    async def parse(state: AgentState) -> dict:
+    def prepare_input(state: WorkflowState) -> dict:
         turn = state["turn"]
+        trace_id = uuid4().hex
         trace = Trace([{"step": "parse", "duration_ms": 0.0}])
         spent = state.get("spent_tokens", 0)
         if spent >= SESSION_TOKEN_LIMIT:
             answer = _escalate()
             answer.escalation_reason = "Лимит токенов диалога исчерпан."
             return {
+                "trace_id": trace_id,
                 "intent": None,
                 "answer": answer.to_dict(),
                 "steps": trace.step("session_limit", spent_tokens=spent),
@@ -261,6 +332,21 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
         payload = json.dumps({
             "запрос": turn["query"], "группа": group_id, "контекст": context,
         }, ensure_ascii=False)
+        return {
+            "trace_id": trace_id,
+            "answer": {},
+            "steps": trace.steps,
+            "work": {"group_id": group_id, "previous_trip": trip, "model_input": payload},
+        }
+
+    async def parse(state: WorkflowState) -> dict:
+        turn = state["turn"]
+        work = state["work"]
+        group_id = work["group_id"]
+        trip = work["previous_trip"]
+        payload = work["model_input"]
+        trace = Trace(state["steps"])
+        spent = state.get("spent_tokens", 0)
         parsed = None
         calls = []
         if intent_model is not None:
@@ -277,7 +363,6 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
             except OutputParserException:
                 trace.step("parse_failed", **_tokens(*calls))
                 return {
-                    "trace_id": uuid4().hex,
                     "intent": Intent(missing=["request"]).to_dict(),
                     "steps": trace.steps,
                     "spent_tokens": spent + sum(_tokens(*calls).values()),
@@ -347,7 +432,6 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
         trace.step("intent", intent_type=intent.intent_type, group_id=intent.group_id,
                    model_calls=len(calls), **_tokens(*calls))
         return {
-            "trace_id": uuid4().hex,
             "intent": intent.to_dict(),
             "steps": trace.steps,
             "spent_tokens": spent + sum(_tokens(*calls).values()),
@@ -356,7 +440,7 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
 
     def route(state: AgentState) -> str:
         intent = state.get("intent")
-        if intent is None:
+        if state.get("answer") or intent is None:
             return "finish"
         if intent["intent_type"] == "info" and not intent["risk_mention"]:
             return "knowledge"
@@ -373,42 +457,99 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
         answer = _clarify("Нужны данные для подбора.", *questions)
         return {"answer": answer.to_dict(), "steps": steps}
 
-    async def knowledge(state: AgentState) -> dict:
+    async def retrieve_knowledge(state: WorkflowState) -> dict:
         trace = Trace(state.get("steps"))
-        spent = state.get("spent_tokens", 0)
         query = state["turn"]["query"]
-        entries = await tools.qdrant_find(query)
-        trace.step("qdrant-find", returned=len(entries))
+        if isinstance(getattr(tools, "rag_mode", None), str):
+            return {"work": {**state["work"], "rule_query": query}, "steps": trace.steps}
+        entries = await _search_rules(tools, query, trace)
         context = format_context(entries)
-        answer = AgentAnswer("info", decision_rationale="В базе правил не нашлось ответа.")
-        if context:
-            response = await model.ainvoke([
-                ("system", INFO_PROMPT),
-                ("human", json.dumps({"вопрос": query, "выдержки": context}, ensure_ascii=False)),
-            ])
-            trace.step("answer", **_tokens(response))
-            spent += sum(_tokens(response).values())
-            text = response.text or ""
-            invented = _ungrounded(text, entries)
-            if invented:
-                trace.step("grounding_failed", tokens=len(invented))
-                answer = _clarify(
-                    "В найденных правилах нет подтверждения части ответа.",
-                    "Уточните вопрос: нужны только сведения из базы правил.",
-                )
+        if not context:
+            answer = AgentAnswer("info", decision_rationale=NO_ANSWER)
+            return {"answer": answer.to_dict(), "steps": trace.steps}
+        return {
+            "steps": trace.steps,
+            "work": {**state["work"], "rule_query": query, "sources": entries, "context": context},
+        }
+
+    async def draft_knowledge(state: WorkflowState) -> dict:
+        trace = Trace(state["steps"])
+        query = state["turn"]["query"]
+        work = state["work"]
+        if isinstance(getattr(tools, "rag_mode", None), str):
+            spent = state.get("spent_tokens", 0)
+            async def generate(question, context, prompt=INFO_PROMPT):
+                nonlocal spent
+                if spent >= SESSION_TOKEN_LIMIT:
+                    trace.step("session_limit", spent_tokens=spent)
+                    return ""
+                started = time.perf_counter()
+                response = await model.ainvoke([
+                    ("system", prompt),
+                    ("human", json.dumps({"вопрос": question, "выдержки": context}, ensure_ascii=False)),
+                ])
+                usage = _tokens(response)
+                trace.step("answer", model_ms=round((time.perf_counter() - started) * 1000, 1), **usage)
+                spent += sum(usage.values())
+                return response.text or ""
+
+            async def search(question):
+                return await _search_rules(tools, question, trace)
+
+            index = tools.clause_index if isinstance(tools, ToolClients) else None
+            if index and rag_dialog:
+                answer, status = await answer_dialog(
+                    query, search, generate, lambda q: asyncio.to_thread(index.rank, q), index.entries)
+            elif index:
+                answer, status = await answer_with_support(
+                    query, search, generate, lambda q: asyncio.to_thread(index.rank, q))
             else:
-                answer.decision_rationale = text or answer.decision_rationale
-                answer.rule_refs = [
+                answer, status = await answer_question(query, search, generate)
+            return {"steps": trace.steps, "spent_tokens": spent,
+                    "work": {**work, "rag_answer": answer.to_dict(), "rag_status": status}}
+        if text := _package_price_policy(query, work["sources"]):
+            return {"steps": trace.step("package_policy"), "work": {**work, "draft": text}}
+        payload = {"вопрос": query, "выдержки": work["context"]}
+        response = await model.ainvoke([
+            ("system", INFO_PROMPT),
+            ("human", json.dumps(payload, ensure_ascii=False)),
+        ])
+        usage = _tokens(response)
+        return {
+            "steps": trace.step("answer", **usage),
+            "spent_tokens": state.get("spent_tokens", 0) + sum(usage.values()),
+            "work": {**state["work"], "draft": response.text or ""},
+        }
+
+    def verify_knowledge(state: WorkflowState) -> dict:
+        trace = Trace(state["steps"])
+        if "rag_answer" in state["work"]:
+            return {"answer": state["work"]["rag_answer"],
+                    "steps": trace.step("grounding", status=state["work"]["rag_status"])}
+        text = state["work"]["draft"]
+        entries = state["work"]["sources"]
+        invented = _ungrounded(text, entries)
+        if invented:
+            trace.step("grounding_failed", tokens=len(invented))
+            answer = _clarify(
+                "В найденных правилах нет подтверждения части ответа.",
+                "Уточните вопрос: нужны только сведения из базы правил.",
+            )
+        else:
+            trace.step("verify_sources", sources=len(entries))
+            answer = AgentAnswer(
+                "info", decision_rationale=text or "В базе правил не нашлось ответа.",
+                rule_refs=[
                     RuleRef(entry["source"], entry.get("section") or "", entry.get("document_id"))
                     for entry in entries if entry.get("source")
-                ]
-        return {"answer": answer.to_dict(), "steps": trace.steps, "spent_tokens": spent}
+                ],
+            )
+        return {"answer": answer.to_dict(), "steps": trace.steps}
 
-    async def plan(state: AgentState) -> dict:
+    async def get_group(state: WorkflowState) -> dict:
         intent = state["intent"]
         trace = Trace(state.get("steps"))
         group_id = intent["group_id"]
-        changes = dict(intent["changes"])
         try:
             group = await tools.get_group(group_id)
         except (ValueError, RuntimeError) as exc:
@@ -418,8 +559,16 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
                 "Группа не найдена.", "Уточните ID группы."
             )
             return {"answer": answer.to_dict(), "steps": trace.step("get_group", found=False)}
-        trace.step("get_group", group_id=group_id)
+        return {
+            "steps": trace.step("get_group", group_id=group_id),
+            "work": {**state["work"], "group": group},
+        }
 
+    def prepare_request(state: WorkflowState) -> dict:
+        intent = state["intent"]
+        trace = Trace(state["steps"])
+        group = state["work"]["group"]
+        changes = dict(intent["changes"])
         delta = changes.pop("budget_delta_rub", None)
         if delta is not None:
             changes["budget_rub"] = group["budget_rub"] + delta
@@ -440,39 +589,78 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
             except OverflowError:
                 missing.append("end_date")
         effective = group | changes
-        risk = intent["risk_mention"]
-        baseline_risk = risk or has_risk(group["members"])
+        baseline_risk = intent["risk_mention"] or has_risk(group["members"])
         if missing or not all(effective.get(key) for key in ("start_date", "end_date", "destination")):
             questions = [QUESTIONS[key] for key in missing] or ["Уточните направление и точные даты поездки."]
             answer = _escalate() if baseline_risk else _clarify("Для подбора не хватает данных.", *questions)
             return {"answer": answer.to_dict(), "steps": trace.step("need_more_data", missing=missing or None)}
+        return {
+            "steps": trace.step("prepare_request", destination=effective["destination"],
+                                budget_rub=effective.get("budget_rub")),
+            "work": {
+                **state["work"], "changes": changes, "effective": effective, "baseline_risk": baseline_risk,
+            },
+        }
 
+    async def search_catalog(state: WorkflowState) -> dict:
+        trace = Trace(state["steps"])
+        work = state["work"]
         try:
-            search = await tools.search_options(group_id, changes)
+            search = await tools.search_options(state["intent"]["group_id"], work["changes"])
         except (ValueError, RuntimeError) as exc:
             input_errors = ("Unknown traveler_id:", "Unsupported destination:", "budget_rub must",
                             "end_date must", "start_date and end_date must", "must be a nonempty string",
                             "must be a nonempty list of unique IDs")
             if not any(error in str(exc) for error in input_errors):
                 raise
-            answer = _escalate() if baseline_risk else _clarify(
+            answer = _escalate() if work["baseline_risk"] else _clarify(
                 "Не все параметры поездки подходят для поиска.", "Уточните направление, даты, бюджет и состав группы."
             )
             return {"answer": answer.to_dict(), "steps": trace.step("search_options", ok=False)}
-        trace.step("search_options", options=len(search["trip_options"]))
+        return {
+            "steps": trace.step("search_options", options=len(search["trip_options"])),
+            "work": {**work, "catalog": search},
+        }
 
-        constraints = Constraints(**intent["constraints"])
-        rule_entries = await tools.qdrant_find(_rule_query(state["turn"]["query"], effective, constraints))
-        trace.step("qdrant-find", returned=len(rule_entries))
+    async def retrieve_plan_rules(state: WorkflowState) -> dict:
+        trace = Trace(state["steps"])
+        work = state["work"]
+        constraints = Constraints(**state["intent"]["constraints"])
+        query = _rule_query(state["turn"]["query"], work["effective"], constraints)
+        entries = await _search_rules(tools, query, trace)
+        return {
+            "steps": trace.steps,
+            "work": {**work, "rule_query": query, "sources": entries},
+        }
+
+    def apply_constraints(state: WorkflowState) -> dict:
+        trace = Trace(state["steps"])
+        work = state["work"]
+        search = work["catalog"]
+        constraints = Constraints(**state["intent"]["constraints"])
         effective_search = _daytime_search(search) if constraints.no_night_arrival else search
         merged = merge_constraints(effective_search, constraints)
-        candidate = select_plan(effective_search, merged, tour_requested=intent["tour_requested"])
+        return {
+            "steps": trace.step("merge_constraints", options=len(effective_search["trip_options"])),
+            "work": {
+                **work, "eligible_catalog": effective_search, "merged_constraints": merged.to_dict(),
+            },
+        }
+
+    def select_answer(state: WorkflowState) -> dict:
+        intent = state["intent"]
+        trace = Trace(state["steps"])
+        work = state["work"]
+        group_id = intent["group_id"]
+        search = work["catalog"]
+        merged = Constraints(**work["merged_constraints"])
+        candidate = select_plan(work["eligible_catalog"], merged, tour_requested=intent["tour_requested"])
         trace.step("select_plan", selected=bool(candidate))
         previous = state.get("trip")
         if previous and previous["group_id"] != group_id:
             previous = None
 
-        if risk or has_risk(search["travelers"]):
+        if intent["risk_mention"] or has_risk(search["travelers"]):
             answer = _escalate(None if intent["intent_type"] == "confirm" else candidate)
         elif intent["intent_type"] == "confirm" and (
             not previous or previous["answer"]["outcome_type"] != "recommendation"
@@ -501,7 +689,7 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
                 "Согласны изменить бюджет или ослабить одно из ограничений?"
             )
         if answer.outcome_type == "recommendation":
-            _ground_refs(answer, rule_entries)
+            _ground_refs(answer, work["sources"])
         result = answer.to_dict()
         trace.step("answer", outcome=result["outcome_type"])
         return {
@@ -509,14 +697,14 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
             "steps": trace.steps,
             "trip": {
                 "group_id": group_id,
-                "changes": changes,
+                "changes": work["changes"],
                 "constraints": intent["constraints"],
                 "tour_requested": intent["tour_requested"],
                 "answer": result,
             },
         }
 
-    def finish(state: AgentState) -> dict:
+    def finish(state: WorkflowState) -> dict:
         steps = state.get("steps", [])
         trace_id = state.get("trace_id") or uuid4().hex
         answer = _enforce_contract({**state["answer"], "trace_id": trace_id})
@@ -525,7 +713,7 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
             "travel_agent trace_id=%s outcome=%s steps=%d",
             trace_id, answer["outcome_type"], len(steps),
         )
-        return {"answer": answer}
+        return {"answer": answer, "work": {}}
 
     async def guarded(node, state: AgentState) -> dict:
         """Любой сбой узла превращается в честный ответ, не в падение прогона.
@@ -547,20 +735,52 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
             return {"answer": answer.to_dict(), "steps": steps}
 
     def make_guarded(node):
-        async def wrapped(state: AgentState) -> dict:
+        async def wrapped(state: WorkflowState) -> dict:
             return await guarded(node, state)
         return wrapped
 
-    graph = StateGraph(AgentState)
-    graph.add_node("parse", make_guarded(parse))
-    graph.add_node("knowledge", make_guarded(knowledge))
-    graph.add_node("without_group", make_guarded(without_group))
-    graph.add_node("plan", make_guarded(plan))
-    graph.add_node("finish", finish)
-    graph.add_edge(START, "parse")
-    graph.add_conditional_edges("parse", route, ["knowledge", "without_group", "plan", "finish"])
-    graph.add_edge("knowledge", "finish")
+    graph = StateGraph(WorkflowState, input_schema=AgentState, output_schema=AgentState)
+    for node, description in (
+        (prepare_input, "Подготовить реплику, память и лимит токенов"),
+        (parse, "GigaChat: разобрать намерение и параметры"),
+        (without_group, "Запросить данные группы или ручную проверку"),
+        (get_group, "MCP SQLite: загрузить профиль группы"),
+        (prepare_request, "Собрать даты, бюджет и состав"),
+        (search_catalog, "MCP SQLite: найти перелёты, отели и туры"),
+        (retrieve_plan_rules, "MCP Qdrant: найти источники для рекомендации"),
+        (apply_constraints, "Применить условия запроса и профиля"),
+        (select_answer, "Выбрать вариант и тип исхода"),
+        (retrieve_knowledge, "MCP Qdrant: получить выдержки к справке"),
+        (draft_knowledge, "GigaChat: ответить по выдержкам"),
+        (verify_knowledge, "Проверить ID и суммы по выдержкам"),
+    ):
+        graph.add_node(node.__name__, make_guarded(node), metadata={"description": description})
+    graph.add_node("finish", finish, metadata={"description": "Проверить форму ответа и сохранить трассу"})
+
+    def next_or_finish(source: str, target: str) -> None:
+        def advance(state: WorkflowState) -> str:
+            return "finish" if state.get("answer") else target
+
+        graph.add_conditional_edges(source, advance, [target, "finish"])
+
+    graph.add_edge(START, "prepare_input")
+    next_or_finish("prepare_input", "parse")
+    graph.add_conditional_edges("parse", route, {
+        "knowledge": "retrieve_knowledge", "without_group": "without_group",
+        "plan": "get_group", "finish": "finish",
+    })
+    for source, target in (
+        ("get_group", "prepare_request"),
+        ("prepare_request", "search_catalog"),
+        ("search_catalog", "retrieve_plan_rules"),
+        ("retrieve_plan_rules", "apply_constraints"),
+        ("apply_constraints", "select_answer"),
+        ("retrieve_knowledge", "draft_knowledge"),
+        ("draft_knowledge", "verify_knowledge"),
+    ):
+        next_or_finish(source, target)
+    graph.add_edge("verify_knowledge", "finish")
     graph.add_edge("without_group", "finish")
-    graph.add_edge("plan", "finish")
+    graph.add_edge("select_answer", "finish")
     graph.add_edge("finish", END)
     return graph.compile(checkpointer=checkpointer if checkpointer is not None else InMemorySaver())

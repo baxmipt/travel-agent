@@ -12,6 +12,7 @@ class Constraints:
     breakfast_required: bool = False
     free_cancellation_required: bool = False
     baggage_required: bool = False
+    with_child: bool = False
     no_early_departure: bool = False
     no_night_arrival: bool = False
     max_layover_hours: float | None = None

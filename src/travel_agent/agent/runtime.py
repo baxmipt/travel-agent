@@ -28,7 +28,8 @@ async def open_agent():
     try:
         intent_model = model.with_structured_output(ParsedIntent, include_raw=True)
         async with ToolClients(db_path=os.environ.get("TRAVEL_DB_PATH")) as tools:
-            yield build_graph(model, tools, intent_model=intent_model), tools
+            yield build_graph(model, tools, intent_model=intent_model,
+                              rag_dialog=os.getenv("TRAVEL_RAG_ANSWER", "exp2") == "dialog"), tools
     finally:
         await model._client.aclose()
 
