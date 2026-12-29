@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-30",
+  "scope": "Контекстные ответы да/нет про багаж",
+  "source_sha256": "ca55399d5cd1b1686ebe67b8e1b7991e1f7f0a235bffc57c29959e4cdb822ebe",
+  "repository_tests": {
+    "passed": 243,
+    "failed": 0
+  },
+  "live": {
+    "port": 51339,
+    "sessions": 25,
+    "turns": 104,
+    "passed_sessions": 25,
+    "failed_sessions": 0,
+    "baggage_sessions": 6,
+    "baggage_turns": 14,
+    "regression_sessions": 19,
+    "regression_turns": 90,
+    "trace_errors": 0
+  },
+  "checks": [
+    "Да/нет записывают только ответ на последний вопрос",
+    "Нет повторного вопроса о багаже",
+    "Нет лишнего request.extract для короткого ответа",
+    "Бюджет, перелёт и даты сохраняются",
+    "Русский и английский",
+    "Изменение 10 на 5 человек и отдельное согласие на бюджет"
+  ]
+}
