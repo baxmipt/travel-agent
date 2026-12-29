@@ -7,7 +7,7 @@ from langchain_core.messages import AIMessage
 
 from travel_agent.agent.dialog import (
     _catalog, _help, _missing, _overview_context, _safe_paraphrase, _scope_hint,
-    _summary, answer_dialog, help_entries,
+    _summary, _web_overview, answer_dialog, help_entries,
 )
 from travel_agent.agent.graph import build_graph
 from travel_agent.agent.mcp_clients import ToolClients
@@ -41,6 +41,80 @@ def test_help_is_locally_scoped_and_includes_limits():
     for ref in answer.rule_refs:
         assert ref.source.startswith("data/rag_help/") and (ROOT / ref.source).is_file()
     assert len(answer.rule_refs) == len(help_entries())
+
+
+def test_web_topic_quotes_only_matching_rules_with_original_section_refs():
+    entries = [entry("Хранение и доставка", "Доставка платная.\nГруз опечатывают.", "Цены"),
+               dict(entry("Хранение и доставка", "Доставка по будням.", "Расписание"),
+                    document_id="second")]
+    model, lookup = AsyncMock(), AsyncMock()
+    answer, status = asyncio.run(answer_dialog(
+        "Расскажите о правилах доставки", lookup, model, lookup, entries, web=True))
+    assert status == "verified"
+    assert answer.decision_rationale == "Доставка платная. [1]\nДоставка по будням. [2]"
+    assert [r.section for r in answer.rule_refs] == ["Цены", "Расписание"]
+    model.assert_not_awaited()
+
+
+@pytest.mark.parametrize("query", [
+    "Какие правила доставки до 8 утра?", "Что с доставкой при отказе?", "Бесплатна ли доставка?",
+    "Как заказать доставку?", "Доставка и оплата", "Доставка без упаковки",
+])
+def test_overview_never_drops_specifics(query):
+    entries = [entry("Доставка", "Доставка платная.\nДоставка по будням.")]
+    assert _web_overview(query, entries) is None
+
+
+def test_web_action_separates_capability_limits_from_general_policy():
+    entries = policy_entries(policy_chunks())
+    answer = _web_overview("Как забронировать поездку?", entries)
+    assert answer.rule_refs[0].source.startswith("data/rag_web_help/")
+    assert answer.rule_refs[1].source.startswith("data/documents/")
+    assert "не оформляю" in answer.decision_rationale
+    assert "предварительным" in answer.decision_rationale
+    assert "альтернативы" in answer.decision_rationale
+
+
+def test_web_overview_includes_qualifications_and_tradeoffs_across_sections():
+    answer = _web_overview("Обзор правил багажа", policy_entries(policy_chunks()))
+    assert len(answer.rule_refs) == 2
+    for phrase in ("не включать", "с ребёнком", "ручную кладь", "менее 15%"):
+        assert phrase in answer.decision_rationale
+
+
+def test_web_section_overview_resolves_document_and_preserves_every_rule():
+    entries = policy_entries(policy_chunks())
+    answer = _web_overview("Какие ограничения на отмену брони?", entries)
+    assert [ref.section for ref in answer.rule_refs] == ["Возвраты и отмены"]
+    assert answer.decision_rationale.count("[1]") == 3
+    for phrase in ("явно указано", "не должен обещать", "исключить невозвратные"):
+        assert phrase in answer.decision_rationale
+
+
+def test_web_joint_topics_must_share_a_heading():
+    entries = [entry("Склад", "Требуется пропуск.\nВозьмите паспорт.", "Вход и регистрация"),
+               entry("Офис", "Доступ всем.\nЕсть лифт.", "Вход и парковка")]
+    answer = _web_overview("Какие правила действуют для регистрации и входа?", entries)
+    assert answer.decision_rationale.count("[1]") == 2
+    assert _web_overview("Обзор правил регистрации и парковки", entries) is None
+    assert _web_overview("Условия входа и склада", entries) is None
+
+
+def test_web_section_overview_uses_heading_not_repeated_keywords():
+    entries = [entry("Склад", "Требуется пропуск.\nДопуск только с сотрудником.", "Вход"),
+               entry("Офис", "Доступ всем.\nЕсть лифт.", "Вход")]
+    assert _web_overview("Расскажите о правилах входа", entries) is None
+    answer = _web_overview("Расскажите об условиях входа на склад", entries)
+    assert answer.decision_rationale == "Требуется пропуск. [1]\nДопуск только с сотрудником. [1]"
+
+
+@pytest.mark.parametrize("query", [
+    "Условия отмены брони за 48 часов", "Какие правила отмены брони при болезни?",
+    "Правила отмены брони без комиссии", "Есть ли ограничения на возврат?",
+    "Условия отмены брони авиабилета", "Какие правила отмены?",
+])
+def test_web_section_overview_does_not_hide_specifics_or_ambiguity(query):
+    assert _web_overview(query, policy_entries(policy_chunks())) is None
 
 
 @pytest.mark.parametrize("selection", ("[Z]", "[A] Выдача разрешена.", "ALL и ещё", "[X][Y][Z]"))

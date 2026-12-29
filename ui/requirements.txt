@@ -1,0 +1,3 @@
+# Separate from the agent environment: Chainlit still requires MCP 1.x.
+chainlit==2.12.0
+langchain-gigachat==0.5.1

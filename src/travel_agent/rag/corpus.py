@@ -107,3 +107,24 @@ def policy_entries(chunks: list[Chunk]) -> list[dict]:
             "text": chunk.search_text,
         })
     return entries
+
+
+def _document_id(source: str) -> str:
+    return f"document:{source}"
+
+
+def is_catalog_answer(answer: dict) -> bool:
+    refs = answer.get("rule_refs")
+    return bool(refs) and all(ref.get("document_id") == _document_id(ref["source"]) for ref in refs)
+
+
+def catalog_entries(entries: list[dict]) -> list[dict]:
+    """One reference per file. Document IDs cannot overlap with section IDs."""
+    documents = {}
+    for entry in entries:
+        source = entry["source"]
+        if source not in documents:
+            documents[source] = {
+                "source": source, "document_id": _document_id(source), "section": entry["title"],
+            }
+    return list(documents.values())

@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from travel_agent.agent.graph import build_graph
 from travel_agent.agent.mcp_clients import ToolClients
 from travel_agent.agent.prompts import ParsedIntent
+from travel_agent.agent.web_retry import retry_throttled
 
 
 class MissingCredentials(ValueError):
@@ -11,7 +12,7 @@ class MissingCredentials(ValueError):
 
 
 @asynccontextmanager
-async def open_agent():
+async def open_agent(*, knowledge_only=False):
     credentials = os.environ.get("GIGACHAT_CREDENTIALS", "").strip()
     if not credentials:
         raise MissingCredentials("Укажите GIGACHAT_CREDENTIALS в локальном .env или окружении.")
@@ -26,9 +27,10 @@ async def open_agent():
         timeout=30,
     )
     try:
-        intent_model = model.with_structured_output(ParsedIntent, include_raw=True)
+        intent_model = None if knowledge_only else model.with_structured_output(ParsedIntent, include_raw=True)
         async with ToolClients(db_path=os.environ.get("TRAVEL_DB_PATH")) as tools:
-            yield build_graph(model, tools, intent_model=intent_model,
+            generator = retry_throttled(model) if knowledge_only else model
+            yield build_graph(generator, tools, intent_model=intent_model, knowledge_only=knowledge_only,
                               rag_dialog=os.getenv("TRAVEL_RAG_ANSWER", "dialog") != "exp2"), tools
     finally:
         await model._client.aclose()

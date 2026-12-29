@@ -12,7 +12,8 @@ from travel_agent.agent.grounding import _facts
 from travel_agent.agent.qdrant import policy_context
 from travel_agent.agent.schemas import AgentAnswer, RuleRef
 from travel_agent.agent.semantic import answer_part, answer_with_support
-from travel_agent.rag.corpus import ROOT, load_chunks, policy_entries
+from travel_agent.rag.context import is_catalog_request
+from travel_agent.rag.corpus import ROOT, catalog_entries, load_chunks, policy_entries
 from travel_agent.rag.retrieval import BM25, morphology, words
 
 
@@ -74,10 +75,11 @@ NEXT = {
 }
 
 
-@lru_cache(maxsize=1)
-def help_entries():
-    chunks = load_chunks(ROOT / "data/rag_help")
-    return [dict(e, source=e["source"].replace("data/documents/", "data/rag_help/", 1))
+@lru_cache(maxsize=2)
+def help_entries(*, web=False):
+    directory = "data/rag_web_help" if web else "data/rag_help"
+    chunks = load_chunks(ROOT / directory)
+    return [dict(e, source=e["source"].replace("data/documents/", directory + "/", 1))
             for e in policy_entries(chunks)]
 
 
@@ -96,8 +98,10 @@ def _render(lines):
     return AgentAnswer("info", decision_rationale="\n".join(text), rule_refs=refs)
 
 
-def _catalog(entries):
-    # The first section anchors the document title. Only headings are displayed.
+def _catalog(entries, *, web=False):
+    if web:
+        return _render([(doc, doc["section"]) for doc in catalog_entries(entries)])
+    # Non-web clients use the section IDs from the search index.
     docs = {}
     for entry in entries:
         docs.setdefault(entry["source"], entry)
@@ -113,8 +117,13 @@ def _clarify(mode):
     return AgentAnswer("clarification", decision_rationale=question, clarifying_questions=[question]), "clarification"
 
 
-async def _missing(question, generate):
+async def _missing(question, generate, *, web=False):
     tag = _code(await generate(question, "", GAP))
+    if web and tag == "COST":
+        return AgentAnswer("info", decision_rationale=(
+            "По документам нельзя определить эту стоимость. Для подбора поездки достаточно "
+            "указать направление, дальше я уточню параметры."
+        )), "no_answer"
     return AgentAnswer("info", decision_rationale=NEXT.get(tag, NEXT["OTHER"])), "no_answer"
 
 
@@ -122,8 +131,95 @@ def _rules(blocks):
     return {k: (b, text) for b in blocks for k, text in b["rules"].items()}
 
 
-async def _help(question, generate):
-    context, shown = policy_context(help_entries())
+def _section_overview(tokens, entries):
+    """Only expand an explicit overview if heading + document identify one chapter."""
+    overview = {"правило", "условие", "ограничение", "обзор", "рассказать", "перечислить",
+                "объяснить", "пересказать"}
+    if not overview.intersection(tokens):
+        return None
+    framing = overview | {"какой", "каков", "основной", "общий", "кратко", "пожалуйста",
+                          "действовать", "есть", "существовать", "по", "о", "об", "на", "про", "для"}
+    # A conjunction is meaningful. Cover both topics in the same section,
+    # never satisfy the second one solely from the document title.
+    joined = "и" in tokens
+    topics = {"бронирование" if t == "бронь" else t for t in tokens if t not in framing and t != "и"}
+    if joined and len(topics) < 2:
+        return None
+    if not topics or topics.intersection({"ли", "если", "без", "не", "до", "после", "при", "сколько"}):
+        return None
+    candidates = []
+    for entry in entries:
+        heading = set(words(entry["section"])) - framing
+        # A qualifier must be accounted for by the document itself. Never drop
+        # an unknown condition to produce a generic answer about the topic.
+        scope = heading if joined else heading | set(words(entry["title"]))
+        if topics & heading and topics <= scope:
+            candidates.append(entry)
+    if len(candidates) != 1:
+        return None
+    _, blocks = policy_context(candidates)
+    lines = list(_rules(blocks).values())
+    return _render(lines) if 2 <= len(lines) <= 6 else None
+
+
+_DOCUMENT_TOPIC = re.compile(
+    r"^что\s+(?:(?:есть|сказано|написано|говорится|указано)\s+)?"
+    r"в\s+(?:(?:твоих|ваших)\s+)?(?:документах|правилах|справке)\s+"
+    r"(?:(?:сказано|написано|говорится|указано)\s+)?(?:о|об|про|по)\s+",
+    re.I,
+)
+
+
+def _web_overview(question, entries):
+    """Quote a single, unqualified topic from a heading, never a specific condition."""
+    # An explicit topic narrows a request for documentation. Keep every qualifier.
+    question = _DOCUMENT_TOPIC.sub("Обзор ", question.strip())
+    # Keep even short tokens here: "ли", "без", "до" and numbers change the question.
+    framing = {"какой", "каков", "что", "про", "о", "об", "по", "пожалуйста", "рассказать",
+               "объяснить", "основной", "общий", "правило", "обзор", "кратко", "вкратце"}
+    tokens = [morphology().parse(t)[0].normal_form for t in re.findall(r"\w+", question.casefold())]
+    section = _section_overview(tokens, entries)
+    if section:
+        return section
+    if tokens[:1] == ["как"]:
+        tokens = tokens[1:]
+        if tokens[:1] in (["учитываться"], ["работать"]):
+            tokens = tokens[1:]
+        if tokens[-1:] == ["поездка"]:
+            tokens = tokens[:-1]
+    terms = [t for t in tokens if t not in framing]
+    if len(terms) != 1:
+        return None
+    term = terms[0]
+    # Regular Russian action nouns, e.g. страховать → страхование.
+    if term.endswith("овать"):
+        term = term[:-2] + "ние"
+        if not any(term in words(e["title"]) for e in entries):
+            term = term.removeprefix("за")
+    selected = [e for e in entries if term in words(e["title"])]
+    if len({e["source"] for e in selected}) != 1:
+        return None
+    _, blocks = policy_context(selected)
+    lines = []
+    for block in blocks:
+        rules = list(block["rules"].values())
+        relevant = [line for line in rules if term in words(line)]
+        if relevant and set(words(block["section"])) <= {"общий", "правило"}:
+            relevant = rules
+        lines.extend((block, line) for line in relevant)
+    if not lines:
+        return None
+    # Distinguish the app's capabilities from the policy for the same action.
+    _, help_blocks = policy_context(help_entries(web=True))
+    limits = [(b, line) for b, line in _rules(help_blocks).values()
+              if term in words(line) and line.startswith("Я не ")]
+    if len(lines) + len(limits) < 2:
+        return None
+    return _render((limits + lines)[:6])
+
+
+async def _help(question, generate, *, web=False):
+    context, shown = policy_context(help_entries(web=web))
     raw = _code(await generate(question, context, HELP_SELECT))
     rules = _rules(shown)
     labels = dict.fromkeys(re.findall(r"\[([A-Z]+)\]", raw))
@@ -296,10 +392,16 @@ async def _facts_or_parts(question, search, generate, rank_clauses):
     return answer, status, fields
 
 
-async def answer_dialog(question, search, generate, rank_clauses, entries):
+async def answer_dialog(question, search, generate, rank_clauses, entries, *, web=False):
     """Extra capabilities apply only inside the hybrid knowledge node."""
+    if web:
+        if entries and is_catalog_request(question):
+            return _catalog(entries, web=True), "verified"
+        overview = _web_overview(question, entries)
+        if overview:
+            return overview, "verified"
     menu = "\n".join(dict.fromkeys(e["title"] for e in entries))
-    mode = _scope_hint(question, entries)
+    mode = "FACT" if web and _DOCUMENT_TOPIC.match(question.strip()) else _scope_hint(question, entries)
     if not mode:
         mode = _code(await generate(question, menu[:750], SCOPE))
         if mode in QUESTIONS and (len(question.split()) > 7 or len(words(question)) >= 4):
@@ -311,9 +413,9 @@ async def answer_dialog(question, search, generate, rank_clauses, entries):
     if mode in QUESTIONS:
         return _clarify(mode)
     if mode == "CATALOG" and entries:
-        return _catalog(entries), "verified"
+        return _catalog(entries, web=web), "verified"
     if mode == "HELP":
-        answer = await _help(question, generate)
+        answer = await _help(question, generate, web=web)
         if answer:
             return answer, "verified"
     fact_search = search
@@ -329,13 +431,13 @@ async def answer_dialog(question, search, generate, rank_clauses, entries):
 
     answer, status, fields = await _facts_or_parts(question, fact_search, generate, rank_clauses)
     if status == "no_answer":
-        return await _missing(question, generate)
+        return await _missing(question, generate, web=web)
     if status == "partial":
         # Keep each supported citation and route only the unresolved part(s).
         for field, ordinal in zip(fields, ("первой", "второй", "третьей")):
             gap = f"По {ordinal} части вопроса в документах недостаточно сведений."
             if gap in answer.decision_rationale:
-                tip, _ = await _missing(field.question, generate)
+                tip, _ = await _missing(field.question, generate, web=web)
                 answer.decision_rationale = answer.decision_rationale.replace(
                     gap, f"По {ordinal} части вопроса не хватает данных. {tip.decision_rationale}")
                 answer.clarifying_questions.extend(tip.clarifying_questions)

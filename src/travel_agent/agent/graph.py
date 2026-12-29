@@ -242,7 +242,8 @@ def _ground_refs(answer: AgentAnswer, entries: list[dict]) -> None:
     ]
 
 
-def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=None, rag_dialog=True):
+def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=None,
+                rag_dialog=True, knowledge_only=False):
     parser = PydanticOutputParser(pydantic_object=ParsedIntent)
 
     async def parse(state: AgentState) -> dict:
@@ -406,6 +407,7 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
         if index and rag_dialog:
             answer, status = await answer_dialog(
                 query, search, generate, lambda q: asyncio.to_thread(index.rank, q), index.entries,
+                web=knowledge_only,
             )
         elif index:
             answer, status = await answer_with_support(
@@ -565,15 +567,20 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
         return wrapped
 
     graph = StateGraph(AgentState)
-    graph.add_node("parse", make_guarded(parse))
     graph.add_node("knowledge", make_guarded(knowledge))
+    graph.add_node("finish", finish)
+    graph.add_edge("knowledge", "finish")
+    graph.add_edge("finish", END)
+    if knowledge_only:
+        # Chainlit already classified the turn. No group lookup or shared chat history.
+        graph.add_edge(START, "knowledge")
+        return graph.compile()
+
+    graph.add_node("parse", make_guarded(parse))
     graph.add_node("without_group", make_guarded(without_group))
     graph.add_node("plan", make_guarded(plan))
-    graph.add_node("finish", finish)
     graph.add_edge(START, "parse")
     graph.add_conditional_edges("parse", route, ["knowledge", "without_group", "plan", "finish"])
-    graph.add_edge("knowledge", "finish")
     graph.add_edge("without_group", "finish")
     graph.add_edge("plan", "finish")
-    graph.add_edge("finish", END)
     return graph.compile(checkpointer=checkpointer if checkpointer is not None else InMemorySaver())

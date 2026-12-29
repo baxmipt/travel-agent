@@ -14,5 +14,6 @@ wheels/
 vendor/qdrant-mcp/
 .runtime/
 .chainlit/
-chainlit.md
+.files/
+/chainlit.md
 .qwen/

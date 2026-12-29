@@ -82,20 +82,20 @@ AMENITY_FIELDS = {
 }
 
 
-def apply_delta(req: dict, delta: TripRequestDelta) -> dict:
+def apply_delta(req: dict, delta: TripRequestDelta, *, destinations=DESTINATIONS, origins=ORIGINS) -> dict:
     """Влить распознанные поля в накопленную заявку (не затирая уже known значения null-ами)."""
     if delta.reset:
         return {}
     req.pop("unknown_destination", None)
     if delta.destination_code:
-        if delta.destination_code in DESTINATIONS:
+        if delta.destination_code in destinations:
             req["destination"] = delta.destination_code
         else:
             # Модель распознала город, которого нет в наших данных — честно помечаем
             # и сбрасываем прежнее направление, чтобы не подбирать молча не туда.
             req["unknown_destination"] = delta.destination_code
             req.pop("destination", None)
-    if delta.origin_city in ORIGINS:
+    if delta.origin_city in origins:
         req["origin_city"] = delta.origin_city
     for field_name in ("round_trip", "nights", "travelers_count", "budget_rub", "baggage_required"):
         value = getattr(delta, field_name)
@@ -103,6 +103,8 @@ def apply_delta(req: dict, delta: TripRequestDelta) -> dict:
             req[field_name] = value
     amenities = req.setdefault("amenities", {})
     for delta_field, constraint_field in AMENITY_FIELDS.items():
-        if getattr(delta, delta_field):
+        if getattr(delta, delta_field) is True:
             amenities[constraint_field] = True
+        elif getattr(delta, delta_field) is False:
+            amenities.pop(constraint_field, None)
     return req

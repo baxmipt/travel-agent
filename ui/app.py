@@ -1,88 +1,49 @@
-"""Живой веб-ассистент планировщика на Chainlit.
+"""Подбор поездки и ответы по документам. Запуск из корня проекта через ui/chat.cmd."""
 
-Понимает свободную речь: поля заявки из каждой реплики извлекает GigaChat
-(структурой TripRequestDelta), а не регулярки. Накопленная заявка живёт в сессии,
-недостающее переспрашивается по одному. Подбор — search_free_request + select_plan
-(то же ядро, без готовой группы из БД).
-
-Запуск (из корня репозитория, .env заполнен):
-    .venv-ui\\Scripts\\python -m dotenv -f .env run -- .venv-ui\\Scripts\\chainlit run ui/app.py
-"""
-
+import asyncio
+import logging
 import os
+import secrets
+from contextlib import nullcontext
+from types import SimpleNamespace
 
 import chainlit as cl
 
-from travel_agent.agent.rules import merge_constraints, _hotel_label
+from travel_agent.agent.rules import merge_constraints
 from travel_agent.agent.options import build_options, upgrade_hints
 from travel_agent.agent.schemas import Constraints
-from travel_agent.agent.trip_request import (
-    DESTINATIONS, ORIGINS, EXTRACT_PROMPT, TripRequestDelta, apply_delta,
-)
+from travel_agent.agent.web_retry import retry_throttled
 from travel_agent.db.tools import search_free_request
+from travel_agent.rag.corpus import is_catalog_answer
+from ui.choices import Selection
+from ui.conversation import Conversation
+from ui.dialog import Intent, TripUpdate, format_answer
+from ui.routes import Routes
+from ui.suggestions import suggestion
+from ui.rag_client import RagClient
+
+logger = logging.getLogger(__name__)
+rag = RagClient()
 
 
-def _make_extractor():
+@cl.on_app_shutdown
+async def stop_rag():
+    await rag.close()
+
+
+def _make_model():
     credentials = os.environ.get("GIGACHAT_CREDENTIALS", "").strip()
     if not credentials:
         return None
     from langchain_gigachat import GigaChat
 
-    model = GigaChat(
+    return GigaChat(
         credentials=credentials,
         model=os.environ.get("GIGACHAT_MODEL") or "GigaChat-2",
         ca_bundle_file=os.environ.get("GIGACHAT_CA_BUNDLE_FILE") or None,
         temperature=0.0,
         timeout=30,
     )
-    return model.with_structured_output(TripRequestDelta)
-
-
-async def _extract(text: str, req: dict) -> None:
-    extractor = cl.user_session.get("extractor")
-    if extractor is None:
-        return
-    # Историю не передаём: модель извлекает только из текущей реплики, слияние — в apply_delta.
-    # Если направление ещё не выбрано, подсказываем, какое поле сейчас в фокусе.
-    focus = "" if req.get("destination") else " Если это название города — верни его код."
-    delta = await extractor.ainvoke([
-        ("system", EXTRACT_PROMPT + focus),
-        ("human", text),
-    ])
-    apply_delta(req, delta)
-
-
-def _next_question(req: dict) -> str | None:
-    if req.get("unknown_destination") and not req.get("destination"):
-        return ("По этому направлению у меня пока нет данных. "
-                "Доступные направления: " + ", ".join(sorted(DESTINATIONS.values())) +
-                ". Выберите одно из них.")
-    if not req.get("destination"):
-        return ("Куда хотите поехать? Доступные направления: "
-                + ", ".join(sorted(DESTINATIONS.values())) + ".")
-    if not req.get("origin_city"):
-        return "Из какого города вылет — Москва или Санкт-Петербург?"
-    if "round_trip" not in req:
-        return "Нужен билет туда-обратно или в одну сторону?"
-    if not req.get("nights"):
-        return "На сколько ночей планируете поездку?"
-    if not req.get("travelers_count"):
-        return "Сколько человек поедет?"
-    if not req.get("budget_rub"):
-        return "Какой бюджет на поездку (в рублях)?"
-    if "baggage_required" not in req:
-        return "Багаж нужен или достаточно ручной клади?"
-    return None
-
-
-def _summary(req: dict) -> str:
-    rt = "туда-обратно" if req.get("round_trip") else "в одну сторону"
-    bag = "с багажом" if req.get("baggage_required") else "ручная кладь"
-    extra = list(req.get("amenities", {}))
-    tail = f", удобства: {', '.join(extra)}" if extra else ""
-    return (f"{DESTINATIONS.get(req['destination'], req['destination'])}, из "
-            f"{ORIGINS.get(req['origin_city'], req['origin_city'])}, {rt}, {req['nights']} ноч., "
-            f"{req['travelers_count']} чел., бюджет {req['budget_rub']} ₽, {bag}{tail}")
 
 
 def _constraints(req: dict) -> Constraints:
@@ -92,89 +53,193 @@ def _constraints(req: dict) -> Constraints:
     return Constraints(**fields)
 
 
-def _why(option, options: list, budget: int) -> str:
-    """Короткое честное объяснение, чем вариант хорош, со сравнением — без рекламы."""
-    if option.label == "Экономный":
-        return f"дешевле остальных, экономит деньги при тех же датах"
-    if option.label == "Пакетный тур":
-        cheapest_sep = min((o.total for o in options if o.label != "Пакетный тур"), default=option.total)
-        if option.total < cheapest_sep:
-            return f"выгоднее раздельной сборки на {cheapest_sep - option.total} ₽, перелёт и трансфер уже включены"
-        return "перелёт, отель и трансфер одним пакетом"
-    if option.label == "Лучшее под бюджет":
-        return (f"отель выше классом ({option.hotel['stars']}*, рейтинг {option.hotel['rating']}), "
-                f"укладывается в бюджет с запасом {budget - option.total} ₽")
-    return "подходит под заданные условия"
+def _step(name):
+    if cl.user_session.get("debug", False):
+        return cl.Step(name=name)
+    return nullcontext(SimpleNamespace())
 
 
-def _format_options(options: list, hints: list[str], req: dict) -> str:
-    if not options:
-        return ("Под эти условия варианта нет. Можно поднять бюджет, сократить ночи "
-                "или смягчить требования — скажите, что поменять, и пересоберу.")
-    budget = req["budget_rub"]
-    lines = [f"Нашёл {len(options)} вариант(а) под ваш бюджет {budget} ₽:\n"]
-    for i, o in enumerate(options, 1):
-        title = o.tour_note if o.tour_id else f"«{_hotel_label(o.hotel)}» {o.hotel['stars']}*"
-        lines.append(f"**{i}. {o.label} — {o.total} ₽**  ·  {title}")
-        lines.append(f"   перелёт {o.flight['airline']} {o.flight_total} ₽ + отель {o.hotel_total} ₽")
-        lines.append(f"   {', '.join(o.features)}")
-        lines.append(f"   _почему_: {_why(o, options, budget)}\n")
-    if hints:
-        lines.append("Можно изменить: " + "; ".join(hints) + ".")
-    return "\n".join(lines)
+def _source_actions(sections):
+    # Ключи живут в пределах чата. Повторный ответ не инвалидирует старые ссылки.
+    sources = cl.user_session.get("sources")
+    actions = []
+    for label, body in sections:
+        key = next((k for k, item in sources.items() if item == (label, body)), None)
+        if key is None:
+            key = secrets.token_hex(12)
+            sources[key] = (label, body)
+        actions.append(cl.Action(name="open_source", label=label, icon="book-open", payload={"key": key}))
+    return actions
+
+
+@cl.action_callback("open_source")
+async def open_source(action: cl.Action):
+    async with cl.user_session.get("lock"):
+        key = action.payload.get("key")
+        item = cl.user_session.get("sources").get(key) if isinstance(key, str) else None
+        if not item:
+            await cl.Message(content="Этот источник недоступен. Задайте вопрос повторно.").send()
+            return
+        label, body = item
+        await cl.ElementSidebar.set_title(label)
+        await cl.ElementSidebar.set_elements([cl.Text(name=label, content=body, display="inline")], key=key)
+
+
+def _actions(state):
+    token = secrets.token_hex(8)
+    cl.user_session.set("action_token", token)
+    return [cl.Action(name="dialog_action", label=label, payload={"command": command, "token": token})
+            for label, command in state.buttons()]
+
+
+@cl.action_callback("dialog_action")
+async def on_action(action: cl.Action):
+    async with cl.user_session.get("lock"):
+        state = cl.user_session.get("dialog")
+        command = action.payload.get("command")
+        if (action.payload.get("token") != cl.user_session.get("action_token")
+                or command not in {code for _, code in state.buttons()}):
+            await cl.Message(content="Заявка обновилась. Используйте кнопки под последним ответом.",
+                             actions=_actions(state)).send()
+            return
+        await _handle(command)
 
 
 @cl.on_chat_start
 async def start():
-    extractor = _make_extractor()
-    if extractor is None:
+    model = _make_model()
+    if model is None:
         await cl.Message(content="⚠️ Не задан GIGACHAT_CREDENTIALS в .env — бот не сможет понимать запросы.").send()
         return
-    cl.user_session.set("extractor", extractor)
-    cl.user_session.set("req", {})
+    cl.user_session.set("client", model)
+    cl.user_session.set("model", retry_throttled(model))
+    cl.user_session.set("extractor", retry_throttled(model.with_structured_output(Intent)))
+    cl.user_session.set("trip_extractor", retry_throttled(model.with_structured_output(TripUpdate)))
+    state = Conversation(Routes.load())
+    cl.user_session.set("dialog", state)
+    cl.user_session.set("lock", asyncio.Lock())
+    cl.user_session.set("spent_tokens", 0)
+    cl.user_session.set("sources", {})
+    cl.user_session.set("debug", False)
     await cl.Message(content=(
-        "Здравствуйте! Помогу подобрать поездку — перелёт и отель.\n\n"
-        "Просто расскажите своими словами, что хотите. Чего не укажете — переспрошу.\n\n"
-        "Например: «Хочу в Сочи из Москвы, вдвоём на недельку, бюджет тысяч 120, с бассейном»."
-    )).send()
+        "Здравствуйте! Подберу перелёт, отель или тур и отвечу на вопросы по правилам поездок.\n\n"
+        "**Для подбора** расскажите, куда хотите поехать. Номер группы здесь не нужен. "
+        "Например, «В Сочи из Москвы на 7 ночей вдвоём, бюджет 120 тысяч».\n\n"
+        "**Спросить о правилах** можно в любой момент. Например, «Как учитывается багаж?» "
+        "Нажмите на название раздела под ответом, если захотите свериться с источником. Для поиска только по документам "
+        "начните вопрос с `/rules`. Команда `/rules` без вопроса покажет список полных документов.\n\n"
+        "`/continue` — вернуться к подбору, `/options` — показать варианты, "
+        "`/status` — моя заявка, `/help` — все команды. Память действует в этом чате."
+    ), actions=_actions(state)).send()
+
+
+@cl.on_chat_end
+async def stop():
+    model = cl.user_session.get("client")
+    if model is not None:
+        await model._client.aclose()
+
+
+async def _answer_rules(reply, state):
+    question = reply.question
+    sections = []
+    async with _step("Проверяю документы") as step:
+        try:
+            result = await rag.ask(question, cl.user_session.get("spent_tokens", 0))
+            cl.user_session.set("spent_tokens", result["spent_tokens"])
+            steps = result["steps"]
+            names = {s["step"] for s in steps}
+            if "session_limit" in names:
+                text = "Лимит справки исчерпан. Начните новый чат."
+            elif "guard" in names or "rule_search_failed" in names:
+                raise RuntimeError("Knowledge node unavailable")
+            else:
+                answer = result["answer"]
+                text, sections = format_answer(answer)
+                mode = next((s["mode"] for s in steps if "mode" in s), "справочник")
+                status = next((s["status"] for s in steps if s["step"] == "grounding"), "—")
+                step.language = "text"
+                step.output = f"Поиск — {mode}. Проверка ответа — {status}.\nВопрос для поиска — {question}"
+                # Список документов не задаёт тему для «А если…» в следующей реплике.
+                if is_catalog_answer(answer):
+                    state.topic = ""
+                elif status == "verified" and reply.route == "info" and sections:
+                    state.offer = suggestion(question, answer, state.req)
+        except Exception as exc:
+            logger.warning("RAG unavailable (%s)", type(exc).__name__)
+            step.output = "Не удалось проверить документы."
+            text = "Справка временно недоступна. Можно продолжить подбор поездки."
+            sections = []
+    actions = _source_actions(sections)
+    if not reply.search:
+        hint = state.offer[0] if state.offer else reply.text
+        if hint:
+            text += "\n\n" + hint
+        actions.extend(_actions(state))
+    await cl.Message(content=text, actions=actions).send()
+    return text
 
 
 @cl.on_message
 async def on_message(message: cl.Message):
-    req = cl.user_session.get("req")
-    if req is None:
+    lock = cl.user_session.get("lock")
+    if lock is None:
         await cl.Message(content="Бот не запущен — проверьте GIGACHAT_CREDENTIALS в .env.").send()
         return
-
-    async with cl.Step(name="Понимаю запрос") as step:
-        try:
-            await _extract(message.content, req)
-            cl.user_session.set("req", req)
-            step.output = str(req)
-        except Exception as exc:
-            step.output = f"{type(exc).__name__}: {exc}"
-            await cl.Message(content="Не разобрал фразу, попробуйте сказать иначе.").send()
-            return
-
-    question = _next_question(req)
-    if question:
-        await cl.Message(content=question).send()
+    if not message.content.strip():
+        await cl.Message(content="Напишите вопрос или пожелания к поездке.").send()
         return
+    async with lock:
+        await _handle(message.content)
 
-    async with cl.Step(name="Подбираю варианты") as step:
-        try:
-            search = search_free_request(
-                destination=req["destination"], origin_city=req["origin_city"],
-                nights=req["nights"], travelers_count=req["travelers_count"],
-                budget_rub=req["budget_rub"],
-            )
-            merged = merge_constraints(search, _constraints(req))
-            options = build_options(search, merged)
-            hints = upgrade_hints(search, merged, options)
-            step.output = _summary(req)
-        except ValueError as exc:
-            await cl.Message(content=f"{exc}. Уточните направление или параметры.").send()
-            return
 
-    await cl.Message(content=f"_Заявка: {_summary(req)}_\n\n" + _format_options(options, hints, req)).send()
-    await cl.Message(content="Скажите, если что-то поменять — например «пусть будет 180 тысяч», «добавь багаж» или «давай Казань вместо Сочи».").send()
+async def _handle(text: str):
+    await cl.ElementSidebar.set_elements([])
+    state = cl.user_session.get("dialog")
+    command = text.strip().lower()
+    if command in {"/debug", "/debug on", "/debug off"}:
+        state.offer = None
+        enabled = not cl.user_session.get("debug") if command == "/debug" else command == "/debug on"
+        cl.user_session.set("debug", enabled)
+        status = "включён" if enabled else "выключен"
+        await cl.Message(content=f"Показ этапов работы {status}.", actions=_actions(state)).send()
+        return
+    async with _step("Понимаю запрос") as step:
+        reply = await state.handle(
+            text, cl.user_session.get("extractor"), cl.user_session.get("trip_extractor"),
+            cl.user_session.get("model"),
+        )
+        step.output = {
+            "help": "Команды чата", "options": "Сохранённые варианты", "resume": "Продолжение подбора",
+            "info": "Справка по документам", "mixed": "Подбор и справка",
+            "memory": "Память чата", "undo": "Отмена изменения", "review": "Нужна ручная проверка",
+            "booking": "Возможности подбора", "correction": "Изменение заявки",
+            "smalltalk": "Разговор", "clarification": "Уточнение параметров",
+        }.get(reply.route, "Подбор поездки")
+    messages = []
+    if reply.question:
+        messages.append(await _answer_rules(reply, state))
+    if reply.search:
+        req = state.req
+        async with _step("Подбираю варианты") as step:
+            try:
+                search = search_free_request(
+                    destination=req["destination"], origin_city=req["origin_city"],
+                    nights=req["nights"], travelers_count=req["travelers_count"],
+                    budget_rub=req["budget_rub"],
+                )
+                merged = merge_constraints(search, _constraints(req))
+                options = build_options(search, merged)
+                hints = upgrade_hints(search, merged, options)
+                step.output = state.summary()
+                state.selection = Selection.create(options, hints, req["budget_rub"], state.summary())
+                body = state.selection.body
+            except ValueError as exc:
+                state.selection = None
+                body = f"{exc}. Уточните направление или параметры."
+        await cl.Message(content=body, actions=_actions(state)).send()
+        messages.append(body)
+    elif reply.text and not reply.question:
+        await cl.Message(content=reply.text, actions=_actions(state)).send()
+        messages.append(reply.text)
+    state.remember_answer(" ".join(messages))
