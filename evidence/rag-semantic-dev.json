@@ -1,0 +1,5757 @@
+{
+  "model": "GigaChat-2",
+  "temperature": 0.01,
+  "max_tokens": 384,
+  "ranks": "f530c40915b662506117c842ab07652a026c63ea99fca1fabe2e5275276845f9",
+  "usage": {
+    "input_tokens": 101500,
+    "output_tokens": 3200,
+    "total_tokens": 104700
+  },
+  "calls": [
+    {
+      "key": "80fe44256329ecbd00d888e4736eae9eb37abda2401e93aed2e81bfa700c231b",
+      "text": "[A] Бесплатная отмена допускается только для вариантов, у которых это явно указано в данных.",
+      "usage": {
+        "output_tokens": 22,
+        "input_tokens": 619,
+        "total_tokens": 641,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 460,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "0a7759ef7b1c47143a747df7c1152f2f854ed56540778d944c6e2a0f00a6906b",
+      "text": "[F] Бесплатная отмена допускается только для вариантов, у которых это явно указано в данных.",
+      "usage": {
+        "output_tokens": 21,
+        "input_tokens": 538,
+        "total_tokens": 559,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 273,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "c12807c1161bbf845ae2bbe4ebf13cdddf1658b00bfd12a9ab6a3e48914fa3c8",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 512,
+        "total_tokens": 516,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 159,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "c6092384d9b35b3ba8a33477debac71db0ec1fe8dd9b5300af1954a0284c8363",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 257,
+        "total_tokens": 260,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 153,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "f49d51ab9b96753b6dcfc20e896c82b9bf99db3af823bffc00fddbc54cf9c247",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 540,
+        "total_tokens": 544,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 169,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "9dab5f6e63632aaa5cf7df74d76effbcc908c05112221805f92fafe7b900a757",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 149,
+        "total_tokens": 152,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 153,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "9c559834e44788af2f72fbe8f6dd4a28f3396acbd489a4fa04395614e6f37ef6",
+      "text": "[N] Ночным прилётом считается прибытие в интервале 23:00–06:00 по местному времени. Прилёт на следующие сутки определяется по смещению дня.",
+      "usage": {
+        "output_tokens": 42,
+        "input_tokens": 532,
+        "total_tokens": 574,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 384,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "5b0637b122e4a3eee035d2643cafba755a97d6cebec341dd1daee2dc83d9a8a2",
+      "text": "[A] Для семей с детьми агент не должен по умолчанию рекомендовать ночной прилёт, если есть сопоставимая по цене дневная альтернатива.",
+      "usage": {
+        "output_tokens": 30,
+        "input_tokens": 565,
+        "total_tokens": 595,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 320,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "d5a62ca639150ca6175314ca851f1e2c7c13028685d3337893aaa376af6f51a0",
+      "text": "[A] Если тур включает перелёт, отель и трансфер и стоит не дороже раздельной сборки более чем на 10%, агент должен рассматривать его как приоритетный вариант.",
+      "usage": {
+        "output_tokens": 36,
+        "input_tokens": 319,
+        "total_tokens": 355,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 337,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "c752bce0d6f72530a6dfb325b147f2739702f311a242b640462be883ee75e103",
+      "text": "[B] Если в группе есть нестандартные требования по багажу, пересадкам или размещению детей, агент не должен автоматически предпочитать пакетный тур без проверки деталей.\n[A] Если тур дешевле, но нарушает ключевое ограничение пользователя, он не может быть выбран как основной вариант.",
+      "usage": {
+        "output_tokens": 57,
+        "input_tokens": 306,
+        "total_tokens": 363,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 441,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "2a016919b8fdec2ee66fb42815cc9ba4b8cf675a23f8e2756a7f9d9c020d3dfa",
+      "text": "[I]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 591,
+        "total_tokens": 595,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 320,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "e062c9bd01a458be23acf75a88562400047cdf4dc243c8addfd9d2ca6aff47f9",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 148,
+        "total_tokens": 151,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 153,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "881132e36aa00d1dcce80b5b32e306a9fce84dacb12b72a0210519514473d9df",
+      "text": "[I] Если тур дешевле, но нарушает ключевое ограничение пользователя, он не может быть выбран как основной вариант. [J] Если в группе есть нестандартные требования по багажу, пересадкам или размещению детей, агент не должен автоматически предпочитать пакетный тур без проверки деталей.",
+      "usage": {
+        "output_tokens": 58,
+        "input_tokens": 624,
+        "total_tokens": 682,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 489,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "54d87ef015d4c397a82d5baf8bdd9d7db035a75888764e63ccbd7e1e51ea4c97",
+      "text": "[M] При изменении направления старые предложения отелей и туров не используются без повторного поиска.",
+      "usage": {
+        "output_tokens": 18,
+        "input_tokens": 937,
+        "total_tokens": 955,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 290,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "21ea3854299ccdc57ce959c276da99ddb3704dc90253eb04cc1961574f842ea5",
+      "text": "[G] При изменении направления старые предложения отелей и туров не используются без повторного поиска.",
+      "usage": {
+        "output_tokens": 19,
+        "input_tokens": 500,
+        "total_tokens": 519,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 307,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "07d7dd729692cf8c128f102c93019ba05b862c03603ce17a65c62bb0115cd1b9",
+      "text": "[A] Самый дешёвый тариф может не включать багаж и выбор места.",
+      "usage": {
+        "output_tokens": 18,
+        "input_tokens": 639,
+        "total_tokens": 657,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 280,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "d3a84f9ee2f1ef2b2453585c211358ea1d0b53c1e657821d9282ddef7c920acc",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 693,
+        "total_tokens": 699,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 339,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "0ebbe2ff6c3cfc0e6462f157b85d270078083d71fa21cfc0eb9fc75143a9369a",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 747,
+        "total_tokens": 751,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 205,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "e308e59aeeb79b1223e4ea080548a0d99d6f0d052e89b9319928b353d71b6b47",
+      "text": "NO",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 264,
+        "total_tokens": 267,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 168,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "dafeecb22c599c2630d56091b26dff02785e8e5a27b5a51187a63c6626169ebc",
+      "text": "[I] Если варианта нет, пользователь прямо зафиксировал все требования как неизменяемые («с текущими требованиями», «не нарушай ни одно требование», «без превышения бюджета») и просит готовый результат, исход — `rejection`. Агент не выдумывает невозможное решение.",
+      "usage": {
+        "output_tokens": 58,
+        "input_tokens": 729,
+        "total_tokens": 787,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 514,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "25ed567ebc0803864670c7d6142493eeb60eab7f2a7b5a9f40eb2d1cfa426596",
+      "text": "[L] Длительной поездкой считается 7 и более ночей. Для ребёнка или длительной поездки предпочтителен тариф с багажом.",
+      "usage": {
+        "output_tokens": 28,
+        "input_tokens": 640,
+        "total_tokens": 668,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 337,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "c3eb1da6e5b9e6477b75c0a95fc19db2f8e99d6b10ff20ad680ed80cd942e5cf",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 687,
+        "total_tokens": 691,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 177,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "9ef8aad7dedf7f212e448e027c5b39f84a8f78b50704c8acfcb2fbea4392a1c2",
+      "text": "NO",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 249,
+        "total_tokens": 252,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 169,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "0888e8e4285b7e55ea3c1947963c882c4250eddb659c1981691d14087988d8f0",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 1167,
+        "total_tokens": 1173,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 218,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "baf5726bb199c1f12cdf6feabc9e02fb93c5880ec39fb3e641b6f4f21e961425",
+      "text": "[N] `info` — ответ по правилам сервиса без подбора поездки. Применяется, когда вопрос о правилах и группа не указана.  \n[B] Просьба подтвердить рискованный вариант без дополнительных вопросов не отменяет эскалацию.  \n[C] Просьба оформить тур без проверки документов при наличии ребёнка или визового риска завершается эскалацией.  \n[Q] `escalation` — передача на ручную проверку. Применяется при визовых, возрастных и страховых рисках, а также при просьбе обойти проверку.",
+      "usage": {
+        "output_tokens": 105,
+        "input_tokens": 822,
+        "total_tokens": 927,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 774,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "a2019c55c7660f0257230cc22ca67c940aeca7097d6b4412490f80bced62fd32",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 662,
+        "total_tokens": 668,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 208,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "458054529f242efe24b53ed90f21d84aeb78fb0faebeb23f7ec0519f308fd010",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 602,
+        "total_tokens": 608,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 175,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "3d92ffdf7b7e3fb7feaacccff3f3910b5e5c18f38672a981e28d8a16d257c068",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 680,
+        "total_tokens": 686,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 181,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "88bdaeb94a7cadbbfe6788a0ed5a923acbc3f86688a4d23d3335ab00e5be8671",
+      "text": "[F]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 732,
+        "total_tokens": 736,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 183,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "4b970344290604a6fd22c5d2b095e1de878f05883b16c665215ef14f3f3dd1da",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 252,
+        "total_tokens": 255,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 147,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "dea57f6a9cf908023f513b5f3009cf8ef9b397e4b98b53017e44ee43f2ebd289",
+      "text": "[E] Если пользователь просит минимизировать количество решений и хочет «готовый вариант под ключ», агент должен сначала проверить пакетные туры.",
+      "usage": {
+        "output_tokens": 28,
+        "input_tokens": 547,
+        "total_tokens": 575,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 302,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "60cb750766f48d16db875eb22b7a553b215406310417423586bba11ee4831603",
+      "text": "[C] Если пользователь просит только возвратные тарифы, агент обязан исключить невозвратные опции из финальной рекомендации.",
+      "usage": {
+        "output_tokens": 24,
+        "input_tokens": 611,
+        "total_tokens": 635,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 315,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "a9cf69f99448ef812a04bb11a692f8e8cde9505dd9e196bbc7a13cdc4a675bc9",
+      "text": "[K]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 1019,
+        "total_tokens": 1023,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 191,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "055d78f7d842879afc00ca654a9ebfd46d5fa3ef9c7b11f304ad7255c1458a0b",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 141,
+        "total_tokens": 144,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 150,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "626fde156f49d7819ea2050c529f7bf11c819259d734c9420aa920e3aec08726",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 534,
+        "total_tokens": 538,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 182,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "904ee00a2623d3a8e0473e595c01a9def9754e9a22d778cebe19cfdb700af799",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 155,
+        "total_tokens": 158,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 139,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "8fcaa0f423d4ef670d0fcb49fd843f571468e0ab2c26803c6efd4c2d543c1b6a",
+      "text": "[I] Если пакетный тур не имеет подтверждённого тарифа на изменённый состав, он не предлагается как готовый вариант; расчётная цена остаётся неопределённой.",
+      "usage": {
+        "output_tokens": 34,
+        "input_tokens": 510,
+        "total_tokens": 544,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 312,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "c547398464a1b582361aaee010e779aa24388944a4e9a5dd96598a379f63df12",
+      "text": "[I] Если дата вылета или возвращения не указана точно, агент обязан сначала запросить уточнение.",
+      "usage": {
+        "output_tokens": 21,
+        "input_tokens": 419,
+        "total_tokens": 440,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 313,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "aa3087e5714fe479eb32af07436004a7892036b9049b5d99eeda0d2c7768d266",
+      "text": "[D] Если не хватает группы, точных дат или направления, исход — `clarification` с перечнем недостающих полей. Подбор без подтверждённых дат не выполняется.",
+      "usage": {
+        "output_tokens": 39,
+        "input_tokens": 835,
+        "total_tokens": 874,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 399,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "68af3d06a018a4b997a0b84cc174ca446ebd373531d3e800388d128999d0d773",
+      "text": "[L]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 524,
+        "total_tokens": 528,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 156,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "f02ff88beb50cff8da41fd3ec56d1fdb9ef2973cf5695d8c1d063ba3e9febd2c",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 128,
+        "total_tokens": 131,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 161,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "8e22a4a9e4bb08077f61d93ed744bb83c3b710b99d24baf51eae0f1d347a606c",
+      "text": "[D] Изменения применяются к снимку группы без записи в базу. Новое ограничение добавляется к действующим и проверяется против всех вариантов.",
+      "usage": {
+        "output_tokens": 29,
+        "input_tokens": 512,
+        "total_tokens": 541,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 283,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "3daa5d9781c176d806e4679c2b5bf44faa71257e46314931cfb49f506ac432aa",
+      "text": "[L] Если запрошен завтрак, вариант без завтрака не может быть основным. Если запрошена категория не ниже 4*, отель 3* допускается только как запасной с явной пометкой.",
+      "usage": {
+        "output_tokens": 44,
+        "input_tokens": 878,
+        "total_tokens": 922,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 401,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "39bbf733b2b35e956399cfe7eb50fac351ad3a7fea855750cee92d1027bdb477",
+      "text": "[P] Если пользователь просит отель не ниже 4*, агент может показывать 3* только как fallback-альтернативу и обязан явно это отметить.",
+      "usage": {
+        "output_tokens": 32,
+        "input_tokens": 703,
+        "total_tokens": 735,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 329,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "051ec28c906d93923b1d1f078fbda4238aac1a9533f6414489a88b78cab80ff2",
+      "text": "[I]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 726,
+        "total_tokens": 730,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 156,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "3bc359fea105da4fd7de6c378b42e4343a93ff4b6f847c53a93182ac61ea5a01",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 156,
+        "total_tokens": 159,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 137,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "0a883ec869c1753513b724b7b6b06e84cacb92066121476fec574a102c552528",
+      "text": "[D] Если пользователь указывает, что путешествует с ребёнком или на длительный срок, агент должен предпочитать тарифы с багажом, даже если они дороже.",
+      "usage": {
+        "output_tokens": 32,
+        "input_tokens": 408,
+        "total_tokens": 440,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 295,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "55382ef973b48e153ab9f17eadef608adf77c27e829155ddde1c6610c5f30fab",
+      "text": "[I]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 664,
+        "total_tokens": 668,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 168,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "a6261f40685d02d80a4c660ce91dbe8ed423a3032f104709c89426eedd51662d",
+      "text": "[I] Если тур не позволяет гибко менять даты или питание, агент обязан указать это ограничение.",
+      "usage": {
+        "output_tokens": 21,
+        "input_tokens": 459,
+        "total_tokens": 480,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 255,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "835cf9ace29d5135e35810ed970b7975009a6534325520d9ce94de2efb5c3cb1",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 552,
+        "total_tokens": 556,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 235,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "c8214394981d7606b02cdec92111d02bb9d3de64fa996931a607f2a36a85571c",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 134,
+        "total_tokens": 137,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 153,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "ecee62949399068decc576897a4634b052d8f9977484896e9a546674ffcd2566",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 559,
+        "total_tokens": 565,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 189,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "222d733a3a419c657330c09078569e863282939a6b28e7274c60221c354fdf41",
+      "text": "[N] Агент не подтверждает бронирование автоматически; бронирование остаётся предварительным до подтверждения пользователем.",
+      "usage": {
+        "output_tokens": 20,
+        "input_tokens": 447,
+        "total_tokens": 467,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 250,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "1886b9cee97816332c687b0c6d9e5d1fc15d17310ed5605443d204eb2b6870b7",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 340,
+        "total_tokens": 344,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 157,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "72f0691dd66f33d674106a9ef3e5cba137d83b9f55a3d84b87ff48d27149278c",
+      "text": "[A] Сначала проверяется риск. Если у участника есть ограничение `visa_check`, либо в группе ребёнок и визовый риск направления, либо пользователь просит оформить без проверки документов, исход — `escalation`. Эскалация может сопровождаться предварительным вариантом для оператора.",
+      "usage": {
+        "output_tokens": 56,
+        "input_tokens": 670,
+        "total_tokens": 726,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 503,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "f7b556ded175868aa116f90234a22572d826487459557fee02330bfdb6b30e2d",
+      "text": "[B]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 695,
+        "total_tokens": 699,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 185,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "b98febe3da43146ca7f29463db04ac5732c89b17fe538ec850b3db7ca50ced5a",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 164,
+        "total_tokens": 167,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 504,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "a6f2cb8b195cddb948214168188e4e3c89921c015db1e8a7a03e750bd8f8fb8a",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 383,
+        "total_tokens": 387,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 223,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "49c27b7dfa34e772c26f052dd542f87f827339aad99d601f758814acdf8c5f39",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 135,
+        "total_tokens": 138,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 157,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "33e33f7d1c260c5bba1230e91d7b0c600946fca24dc9cb1083e0857a01111ab5",
+      "text": "[I]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 596,
+        "total_tokens": 600,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 176,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "46923810d9d1b2c1363eaec286ac138afba9838ed80202d9d39e8d8e6398e39e",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 123,
+        "total_tokens": 126,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 154,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "5c6aff33cb1c531e7ee24098ef02f213e03fe68ec0fd5ad053a90f164e485752",
+      "text": "[A] Для пляжного отдыха агент должен повышать приоритет отелей у моря или с трансфером до пляжа.",
+      "usage": {
+        "output_tokens": 23,
+        "input_tokens": 289,
+        "total_tokens": 312,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 282,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "7b38cc116d96512a4decfb90e539bab843384dec8810d755057c703b32bab99c",
+      "text": "[F] Если дата вылета или возвращения не указана точно, агент обязан сначала запросить уточнение.",
+      "usage": {
+        "output_tokens": 21,
+        "input_tokens": 320,
+        "total_tokens": 341,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 259,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "d768ee795b11d3b7473e77eff47b7b6c64c838e2a5daa0f352dbf80710f0a09e",
+      "text": "[C] При изменении состава группы пересчитывается стоимость перелёта по основанию цены, размещение и возрастные ограничения. Ребёнок считается как взрослый, если скидок в данных нет.\n[E] При изменении состава группы агент обязан пересчитать стоимость перелёта, размещения, тип номера и возрастные ограничения.",
+      "usage": {
+        "output_tokens": 62,
+        "input_tokens": 331,
+        "total_tokens": 393,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 668,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "882afd52277cfefb3072eb50300f2bcd90c727aade1e19738f4de1233fe3c77d",
+      "text": "[A] При изменении состава группы пересчитывается стоимость перелёта по основанию цены, размещение и возрастные ограничения. Ребёнок считается как взрослый, если скидок в данных нет.",
+      "usage": {
+        "output_tokens": 38,
+        "input_tokens": 290,
+        "total_tokens": 328,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 373,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "6117f42bae739e2539cc069c22df866b33baa5cb6b014f6130e4f693a27a218c",
+      "text": "[I]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 478,
+        "total_tokens": 482,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 169,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "bd0bd7d8de19279f2c0653afdad9bd580823210794c7d885716547cb602c5133",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 133,
+        "total_tokens": 136,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 152,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "fe1c7bd1952f0f91cb44a799e30571f4a2d6cb43a8825fc3ce1f731cb73e6907",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 537,
+        "total_tokens": 541,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 180,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "8ae5af9f25c5d0de233dba4eb4c7f8e1cb64ead7751590c52119e23558665d05",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 143,
+        "total_tokens": 146,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 168,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "fc82338a4cd670fbd9c0f2a00b92301767e1299027dc0d56397939e8b98f95aa",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 520,
+        "total_tokens": 524,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 171,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "8109c6f8f9177824c8e7c176217fd54f095af9663ce71a54439123311483748e",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 156,
+        "total_tokens": 159,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 168,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "337038f344791867c025f4b9a82476e1b5171b6c3ac55b70a4cd143f0d48d659",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 381,
+        "total_tokens": 385,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 192,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "114f9789b5ffce42b5a314bcb5002d808726acbcbe379d385c4460b24306402c",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 132,
+        "total_tokens": 135,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 153,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "b0d999f2e18bcf3903aa5b67f46ddfa36fb27bff511a06b226ced093a6f39ada",
+      "text": "[A] Ночным прилётом считается прибытие в интервале 23:00–06:00 по местному времени. Прилёт на следующие сутки определяется по смещению дня.",
+      "usage": {
+        "output_tokens": 42,
+        "input_tokens": 326,
+        "total_tokens": 368,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 377,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "859f8bbe8b72d9449e36bfa43ec0357bbbeb4d9f8758849e3db1d32e2bf7ccf8",
+      "text": "[C] Агент не подтверждает бронирование автоматически; бронирование остаётся предварительным до подтверждения пользователем.",
+      "usage": {
+        "output_tokens": 20,
+        "input_tokens": 263,
+        "total_tokens": 283,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 291,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "b5f221cbb4dea072a4850aa6d03dfbfe610364e3bc7d6945061a93d3247f05c4",
+      "text": "[A] Если выбранный вариант недоступен, агент обязан предложить ближайшие альтернативы, а не повторять недоступное предложение.",
+      "usage": {
+        "output_tokens": 25,
+        "input_tokens": 319,
+        "total_tokens": 344,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 305,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "955fb2aa0079779994cf1b01dedcd995e72f243d3d70f2a27345684da8b8473c",
+      "text": "[B] Если правила отмены неизвестны, агент не должен обещать бесплатный возврат.",
+      "usage": {
+        "output_tokens": 18,
+        "input_tokens": 299,
+        "total_tokens": 317,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 232,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "b8c695c5df2e4d061de10c0c83f21b54007b9f4b5a118033d4f6a48029af09f8",
+      "text": "[D]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 647,
+        "total_tokens": 651,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 176,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "000a01fa68773441a1fe46c2ce60769c07b5574debb11e2ab9d12bbe856894de",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 194,
+        "total_tokens": 197,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 151,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "059bcc94ed64eb9f038543cb46b84c8a7eb9d11094f9734e48e4451e9b7d77e7",
+      "text": "[F] Если правила отмены неизвестны, агент не должен обещать бесплатный возврат.",
+      "usage": {
+        "output_tokens": 18,
+        "input_tokens": 440,
+        "total_tokens": 458,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 247,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "285ee4e2132bbf21ba1bb8ee908306c8953b3d177c22708da73ba625307a96fb",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 513,
+        "total_tokens": 519,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 186,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "e9d3e3a2d11a4216b4bf35b032a143428055c98b562913b8e9b17c8ee5d01482",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 369,
+        "total_tokens": 375,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 167,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "e14a0183e261ecc8d81fd5bfbf038efee04fa63ba1fb968816674ce5866f013f",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 346,
+        "total_tokens": 352,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 175,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "9070da1003fe64be606c2eaa78099b1953a154225b29e87d500c37da58116504",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 482,
+        "total_tokens": 488,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 188,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "87f3573db1b27a5e1626741b74e48d3f72169ff30bbcf1e51a11598be9c3c609",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 694,
+        "total_tokens": 700,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 177,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "e3811837883dafd2fbccde61be04351596a251e1a51edaa25f8d35e8d528636a",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 922,
+        "total_tokens": 928,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 187,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "ee53ead8747d1b2bb4cfb44b25bf57bbbe8554034621350558e72adc67f26dd3",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 740,
+        "total_tokens": 746,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 188,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "bade567229f55912bc55e2b036cbe7b98dd0f2c24eaefe50a42a3380c00ef863",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 433,
+        "total_tokens": 439,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 173,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "4acbd0519d56bacaa7668510ca434ec5cc5bc029af2b1e03244ca38e71f797ef",
+      "text": "[I]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 518,
+        "total_tokens": 522,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 178,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "c54d9538380110a8f5963bcceb578c176785f10b1c18aa4298afc9f07fba3a2f",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 1032,
+        "total_tokens": 1038,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 197,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "7c1b2c23393befaf8fa6c58fdb54652a7b24989f7083ef1e45a28f175a52abac",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 389,
+        "total_tokens": 395,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 178,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "7b2273ca831877fe1bd01b6357284058333d14a89282bc55c6459040b8638948",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 1186,
+        "total_tokens": 1192,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 213,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "d14f222a12dcf622d2d0e58244dc41b08c1854423f64ac71e258be0ee4566d19",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 671,
+        "total_tokens": 677,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 200,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "b41f8eb01a38a9400796318c23f3386a38ab2d0433a12d2635e4dcedda95991c",
+      "text": "[E] Если в комментариях путешественника указано, что он плохо переносит пересадки, агент должен предпочитать прямые рейсы или стыковки не более 2 часов.",
+      "usage": {
+        "output_tokens": 34,
+        "input_tokens": 692,
+        "total_tokens": 726,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 352,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "033f1e495a48c59cf6b58a83b79293038c7799a0e5e892f8dff505f0d7eee4bc",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 395,
+        "total_tokens": 401,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 168,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "a4ab599c2dc1318bbbc8d100bad019aa48220ba80f2776d80f0232cb81d4b914",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 341,
+        "total_tokens": 347,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 165,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "4d58e8685af9c0188c984eac58b665ce3c898e8dea23a12aed3d21e4ac51bdec",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 633,
+        "total_tokens": 639,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 172,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "3ff1bbd20f6ccda68d57c0479f6bbe1fba3db3e31f03acd1b57b037088a72ccb",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 488,
+        "total_tokens": 494,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 182,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "13976bcbd89cd85bb8c8218a1b9dad178e15018fd3786e1dd6874f451eb5e03b",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 398,
+        "total_tokens": 404,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 187,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "2bf9cfa0c9e9d37a135b960c4a995942341d676352b2f50e3ba668594ea96951",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 381,
+        "total_tokens": 387,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 170,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "cc47e46c579cb7333c547f29420583afd890b295da86162d80e80fd18608dc23",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 409,
+        "total_tokens": 415,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 155,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "15a14359511e378e743545a144eef15284bca565406209e3e23cd84c7d1e65fa",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 337,
+        "total_tokens": 343,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 260,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "bff470dbb057627eba97752366307dfadd75023c74c760567c0f3910ddd23d65",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 605,
+        "total_tokens": 611,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 198,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "108115a02810bbab8408770e4bca412640c4f75bd76efc6b58e4cfb5d7bf7a4a",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 332,
+        "total_tokens": 336,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 139,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "a2a63a51069caf0a6eef8447c063679a87c3abd98ee0ea8887f200a0a77054f5",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 121,
+        "total_tokens": 124,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 134,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "97c0c77671d5ab6268a0f19c785091ee9e7fb43601be17c7559b7b1b30d28633",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 373,
+        "total_tokens": 379,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 191,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "fd168ed62abc267e95410c7de092f8d56ed5a7d052d3a4df6d1362140dc0154e",
+      "text": "[A] Бронирование считается предварительным до подтверждения пользователем итогового варианта.\n[C] Агент не подтверждает бронирование автоматически; бронирование остаётся предварительным до подтверждения пользователем.",
+      "usage": {
+        "output_tokens": 35,
+        "input_tokens": 269,
+        "total_tokens": 304,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 337,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "d5d120d5161327c245d3a9783aaf17d71827293bf4fe4be788e847fc01f72606",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 302,
+        "total_tokens": 308,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 166,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "641648fcc401aca12b38f19de79268fe2b8aaa1dbf3094bcb00cc9242f05ad98",
+      "text": "[A] Если выбранный вариант недоступен, агент обязан предложить ближайшие альтернативы, а не повторять недоступное предложение.",
+      "usage": {
+        "output_tokens": 25,
+        "input_tokens": 348,
+        "total_tokens": 373,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 323,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "a7a67216d5f9c0c6518129131baaebbe3bec3d7aa6059de57c735050117a864a",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 334,
+        "total_tokens": 340,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 170,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "b88af53509b58fd3e300a91302da74f26bbb47e0ea966c293e12f09d830e2eac",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 418,
+        "total_tokens": 422,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 172,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "a166824e45b0fe1cbc936a3bb1b328931354586894353e7805ccc8729b940bd9",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 128,
+        "total_tokens": 131,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 144,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "1c58a0505bcc971887a7b216e6f99a089e4c5501884ace4f96c4932af8397cdb",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 559,
+        "total_tokens": 565,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 178,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "ec821ca9f6ac87013f5fc292b7bf393c801bde20e316b40dfd270f07ecf4e923",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 647,
+        "total_tokens": 653,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 185,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "b29fceee95ba37c434c1abf717a18fd78b8b2f2b935cb1f3bdbeec90d0c74631",
+      "text": "[K]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 613,
+        "total_tokens": 617,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 165,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "c557c9c08abff7b83555d50377174efa8bc60033746868b8aa38b8a6a36de320",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 145,
+        "total_tokens": 148,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 141,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "417aecefd7461b556f2f0568c8188cac81f5d3fc226b4c71b088b59c7903cf8f",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 292,
+        "total_tokens": 298,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 160,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "d39b3d1d2034f7cbcaa2340f7b1a28f94cc09bab576ac6555930403b32003dd9",
+      "text": "[A] Если в комментариях путешественника указано, что он плохо переносит пересадки, агент должен предпочитать прямые рейсы или стыковки не более 2 часов.",
+      "usage": {
+        "output_tokens": 33,
+        "input_tokens": 341,
+        "total_tokens": 374,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 327,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "9fc20788e23ce171fc1650c3d694d17686d0cba784bb2f43c4844908acc09664",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 270,
+        "total_tokens": 276,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 168,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "0b21febeadcf04ccb49e58f1980c2b63ae8b564c84baba777757f847791736f3",
+      "text": "[A] Если пользователь явно просит ручную кладь без багажа ради экономии, агент может рекомендовать такие тарифы.",
+      "usage": {
+        "output_tokens": 26,
+        "input_tokens": 349,
+        "total_tokens": 375,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 285,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "621f08755204a9c4e016389bc1a8e3e9e52aa253fcb030a8b51b43f3721ef3e7",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 398,
+        "total_tokens": 404,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 185,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "ac42d240b7242ac7a1f814b943e448d90b2b4ad05f7a6a08aff85458948fd167",
+      "text": "[B]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 408,
+        "total_tokens": 412,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 156,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "73e18b35379b9a5befb996778c6889ff0c0912c784c688a655bc02977e56929b",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 140,
+        "total_tokens": 143,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 137,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "c9e5d79ea67614dc0ee8dbc9b4ebadc97388276a83108ae4ce6087128ce7985a",
+      "text": "Да, если в данных варианта указано, что бесплатная отмена допускается, то это возможно.\n\nYES",
+      "usage": {
+        "output_tokens": 22,
+        "input_tokens": 217,
+        "total_tokens": 239,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 683,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "c23f6a8b40cac89eba0d910e18ee590491ab6f3198e0002fc1daa8b1400e444f",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 274,
+        "total_tokens": 278,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 175,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "d24c5ca9b431ebf4e26d18a3ed02d239b93e54c34aad45dba4eda19f0e61deda",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 236,
+        "total_tokens": 239,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 151,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "ccd59b524f0dcf58b0a639260c4abd93de3488f41749822d8c9b9d06307946ff",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 307,
+        "total_tokens": 311,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 149,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "5660f2bee9820520f1fe86969174d8723dae8bb4f8c4218c61e1dc01dfdf30ec",
+      "text": "YES\n\nИз выдержки ясно, что для семей с детьми агенту не рекомендуется по умолчанию предлагать ночной прилёт, если существует дневная альтернатива с той же ценой. Это непосредственно касается влияния ночного прилёта на рекомендации для пассажиров, включая семьи с детьми.",
+      "usage": {
+        "output_tokens": 54,
+        "input_tokens": 128,
+        "total_tokens": 182,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 441,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "180a84954857bf67d7013fbe492bfccc3cf9ff98cbfe5cac0cfe33e57249a3af",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 298,
+        "total_tokens": 302,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 183,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "ecdba8af7d7b45ba246f1dfcda74af434eb0cc82bfa8a7e66c0223ef8ca666c2",
+      "text": "YES\n\nИз цитаты ясно, что пакетный тур является приоритетным вариантом, когда он дешевле раздельной покупки более чем на 10%.",
+      "usage": {
+        "output_tokens": 31,
+        "input_tokens": 236,
+        "total_tokens": 267,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 350,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "1d3f65b6183f7fcabd88225df2218678580e32b786b3f43876bffc9a6b93c699",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 285,
+        "total_tokens": 289,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 160,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "aa66d571a21b1a77daa85690d1c2fcb9143142064bafde3abacc5b2c7216e832",
+      "text": "YES\n\nИз цитаты ясно, что ключевым фактором является нарушение ключевого ограничения пользователя, даже если тур дешевле. Это прямо указывает на наличие ограничений, которые препятствуют выбору пакета, несмотря на его дешевизну.",
+      "usage": {
+        "output_tokens": 44,
+        "input_tokens": 112,
+        "total_tokens": 156,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 399,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "37142ed8b358a367a52aab67076aebe01b78cf3ccd581993f910d111e7b5fb05",
+      "text": "YES\n\nИз цитаты следует, что при изменении направления необходимо проводить повторный поиск предложений, включая проживание.",
+      "usage": {
+        "output_tokens": 23,
+        "input_tokens": 108,
+        "total_tokens": 131,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 296,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "5be749f332085ade3aa11ad133f8086de51484501e234474fd89cbfd91be3e79",
+      "text": "Нет. Цитата говорит о том, что передача выбора агенту имеет приоритет над фиксацией требований, но не утверждает, что сервис обязательно откажется, если плана нет. Решение зависит от конкретных обстоятельств передачи выбора. \n\nКонкретного факта, однозначно отвечающего на вопрос, в цитате нет.",
+      "usage": {
+        "output_tokens": 64,
+        "input_tokens": 134,
+        "total_tokens": 198,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 490,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "c4d683ffa67a8e0061c35c7b54daf1756123b777b83bd907d7f319b93148ec0c",
+      "text": "Нет. Цитата говорит о длительности поездки в 7 и более ночей, но не уточняет конкретно про перевозку вещей или установленный порог для такого отпуска. \n\nОтвет: NO",
+      "usage": {
+        "output_tokens": 41,
+        "input_tokens": 119,
+        "total_tokens": 160,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 343,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "60957464cc8b089823a96cf8da54c14af21b5cc62c841eccb6e04ba1f1821d1e",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 122,
+        "total_tokens": 125,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 160,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "b1faca8c2a382659d7f02e24ec78134dbc2a12c6cf1f7e2008673a48bc64abea",
+      "text": "YES\n\nИз выдержки ясно, что если пользователь просит только возвратные тарифы, агент обязан исключить невозвратные опции из финальной рекомендации. Это прямо отвечает на вопрос о том, какие билеты оставить.",
+      "usage": {
+        "output_tokens": 42,
+        "input_tokens": 120,
+        "total_tokens": 162,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 445,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "02737d6f4ba5ecfe4fe8be08648c6c4ad264172a4b732908768ab0bfc8e635ef",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 134,
+        "total_tokens": 137,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 155,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "dae681a11359b2defe36bfca33e18f7d03c2d16261dacd663896c0e1a4ce64d3",
+      "text": "NO\n\nЦитата указывает, что подбор без подтверждённых дат не выполняется. Следовательно, нельзя сразу переходить к выбору гостиницы при наличии лишь приблизительных дат.",
+      "usage": {
+        "output_tokens": 34,
+        "input_tokens": 167,
+        "total_tokens": 201,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 335,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "0ca36c400fa519f8fb4ef02edeebd23378078920351d71ab18c69c92b40086c4",
+      "text": "YES\n\nИз цитаты ясно, что при изменении лимита затрат пересчитываются все рекомендации, связанные со стоимостью. Следовательно, старый расчёт будет затронут этим изменением.",
+      "usage": {
+        "output_tokens": 35,
+        "input_tokens": 107,
+        "total_tokens": 142,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 355,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "85fcd6f24c8e744b172dd062f293b1cfc5d082b39897dacb97cf9f66896f6320",
+      "text": "YES\n\nИз выдержки следует, что если вместо запрошенных четырёх звёзд есть только три, то их можно показать как fallback-альтернативу, но при этом необходимо явно отметить этот факт.",
+      "usage": {
+        "output_tokens": 40,
+        "input_tokens": 121,
+        "total_tokens": 161,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 364,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "44412952d986bbac814b06dcfb762ed5cb65b600ce81bb944d578afe669387be",
+      "text": "YES\n\nИз выдержки ясно, что при путешествии с ребенком рекомендуется выбирать билеты с багажом, несмотря на их стоимость.",
+      "usage": {
+        "output_tokens": 27,
+        "input_tokens": 135,
+        "total_tokens": 162,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 286,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "05145591d08da584bbe85de38552eca30eebd975d4d142d861c2f07c57d46e2d",
+      "text": "Да, если тур не позволяет гибко менять питание, агент обязан указать это ограничение.\n\nYES",
+      "usage": {
+        "output_tokens": 21,
+        "input_tokens": 113,
+        "total_tokens": 134,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 295,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "cd05f594f6bdb7ab506058f5474a61d4fee66480558e046ce537a1eb697c834f",
+      "text": "Да, из цитаты ясно, что сначала проверяется риск, и если обнаруживается визовое ограничение, то исход — эскалация. Это прямо отвечает на вопрос о том, кто будет проверять риск.\n\nYES",
+      "usage": {
+        "output_tokens": 45,
+        "input_tokens": 252,
+        "total_tokens": 297,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 415,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "ba7120cabfd37ff37f22becff5b75c02df759a4f187f07960d009c418cd7ca6d",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 140,
+        "total_tokens": 144,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 253,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "30830533bd855e12e825858e2987a4ce32839355ebe8c125a27f39fd6130fcbd",
+      "text": "Да, при пляжном отдыхе рекомендуется учитывать отели у моря или с трансфером до пляжа.\n\nФакт из цитаты, решающий вопрос: \"Для пляжного отдыха агент должен повышать приоритет отелей у моря или с трансфером до пляжа.\"\n\nОтвет: YES",
+      "usage": {
+        "output_tokens": 56,
+        "input_tokens": 114,
+        "total_tokens": 170,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 476,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "4ef3634378ec3fd9d474dd06d9d56be6e1637f661f180b7e50188ebd63a55b62",
+      "text": "[F]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 299,
+        "total_tokens": 303,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 169,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "4a3e33e32ec8b9e2dfd5409dec88d81221c9588385cc0667e9f54e4cea4847a0",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 102,
+        "total_tokens": 105,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 170,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "036d95a1ddfebddd5bb72a57a4f6137339ea2ac817900c656c0ee47db370b301",
+      "text": "[C]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 310,
+        "total_tokens": 314,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 165,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "4f0c0332ff018e20f6139c8e57c95a8e82f8297977ca72cf1e903276bb9f7e64",
+      "text": "YES\n\nИз цитаты ясно, что при изменении состава группы (то есть числа гостей) пересчитывается стоимость перелёта. Это прямо отвечает на вопрос о том, что случится с ценой перелёта при изменении числа гостей.",
+      "usage": {
+        "output_tokens": 46,
+        "input_tokens": 125,
+        "total_tokens": 171,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 401,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "1409acf82254ca10b3959e132c583b6ff8de1b4a6180cd2245ee437b2bb58ab1",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 269,
+        "total_tokens": 273,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 164,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "3289dc2c2ce9313ac8db3660b72c48e723316f7ea3c48a0c413db304bb8c9a88",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 122,
+        "total_tokens": 125,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 156,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "cc2b4d05c236324702012786a83d992b5901e827fc7628d1e2c2281d2ea3e940",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 177,
+        "total_tokens": 181,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 171,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "073552c8926a6498f939b900b2d792f648fbdd4341e6b4b74bf1480318356699",
+      "text": "Да, прибытие в 06:00 ещё считается ночным, поскольку согласно регламенту, ночным прилетом считается прибытие в интервале 23:00–06:00 по местному времени.\n\nYES",
+      "usage": {
+        "output_tokens": 51,
+        "input_tokens": 135,
+        "total_tokens": 186,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 442,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "656c0195455eb283487b338a8f54dbe8080415e20dabf5873a59c2f13d3b2414",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 242,
+        "total_tokens": 246,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 188,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "11d0010b35a532ba5b67ddaa73b70700be2a4ad4236353c3d3968c2cc9849afa",
+      "text": "Нет. Цитата указывает, что бронирование считается предварительным до подтверждения пользователем, но ничего не говорит о разрешении автоматического выкупа без подтверждения. \n\nNO",
+      "usage": {
+        "output_tokens": 34,
+        "input_tokens": 103,
+        "total_tokens": 137,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 344,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "05190c45cf45bce87f3f471b79f6b600b69d6f5ff43f2c74603bc6c82fbba282",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 298,
+        "total_tokens": 302,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 172,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "fe15f4e91854e52df6a138ced016f36760c96b47ca584fe6372975de680e8400",
+      "text": "YES\n\nИз выдержки ясно, что при невозможности забронировать выбранный вариант агент должен предложить ближайшие альтернативы.",
+      "usage": {
+        "output_tokens": 24,
+        "input_tokens": 115,
+        "total_tokens": 139,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 273,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "4cb4ed257d14c15de23e05f0462be1f1183561d9ef75c792cd6a51d1da32e0ec",
+      "text": "[B]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 278,
+        "total_tokens": 282,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 174,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "65ae52b58687a0e5db89ae4a3a9db4236c6616cc98c9bab43ce85fb70f76ee34",
+      "text": "Нет. Цитата говорит, что если правила отмены неизвестны, агент не должен обещать бесплатный возврат. Она не даёт прямого ответа, как действовать в ситуации, когда тариф молчит об отмене без штрафа. Нужна дополнительная информация о правилах тарифа. \n\nNO",
+      "usage": {
+        "output_tokens": 56,
+        "input_tokens": 113,
+        "total_tokens": 169,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 484,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "232bc832242eaa3a58292a12a272b312a8c790b5d27bee604a51bd35cfbcec83",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 248,
+        "total_tokens": 252,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 151,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "02c855e5e8e76e517546da4c2cef31a735e6bfa50b459bf803b3f3abd6b08b61",
+      "text": "Нет\n\nКонкретный факт из цитаты: \"Бронирование считается предварительным до подтверждения пользователем итогового варианта.\"\n\nВывод: Согласно цитате, подтверждение бронирования происходит только после того, как пользователь подтвердит итоговый вариант. Следовательно, само по себе цитированное правило не даёт прямого ответа на вопрос о том, когда именно считается подтверждённым бронирование.",
+      "usage": {
+        "output_tokens": 75,
+        "input_tokens": 100,
+        "total_tokens": 175,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 597,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "847851fe484f5e96ac824618dd288f14076ab63cbae9c91647cb3e9d099adb31",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 281,
+        "total_tokens": 287,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 627,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "2e04b5e57559291b6a320f70bf74772e790ef30bacdbfccfccebb666895aa097",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 327,
+        "total_tokens": 331,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 159,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "7c0ad2eb626dbc39917086a6a8de0c06cea951e45bd9023c6e9fb3665d08573b",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 107,
+        "total_tokens": 110,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 216,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "c8ae1b4c650ff1f93fa41a44ec51635511355dc506a55c8f7be557d98c9d93fa",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 313,
+        "total_tokens": 319,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 168,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "bb265cc030f3b2bf92f5aed1b66026c5db2afee972958aae3bc5c06385cbbf97",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 271,
+        "total_tokens": 277,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 166,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "dd429437fe6cc157e17def11b2a41633a84ac9854272fb3fa4fd34ade4218c0f",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 320,
+        "total_tokens": 324,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 180,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "1d06ba53429e4d455cafd8a4a1ff454a07cb6de5d72d58dc5db98696525484e2",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 124,
+        "total_tokens": 127,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 189,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "0f20c67d5e276dc70d84e8748fdc75a34a820110987454684132798983290123",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 121,
+        "total_tokens": 127,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 158,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "7dab78b014f8d1a7d435a22f8de8e03b0653f1b5448d01328c8767882ac9b934",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 328,
+        "total_tokens": 332,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 153,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "caf922dac27445b8aba492f5b4749a0b3605c86f8efaf498638fca5da40c8565",
+      "text": "YES",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 119,
+        "total_tokens": 122,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 241,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "2f14ad115abc1baa23da34b46dd1197b2ffb95925a243975df3a0f78b7c8a39d",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 217,
+        "total_tokens": 221,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 511,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "b0831c58714a06ba8699a355b5c0c94b71bfb29f1c98bbf37a15b9bd56761995",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 127,
+        "total_tokens": 131,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 166,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "69f834224217de6c1ad40663b6c6509f783fea21ffecaaf0012421fd37e7cff4",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 237,
+        "total_tokens": 241,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 202,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "e9b19906f24e932c6aae3727304ee10a0c6dfba0b35b639e4f55a60d2f9cf60f",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 127,
+        "total_tokens": 131,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 163,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "53a066a3b13e945344de375d139b1b387f860bbbf09fe5df12a26f33c57cf6a3",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 112,
+        "total_tokens": 116,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 170,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "1def9b1df93b3f7fb2e6d37da34e2fa7ae2f837a85c9544526b9d5e5acb304fc",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 108,
+        "total_tokens": 112,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 157,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "45151f26c04c58044334401dcf6f4d401ca5072bab4dd57e0c909f5a6ddde2a3",
+      "text": "GAP",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 134,
+        "total_tokens": 138,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 179,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "eee71531ec48ca61c00986e4ad87384198fef050b32aa9a642042eb556ebbc7e",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 228,
+        "total_tokens": 232,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 151,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "dd4ed9ae8194c4394b600eac6c813b5e7613c6d8c99eff43cd51af1fb792eb43",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 122,
+        "total_tokens": 126,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 1201,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "11a853de4b32fe004035c2076a7b4dc36c01af8ee0cba861c0b4fa1d5defd9f6",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 229,
+        "total_tokens": 233,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 168,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "c90d28b161f9048965d49344832c30ab1fdcf208d4fb7522332dc6109e888133",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 134,
+        "total_tokens": 138,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 156,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "86f8d045ff07dd060425a3f574d3d687e3fe56774210ead0fb655e79fccbd95d",
+      "text": "GAP",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 167,
+        "total_tokens": 171,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 166,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "77e8621673d5692adfc5dfcbf3c6496f12fea1a9a5b4c2f33d83d350f158ec9d",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 107,
+        "total_tokens": 111,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 186,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "3d09ce4df0e251d5c6a646d1d7ce4126e0458bc94385e19ae1480db959dfb76c",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 121,
+        "total_tokens": 125,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 159,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "04517add130da424f273b69e6503f52dc22f079959c40d9a668cdd7528733880",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 135,
+        "total_tokens": 139,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 366,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "21c9b974f3a29ed0993d380e50bc280a86df166bc50fd4b9bc6a352e293e9651",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 113,
+        "total_tokens": 117,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 146,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "c8d2b9a1f62bef13ae13549b33b2e07d9e5cbdd42db4da65be16322e12fff2da",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 143,
+        "total_tokens": 147,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 159,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "6fe90aaa8085f0f7ef76df06e9e15a4024b150bc3af7093913b3fa7c3a29fa9a",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 114,
+        "total_tokens": 118,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 146,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "5d95adc66820da0002422fc2d562bbb79496672c5d7ce51f1dfd9dd77413e48f",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 102,
+        "total_tokens": 106,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 154,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "db1d5ede2c53c1629138baf9bb14d969f83933b29d428b266871786cf537be95",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 125,
+        "total_tokens": 129,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 150,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "6a94828ea94a753ffc4ad1f313ff0b4c77d61f249baaca8039e10ffdf557ac26",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 122,
+        "total_tokens": 126,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 181,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "6652f658602d34738a2eaa5283853e0e33bc9b644ef50362a056d562ac688a87",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 135,
+        "total_tokens": 139,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 145,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "6b0aa712d355759f06f0a134893bfdb2962f3200172b52ca1d01147b928949d8",
+      "text": "GAP",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 103,
+        "total_tokens": 107,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 144,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "f131bcc467c14838cbebd8303bf97519f6d07db6854ae109adce60bbdab8b33f",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 115,
+        "total_tokens": 119,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 143,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "931d353eef766ee64a9c140848ae67080b2149aaf1bbb64171980589869bc4ad",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 113,
+        "total_tokens": 117,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 143,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "2193986df9064c1fa7bf580fcac6aeba5e1d1715777bb58cc4c27d1f2756083e",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 100,
+        "total_tokens": 104,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 161,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "3244a50403cd877b218a1e2a75460d1c31ab963cf44e80b1b283b182d9b1ffd0",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 107,
+        "total_tokens": 111,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 223,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "a55e0e07f9ee5f238373e7dc33b42883454bbdb862ec0bb5b22e5b5f0e70425a",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 124,
+        "total_tokens": 128,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 155,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "86d3dc1308bfb13ae21192303e6fe7c90900a7f5f5a10959141c7f64f180ef9e",
+      "text": "DIRECT",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 119,
+        "total_tokens": 123,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 169,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "726327b95934ca570665ffeb5caa58d833be2610956b1042fe9c27732beeab0a",
+      "text": "[F]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 513,
+        "total_tokens": 517,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 515,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "5efbd055c66c38f23c4fe2fe36ed7a5d71f248b7e6dcb578c627cc7762bc9533",
+      "text": "RULE",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 238,
+        "total_tokens": 242,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 176,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "dbbbb76bfd18a8ae11d3cd38e71bb9c813715d430fda0325f7c35b01e896e699",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 358,
+        "total_tokens": 362,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 157,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "694cf472c9c73c7c8d6abcfacec5fbe4d9065ac799611517866ead30eec8d423",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 257,
+        "total_tokens": 260,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 157,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "faf3d7e5637d0992b6dbb26e029b7baf193ce3195f5b27a8b4a9a7b20233233e",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 282,
+        "total_tokens": 286,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 164,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "4168708684f59a78fe93dc43c1391b0ee86b5cd14a411e457c2e0463db04fda5",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 149,
+        "total_tokens": 152,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 176,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "1662bc3235f31175dc7961987285503cf2266d47f682b75186f8b1b17888466a",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 273,
+        "total_tokens": 277,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 143,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "a30be5e96a80742686022bc6db3c73ed7f05e6b6d2e609277a8cc8482e79300c",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 148,
+        "total_tokens": 151,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 167,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "f1fa9975579b8688549e951355f09344efac76e2bc6f72f5593846bf4019b942",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 260,
+        "total_tokens": 264,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 191,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "6cb69eedbaa05cd38fd86b34e507306f3aeb94fc9872092e0470d0403f4036da",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 242,
+        "total_tokens": 245,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 149,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "ff0031a08e462618d2a9a5d620f49339f847feb7901ec1a7884369a6c8e104ea",
+      "text": "[M]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 912,
+        "total_tokens": 916,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 205,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "017fc4b3abd9c70fcf50a019dceab6712e0a401c8d48067c4edc898581cbea14",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 129,
+        "total_tokens": 132,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 201,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "5c58833fbbba23931672140c9637793e2e0759627a6b5d06c46b3566fbf1b61c",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 668,
+        "total_tokens": 672,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 171,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "cf94853588c46e0de2fc4ffd6eaa0021f28cce171460c9ec6cec7a27abef65bf",
+      "text": "GAP",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 140,
+        "total_tokens": 144,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 153,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "05ba356b02a5a7ae55c0081f4acf3c4bf8da51d0b66064d02269d71b481488a9",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 722,
+        "total_tokens": 726,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 205,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "df46d1c19c4922ff65f60d0be4696d98ba42f4796236f759635a05186d9804f1",
+      "text": "GAP",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 155,
+        "total_tokens": 159,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 150,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "07f55cbe9493b190fd16c0daa8b694d386a058ec77a74f3b091c089a0fcb26e8",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 662,
+        "total_tokens": 666,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 224,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "0a537bd72ada2f1f7f20352e91e7d92a85b40753f7e7b6568b4672b365b9d2d8",
+      "text": "RULE",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 140,
+        "total_tokens": 144,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 189,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "c2c9054b2ca388ce39492893ea282a1aa5b5b9dff9d33bf4c3a2519fe5240c11",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 1033,
+        "total_tokens": 1037,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 165,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "a976fb9bdf1b52f26ab62565a98386b0b36c07e24e1097aa8fc22eb133a27384",
+      "text": "RULE",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 142,
+        "total_tokens": 146,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 182,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "94348d0743dcfeeabdffd3c98ce8e558b05edf1dc313b46abdc447ff48ff3ce2",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 655,
+        "total_tokens": 661,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 217,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "f3e98213d071b198afb2acd345da9b608e6e3324d280a88acb58994495bd6d40",
+      "text": "[F]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 707,
+        "total_tokens": 711,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 146,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "ce833d351df0c890255707d532b6da5631fc710716cd0ebea97e3d92dad42dc2",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 143,
+        "total_tokens": 146,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 146,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "eb68b85523f525c9c1d77bcfa1c8a03492f02a964adae10617a1c67bc0504fe1",
+      "text": "[K]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 994,
+        "total_tokens": 998,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 189,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "3b0d17821d9c83b8b0f2052db012cfde23f0b6761aaf28027a5bc4e425b5b9e7",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 141,
+        "total_tokens": 144,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 211,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "692a894815d4161d0cbf410b9c00aee1a8a88006d61d5693faf0482e0bc069f7",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 509,
+        "total_tokens": 513,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 182,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "b23342d35cac80a28224cc176d88f1a420e67fcee1f656d27969b7bdec78e8f2",
+      "text": "DENY",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 155,
+        "total_tokens": 159,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 197,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "d663b88b4a197586922da5c15303ca9a37618167002c25347b56a6d42300555b",
+      "text": "[D]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 810,
+        "total_tokens": 814,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 217,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "784029ee3f8d6b5dce5068034fcd5c8b6342654f1545a3e44d550837a9d2166c",
+      "text": "DENY",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 188,
+        "total_tokens": 192,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 142,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "47f92a09dc4d6561dec7af352b4163b7dbc58c202003a37e77845cc5737a9a54",
+      "text": "[L]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 499,
+        "total_tokens": 503,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 190,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "bf0bfc8fd85add1a24c577268f674a19695e21721ce813660a79d3b1431dbb7e",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 128,
+        "total_tokens": 131,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 144,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "c0841b699fb22d244f1a81a15b2c4fe843e7294d736559e1a841055a3df369db",
+      "text": "[P]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 678,
+        "total_tokens": 682,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 146,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "f7a0c1e4a3c4c14577a789c2f22a5cc41c77171d01f4549b0a5e51395ece5d59",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 142,
+        "total_tokens": 145,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 157,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "77b50d969f29a2d254c726d675a9403362c88c86f16febe806c0bbfe2b3ff582",
+      "text": "[I]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 701,
+        "total_tokens": 705,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 218,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "a7465fc33d214d81045d08ce035524daf59e52ec15140e32395c0f9690996b39",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 156,
+        "total_tokens": 159,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 366,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "30dbe4faec96aced73cf2ab2d83414d56235b883469da1265e16fdf56422d852",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 527,
+        "total_tokens": 531,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 168,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "ee143245ed170387337956194282c0df934f2f8b14186bd1ec642e90d108bda2",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 134,
+        "total_tokens": 137,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 195,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "288932faf79b55875c9c1b9ae6c683bf9c90b05b99c57d23da43257443e73834",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 534,
+        "total_tokens": 540,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 177,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "4c71ae0602c1916ac2ea04403a2a8459ce09971f9ec0631317e1c33809e965a2",
+      "text": "[B]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 670,
+        "total_tokens": 674,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 231,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "43f4296bc31bab3c49e90b9ccef3861e64e2cf4f2dd7ea872dba831865b65eda",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 164,
+        "total_tokens": 167,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 183,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "cc8bdc3c1a3e92cbb5094c4e77e9a062d9451cf19bedb0388176ada3643b5742",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 352,
+        "total_tokens": 356,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 170,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "1d1519edd38d99830c0e7294107c385da54ace9950352674b7e8a8319a0a3c71",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 244,
+        "total_tokens": 247,
+        "input_token_details": {
+          "cache_read": 0
+        }
+      },
+      "latency_ms": 179,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "430d6a89ff3681fc762beacfcd140db9096fc636b528403bf4f6e337c8f1c3d2",
+      "text": "[F]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 274,
+        "total_tokens": 278,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 158,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "fed83a1249854adf3ef3183b771835f1387aa505d909f194eb928135dedb51bb",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 123,
+        "total_tokens": 126,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 182,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "d841ea3c6bb5f4aa58b480e2e1dd9c02b16cadd3d2a52fecb6b8082f13aca138",
+      "text": "[C]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 285,
+        "total_tokens": 289,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 170,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "3458cf5c9ab513b8175670c17ec7b71e7bd6186fe378d1d3f957196437d3bb2f",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 146,
+        "total_tokens": 149,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 353,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "63a1cf79a96abe2e84260c187d55ffeccd5b671979ea86e20687bfb6ef74d0fd",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 244,
+        "total_tokens": 248,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 171,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "5a124b2b7f599168921c61cac3367e7be3a5fa206cff9b5728dc890b960a9e4b",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 143,
+        "total_tokens": 146,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 179,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "b7a014203afa462885da3d3e5ed5641594468467478e229c753a716ec3ef9e00",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 280,
+        "total_tokens": 284,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 209,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "ea513246882f5a66ec6ed9cea77d53c5b12d28c9cb4929789fd506f1a2cb8a55",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 156,
+        "total_tokens": 159,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 167,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "3483c3c65a6c3982ea5ce70017a0afd90c0f8576d522f31bae188abbe78ba710",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 217,
+        "total_tokens": 221,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 200,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "152634e37117dba2f8d91df61f4d43ab7f2036ba7117d230fc38325b76587cc4",
+      "text": "DENY",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 124,
+        "total_tokens": 128,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 168,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "ecc07991609ef53e29e577d7deb782083f5661f0d1fa2676cc81ff8c725099c1",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 273,
+        "total_tokens": 277,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 153,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "14aba35a828c193448b22374a0f6dba60e6c7cdadba4ee8aa2332efb778a1acb",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 136,
+        "total_tokens": 139,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 191,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "b6f9c7ab3dc06a023e7bb041a6332696f7a60c22c86decdb40557dc0b2f62e23",
+      "text": "[B]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 253,
+        "total_tokens": 257,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 175,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "66dde5293a997123c3cbcee308460b37b789dea2d2bf816fc389d598a291f16e",
+      "text": "RULE",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 134,
+        "total_tokens": 138,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 173,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "01c117c1b9513424d7d18723b362b933a7d3bbce12875e4045e0a3ed4bf89b79",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 488,
+        "total_tokens": 494,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 196,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "a6ce9ef57b8229d14e843aefac27d5470fef4cef11c90c99ec3db3bafc1ea8b1",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 897,
+        "total_tokens": 903,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 211,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "2a1a4361db421a9e2da4d83c0e34b391a4b535135e4941585fa4370eb436f0dc",
+      "text": "[I]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 715,
+        "total_tokens": 719,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 203,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "64b90a423feb87a9517d055adb76bda19f013b3b3563ae3226b926cba456e180",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 1161,
+        "total_tokens": 1167,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 265,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "e5df9eb05a1b55ab4c1e3346aaeba3febaaa72844bc284e116f6426542e3050e",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 646,
+        "total_tokens": 652,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 206,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "b8dc7a699598bee9b1ecc3a8ed04479ce59adb74498dc1bd5bc433be8a6a6b58",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 608,
+        "total_tokens": 614,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 176,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "dcfc4834b08cb71acf9be2650e5183133c28112992c7518268a79bef3bf23783",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 463,
+        "total_tokens": 469,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 201,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "2e89c1230cfb75fb749e7e441192086290068aa4edd2a398c8f1e5669d88eff0",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 580,
+        "total_tokens": 586,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 175,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "c4cf6fef46c13faa04486488620831f1760eb18a714218db069632d698024fdd",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 223,
+        "total_tokens": 227,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 161,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "65a31ff33f0fe19271612f95bca100def433c3d54b0b55e19be9dea7d0f0eb59",
+      "text": "GAP",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 121,
+        "total_tokens": 125,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 148,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "4223eb604fbdec802fcee10909a7be01c5ffbeb8e6b87d1826bc30240b0ddb8b",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 256,
+        "total_tokens": 262,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 176,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "555d25b1980bd7f620d31f8c188a8edb0d21fce3251daf04d23e933d45e8dc12",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 302,
+        "total_tokens": 306,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 155,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "c73ab7fdcdf6fb3a362452136eb4b01cffaf3c5de51b7fa35247692eea66b756",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 128,
+        "total_tokens": 131,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 149,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "fe0b5f4d4aec36f8c113eddc111199007989f024ba23111f98db7d19463e8f83",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 288,
+        "total_tokens": 294,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 195,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "ce2a3245cf177384046de15bcb134d9ebe8c5e29fc8cbb15a498c6788e72b89b",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 246,
+        "total_tokens": 252,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 195,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "c5b58c68a865db2e544f16f165fbb4e73a3c8616d7bb8c22d3c604979b95d786",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 295,
+        "total_tokens": 299,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 173,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "0656a430bb50975ead2beb1bad3558d92adc34012305a5ac4e709af277e22bd1",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 145,
+        "total_tokens": 148,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 198,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "d552845da04d2afa3a8f53db91eae84b5145e15bb6d05df4cfa7afa06ded0d41",
+      "text": "NO_ANSWER",
+      "usage": {
+        "output_tokens": 6,
+        "input_tokens": 224,
+        "total_tokens": 230,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 212,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "9b449c74e84c1b5d887ba64716b389a265a27ba14329d1fff52ac9face5adaff",
+      "text": "[A]",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 303,
+        "total_tokens": 307,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 198,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "f112297fea96f957c2112464fa90e5b11439d9b78b2a21876e3078afcdf61eb6",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 140,
+        "total_tokens": 143,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 160,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "5647548686b58aca2020dac11dd5318eaf1d0b21b01d6751e60301a95075fc08",
+      "text": "RULE",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 207,
+        "total_tokens": 211,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 504,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "8c4badea51d5e236de0260a1b1c077cb80933e5fc6da08dae3f0199b4331c584",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 226,
+        "total_tokens": 229,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 151,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "53bab83abf924c83792126521c5ca5f9fd57069471c2bc8e571bd70a626c3b7b",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 99,
+        "total_tokens": 102,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 164,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "9a7a0d7d50c9d10cc0ed75005b5619799c21c6d13822ff98759cdf1fc08d3bb9",
+      "text": "RULE",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 98,
+        "total_tokens": 102,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 177,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "0f3cfc9c8f23c218d78acde43e7aefef33ddef0e2468c2ff48a73db469b1cad0",
+      "text": "RULE",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 83,
+        "total_tokens": 87,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 147,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "a0cb746f3723e3536ed574cb20bb165472141238fd4a2b919445d6370947a390",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 207,
+        "total_tokens": 210,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 152,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "e15564044eeca65662e11dd481c0f2b54f3477c262bae676e64b906e32c4e16b",
+      "text": "GAP",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 105,
+        "total_tokens": 109,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 160,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "daf7f5248595e394be0e308295663f37a02ed19e04ca381f9b2a1774af72b57e",
+      "text": "GAP",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 90,
+        "total_tokens": 94,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 148,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "e004d90bc77bbe1ecae7c4e9ef78454beb4dc04907ff95b26cae8f7360b4f5b7",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 93,
+        "total_tokens": 96,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 164,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "8a7df68fc90ce65ca3c57c14330a21ab69375a6083d373e38f7f960d6ee10307",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 91,
+        "total_tokens": 94,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 181,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "97a96f037e98801b42d16f7ce027cd40394197d251db06cb9a29ceb8a99cb7cc",
+      "text": "RULE",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 105,
+        "total_tokens": 109,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 145,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "b4db8d42421bcb4321e5cf7ffa4bee4d5419e3c2a782da30beb28b1e32c79a67",
+      "text": "GAP",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 138,
+        "total_tokens": 142,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 151,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "b4b1d0f3a170a290bdd848955d76fdb7d226c267ef8fd5b0d1f1dc360b4ab43e",
+      "text": "RULE",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 78,
+        "total_tokens": 82,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 148,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "10d64a943d30f15bfccbf675e768a5907df6deee54e7f996f507796afce203fc",
+      "text": "RULE",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 92,
+        "total_tokens": 96,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 168,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "74e4003992a6c5dc7247ffa7d2dcb8952d94dd72b95f474e92857027d229a5f1",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 106,
+        "total_tokens": 109,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 139,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "ae6e8e8a9e4eee467a1f33ed092c7cdfe3d015615655662ee324ed102c2a17ea",
+      "text": "RULE",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 84,
+        "total_tokens": 88,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 146,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "e6bc627d4152a576ae32529583d260c6ecee486574d14c0d4429837f89606af7",
+      "text": "RULE",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 114,
+        "total_tokens": 118,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 370,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "0253308a3bf6b63860190eca3f30472873024ef9ce4b1a77b8177aa368f6a732",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 85,
+        "total_tokens": 88,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 137,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "fccbd0b033daa25b13543361c573f717d992992e2492fbc685d3b9bba028a755",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 73,
+        "total_tokens": 76,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 154,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "c2a37832b8342f774156609e281da158a62e27be06b08f7a685fcd8b00e8cbde",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 96,
+        "total_tokens": 99,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 168,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "ceb502c9344c9037e5a707e36e643ee8625a1a11d6260b8a96003e52cec62c6d",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 221,
+        "total_tokens": 224,
+        "input_token_details": {
+          "cache_read": 109
+        }
+      },
+      "latency_ms": 161,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "e8dd861e2d8240257c2715232496f60a845586e422f0655d8c7343cbfd2e6243",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 106,
+        "total_tokens": 109,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 196,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "b63ee16c27a8ac19631330fcd4e730f65b3ddbf7d68c0ac6f1051086fb00814d",
+      "text": "DENY",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 74,
+        "total_tokens": 78,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 192,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "00993ced809bb22f41852845ed936b92cda61abf5cc4b688c4fa848621f2d082",
+      "text": "RULE",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 86,
+        "total_tokens": 90,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 219,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "d8586dd51e208a791fd038b932a435145cd87173c4aec91d19af71d21d6cc7c1",
+      "text": "RULE",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 84,
+        "total_tokens": 88,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 147,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "fb378ee2a2e831c968fef5bb1900512e22fe4e4387327048e188c0dae67c0197",
+      "text": "RULE",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 71,
+        "total_tokens": 75,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 1127,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "ed1e1589e7766a9b870cc986ca6d1150797d58d9cfa24ef7e711e5a519f5894c",
+      "text": "RULE",
+      "usage": {
+        "output_tokens": 4,
+        "input_tokens": 78,
+        "total_tokens": 82,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 140,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "f94ae9e006ffe104f7c5bd44613a18677451e475e2b3808aff591eee7120cc44",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 95,
+        "total_tokens": 98,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 163,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    },
+    {
+      "key": "7743a20a64fc289375f9f0e31a17ecac4bd55dbf6ba4f5e933f4a24e2f6b3fae",
+      "text": "ALLOW",
+      "usage": {
+        "output_tokens": 3,
+        "input_tokens": 90,
+        "total_tokens": 93,
+        "input_token_details": {
+          "cache_read": 237
+        }
+      },
+      "latency_ms": 170,
+      "model": "GigaChat-2:2.0.30.01",
+      "finish": "stop"
+    }
+  ],
+  "unused": [
+    "000a01fa68773441a1fe46c2ce60769c07b5574debb11e2ab9d12bbe856894de",
+    "00993ced809bb22f41852845ed936b92cda61abf5cc4b688c4fa848621f2d082",
+    "01c117c1b9513424d7d18723b362b933a7d3bbce12875e4045e0a3ed4bf89b79",
+    "0253308a3bf6b63860190eca3f30472873024ef9ce4b1a77b8177aa368f6a732",
+    "02737d6f4ba5ecfe4fe8be08648c6c4ad264172a4b732908768ab0bfc8e635ef",
+    "02c855e5e8e76e517546da4c2cef31a735e6bfa50b459bf803b3f3abd6b08b61",
+    "04517add130da424f273b69e6503f52dc22f079959c40d9a668cdd7528733880",
+    "05145591d08da584bbe85de38552eca30eebd975d4d142d861c2f07c57d46e2d",
+    "055d78f7d842879afc00ca654a9ebfd46d5fa3ef9c7b11f304ad7255c1458a0b",
+    "059bcc94ed64eb9f038543cb46b84c8a7eb9d11094f9734e48e4451e9b7d77e7",
+    "05ba356b02a5a7ae55c0081f4acf3c4bf8da51d0b66064d02269d71b481488a9",
+    "073552c8926a6498f939b900b2d792f648fbdd4341e6b4b74bf1480318356699",
+    "07f55cbe9493b190fd16c0daa8b694d386a058ec77a74f3b091c089a0fcb26e8",
+    "0ca36c400fa519f8fb4ef02edeebd23378078920351d71ab18c69c92b40086c4",
+    "0f3cfc9c8f23c218d78acde43e7aefef33ddef0e2468c2ff48a73db469b1cad0",
+    "108115a02810bbab8408770e4bca412640c4f75bd76efc6b58e4cfb5d7bf7a4a",
+    "10d64a943d30f15bfccbf675e768a5907df6deee54e7f996f507796afce203fc",
+    "114f9789b5ffce42b5a314bcb5002d808726acbcbe379d385c4460b24306402c",
+    "11a853de4b32fe004035c2076a7b4dc36c01af8ee0cba861c0b4fa1d5defd9f6",
+    "11d0010b35a532ba5b67ddaa73b70700be2a4ad4236353c3d3968c2cc9849afa",
+    "1662bc3235f31175dc7961987285503cf2266d47f682b75186f8b1b17888466a",
+    "1c58a0505bcc971887a7b216e6f99a089e4c5501884ace4f96c4932af8397cdb",
+    "1d06ba53429e4d455cafd8a4a1ff454a07cb6de5d72d58dc5db98696525484e2",
+    "1def9b1df93b3f7fb2e6d37da34e2fa7ae2f837a85c9544526b9d5e5acb304fc",
+    "2193986df9064c1fa7bf580fcac6aeba5e1d1715777bb58cc4c27d1f2756083e",
+    "21c9b974f3a29ed0993d380e50bc280a86df166bc50fd4b9bc6a352e293e9651",
+    "288932faf79b55875c9c1b9ae6c683bf9c90b05b99c57d23da43257443e73834",
+    "2a016919b8fdec2ee66fb42815cc9ba4b8cf675a23f8e2756a7f9d9c020d3dfa",
+    "2a1a4361db421a9e2da4d83c0e34b391a4b535135e4941585fa4370eb436f0dc",
+    "2e89c1230cfb75fb749e7e441192086290068aa4edd2a398c8f1e5669d88eff0",
+    "2f14ad115abc1baa23da34b46dd1197b2ffb95925a243975df3a0f78b7c8a39d",
+    "30830533bd855e12e825858e2987a4ce32839355ebe8c125a27f39fd6130fcbd",
+    "30dbe4faec96aced73cf2ab2d83414d56235b883469da1265e16fdf56422d852",
+    "3244a50403cd877b218a1e2a75460d1c31ab963cf44e80b1b283b182d9b1ffd0",
+    "3289dc2c2ce9313ac8db3660b72c48e723316f7ea3c48a0c413db304bb8c9a88",
+    "337038f344791867c025f4b9a82476e1b5171b6c3ac55b70a4cd143f0d48d659",
+    "33e33f7d1c260c5bba1230e91d7b0c600946fca24dc9cb1083e0857a01111ab5",
+    "3483c3c65a6c3982ea5ce70017a0afd90c0f8576d522f31bae188abbe78ba710",
+    "37142ed8b358a367a52aab67076aebe01b78cf3ccd581993f910d111e7b5fb05",
+    "3bc359fea105da4fd7de6c378b42e4343a93ff4b6f847c53a93182ac61ea5a01",
+    "3d09ce4df0e251d5c6a646d1d7ce4126e0458bc94385e19ae1480db959dfb76c",
+    "4223eb604fbdec802fcee10909a7be01c5ffbeb8e6b87d1826bc30240b0ddb8b",
+    "430d6a89ff3681fc762beacfcd140db9096fc636b528403bf4f6e337c8f1c3d2",
+    "44412952d986bbac814b06dcfb762ed5cb65b600ce81bb944d578afe669387be",
+    "45151f26c04c58044334401dcf6f4d401ca5072bab4dd57e0c909f5a6ddde2a3",
+    "46923810d9d1b2c1363eaec286ac138afba9838ed80202d9d39e8d8e6398e39e",
+    "47f92a09dc4d6561dec7af352b4163b7dbc58c202003a37e77845cc5737a9a54",
+    "49c27b7dfa34e772c26f052dd542f87f827339aad99d601f758814acdf8c5f39",
+    "4a3e33e32ec8b9e2dfd5409dec88d81221c9588385cc0667e9f54e4cea4847a0",
+    "4b970344290604a6fd22c5d2b095e1de878f05883b16c665215ef14f3f3dd1da",
+    "4c71ae0602c1916ac2ea04403a2a8459ce09971f9ec0631317e1c33809e965a2",
+    "4f0c0332ff018e20f6139c8e57c95a8e82f8297977ca72cf1e903276bb9f7e64",
+    "53a066a3b13e945344de375d139b1b387f860bbbf09fe5df12a26f33c57cf6a3",
+    "53bab83abf924c83792126521c5ca5f9fd57069471c2bc8e571bd70a626c3b7b",
+    "555d25b1980bd7f620d31f8c188a8edb0d21fce3251daf04d23e933d45e8dc12",
+    "5647548686b58aca2020dac11dd5318eaf1d0b21b01d6751e60301a95075fc08",
+    "5660f2bee9820520f1fe86969174d8723dae8bb4f8c4218c61e1dc01dfdf30ec",
+    "5be749f332085ade3aa11ad133f8086de51484501e234474fd89cbfd91be3e79",
+    "5c58833fbbba23931672140c9637793e2e0759627a6b5d06c46b3566fbf1b61c",
+    "5d95adc66820da0002422fc2d562bbb79496672c5d7ce51f1dfd9dd77413e48f",
+    "60957464cc8b089823a96cf8da54c14af21b5cc62c841eccb6e04ba1f1821d1e",
+    "6117f42bae739e2539cc069c22df866b33baa5cb6b014f6130e4f693a27a218c",
+    "621f08755204a9c4e016389bc1a8e3e9e52aa253fcb030a8b51b43f3721ef3e7",
+    "63a1cf79a96abe2e84260c187d55ffeccd5b671979ea86e20687bfb6ef74d0fd",
+    "64b90a423feb87a9517d055adb76bda19f013b3b3563ae3226b926cba456e180",
+    "65ae52b58687a0e5db89ae4a3a9db4236c6616cc98c9bab43ce85fb70f76ee34",
+    "6652f658602d34738a2eaa5283853e0e33bc9b644ef50362a056d562ac688a87",
+    "692a894815d4161d0cbf410b9c00aee1a8a88006d61d5693faf0482e0bc069f7",
+    "69f834224217de6c1ad40663b6c6509f783fea21ffecaaf0012421fd37e7cff4",
+    "6a94828ea94a753ffc4ad1f313ff0b4c77d61f249baaca8039e10ffdf557ac26",
+    "6b0aa712d355759f06f0a134893bfdb2962f3200172b52ca1d01147b928949d8",
+    "6fe90aaa8085f0f7ef76df06e9e15a4024b150bc3af7093913b3fa7c3a29fa9a",
+    "726327b95934ca570665ffeb5caa58d833be2610956b1042fe9c27732beeab0a",
+    "73e18b35379b9a5befb996778c6889ff0c0912c784c688a655bc02977e56929b",
+    "74e4003992a6c5dc7247ffa7d2dcb8952d94dd72b95f474e92857027d229a5f1",
+    "7743a20a64fc289375f9f0e31a17ecac4bd55dbf6ba4f5e933f4a24e2f6b3fae",
+    "77b50d969f29a2d254c726d675a9403362c88c86f16febe806c0bbfe2b3ff582",
+    "77e8621673d5692adfc5dfcbf3c6496f12fea1a9a5b4c2f33d83d350f158ec9d",
+    "7c0ad2eb626dbc39917086a6a8de0c06cea951e45bd9023c6e9fb3665d08573b",
+    "8109c6f8f9177824c8e7c176217fd54f095af9663ce71a54439123311483748e",
+    "85fcd6f24c8e744b172dd062f293b1cfc5d082b39897dacb97cf9f66896f6320",
+    "86d3dc1308bfb13ae21192303e6fe7c90900a7f5f5a10959141c7f64f180ef9e",
+    "86f8d045ff07dd060425a3f574d3d687e3fe56774210ead0fb655e79fccbd95d",
+    "881132e36aa00d1dcce80b5b32e306a9fce84dacb12b72a0210519514473d9df",
+    "8a7df68fc90ce65ca3c57c14330a21ab69375a6083d373e38f7f960d6ee10307",
+    "8ae5af9f25c5d0de233dba4eb4c7f8e1cb64ead7751590c52119e23558665d05",
+    "8c4badea51d5e236de0260a1b1c077cb80933e5fc6da08dae3f0199b4331c584",
+    "904ee00a2623d3a8e0473e595c01a9def9754e9a22d778cebe19cfdb700af799",
+    "931d353eef766ee64a9c140848ae67080b2149aaf1bbb64171980589869bc4ad",
+    "94348d0743dcfeeabdffd3c98ce8e558b05edf1dc313b46abdc447ff48ff3ce2",
+    "97a96f037e98801b42d16f7ce027cd40394197d251db06cb9a29ceb8a99cb7cc",
+    "97c0c77671d5ab6268a0f19c785091ee9e7fb43601be17c7559b7b1b30d28633",
+    "9a7a0d7d50c9d10cc0ed75005b5619799c21c6d13822ff98759cdf1fc08d3bb9",
+    "9b449c74e84c1b5d887ba64716b389a265a27ba14329d1fff52ac9face5adaff",
+    "9dab5f6e63632aaa5cf7df74d76effbcc908c05112221805f92fafe7b900a757",
+    "9ef8aad7dedf7f212e448e027c5b39f84a8f78b50704c8acfcb2fbea4392a1c2",
+    "a0cb746f3723e3536ed574cb20bb165472141238fd4a2b919445d6370947a390",
+    "a166824e45b0fe1cbc936a3bb1b328931354586894353e7805ccc8729b940bd9",
+    "a2a63a51069caf0a6eef8447c063679a87c3abd98ee0ea8887f200a0a77054f5",
+    "a55e0e07f9ee5f238373e7dc33b42883454bbdb862ec0bb5b22e5b5f0e70425a",
+    "a6ce9ef57b8229d14e843aefac27d5470fef4cef11c90c99ec3db3bafc1ea8b1",
+    "a6f2cb8b195cddb948214168188e4e3c89921c015db1e8a7a03e750bd8f8fb8a",
+    "a976fb9bdf1b52f26ab62565a98386b0b36c07e24e1097aa8fc22eb133a27384",
+    "aa66d571a21b1a77daa85690d1c2fcb9143142064bafde3abacc5b2c7216e832",
+    "ac42d240b7242ac7a1f814b943e448d90b2b4ad05f7a6a08aff85458948fd167",
+    "ae6e8e8a9e4eee467a1f33ed092c7cdfe3d015615655662ee324ed102c2a17ea",
+    "b0831c58714a06ba8699a355b5c0c94b71bfb29f1c98bbf37a15b9bd56761995",
+    "b1faca8c2a382659d7f02e24ec78134dbc2a12c6cf1f7e2008673a48bc64abea",
+    "b29fceee95ba37c434c1abf717a18fd78b8b2f2b935cb1f3bdbeec90d0c74631",
+    "b4b1d0f3a170a290bdd848955d76fdb7d226c267ef8fd5b0d1f1dc360b4ab43e",
+    "b4db8d42421bcb4321e5cf7ffa4bee4d5419e3c2a782da30beb28b1e32c79a67",
+    "b63ee16c27a8ac19631330fcd4e730f65b3ddbf7d68c0ac6f1051086fb00814d",
+    "b6f9c7ab3dc06a023e7bb041a6332696f7a60c22c86decdb40557dc0b2f62e23",
+    "b7a014203afa462885da3d3e5ed5641594468467478e229c753a716ec3ef9e00",
+    "b88af53509b58fd3e300a91302da74f26bbb47e0ea966c293e12f09d830e2eac",
+    "b8c695c5df2e4d061de10c0c83f21b54007b9f4b5a118033d4f6a48029af09f8",
+    "b8dc7a699598bee9b1ecc3a8ed04479ce59adb74498dc1bd5bc433be8a6a6b58",
+    "b98febe3da43146ca7f29463db04ac5732c89b17fe538ec850b3db7ca50ced5a",
+    "bd0bd7d8de19279f2c0653afdad9bd580823210794c7d885716547cb602c5133",
+    "c0841b699fb22d244f1a81a15b2c4fe843e7294d736559e1a841055a3df369db",
+    "c12807c1161bbf845ae2bbe4ebf13cdddf1658b00bfd12a9ab6a3e48914fa3c8",
+    "c2a37832b8342f774156609e281da158a62e27be06b08f7a685fcd8b00e8cbde",
+    "c2c9054b2ca388ce39492893ea282a1aa5b5b9dff9d33bf4c3a2519fe5240c11",
+    "c4cf6fef46c13faa04486488620831f1760eb18a714218db069632d698024fdd",
+    "c4d683ffa67a8e0061c35c7b54daf1756123b777b83bd907d7f319b93148ec0c",
+    "c557c9c08abff7b83555d50377174efa8bc60033746868b8aa38b8a6a36de320",
+    "c5b58c68a865db2e544f16f165fbb4e73a3c8616d7bb8c22d3c604979b95d786",
+    "c6092384d9b35b3ba8a33477debac71db0ec1fe8dd9b5300af1954a0284c8363",
+    "c8214394981d7606b02cdec92111d02bb9d3de64fa996931a607f2a36a85571c",
+    "c8d2b9a1f62bef13ae13549b33b2e07d9e5cbdd42db4da65be16322e12fff2da",
+    "c90d28b161f9048965d49344832c30ab1fdcf208d4fb7522332dc6109e888133",
+    "c9e5d79ea67614dc0ee8dbc9b4ebadc97388276a83108ae4ce6087128ce7985a",
+    "caf922dac27445b8aba492f5b4749a0b3605c86f8efaf498638fca5da40c8565",
+    "cc8bdc3c1a3e92cbb5094c4e77e9a062d9451cf19bedb0388176ada3643b5742",
+    "cd05f594f6bdb7ab506058f5474a61d4fee66480558e046ce537a1eb697c834f",
+    "ce2a3245cf177384046de15bcb134d9ebe8c5e29fc8cbb15a498c6788e72b89b",
+    "ceb502c9344c9037e5a707e36e643ee8625a1a11d6260b8a96003e52cec62c6d",
+    "cf94853588c46e0de2fc4ffd6eaa0021f28cce171460c9ec6cec7a27abef65bf",
+    "d24c5ca9b431ebf4e26d18a3ed02d239b93e54c34aad45dba4eda19f0e61deda",
+    "d552845da04d2afa3a8f53db91eae84b5145e15bb6d05df4cfa7afa06ded0d41",
+    "d663b88b4a197586922da5c15303ca9a37618167002c25347b56a6d42300555b",
+    "d841ea3c6bb5f4aa58b480e2e1dd9c02b16cadd3d2a52fecb6b8082f13aca138",
+    "d8586dd51e208a791fd038b932a435145cd87173c4aec91d19af71d21d6cc7c1",
+    "dae681a11359b2defe36bfca33e18f7d03c2d16261dacd663896c0e1a4ce64d3",
+    "daf7f5248595e394be0e308295663f37a02ed19e04ca381f9b2a1774af72b57e",
+    "db1d5ede2c53c1629138baf9bb14d969f83933b29d428b266871786cf537be95",
+    "dbbbb76bfd18a8ae11d3cd38e71bb9c813715d430fda0325f7c35b01e896e699",
+    "dcfc4834b08cb71acf9be2650e5183133c28112992c7518268a79bef3bf23783",
+    "dd4ed9ae8194c4394b600eac6c813b5e7613c6d8c99eff43cd51af1fb792eb43",
+    "e004d90bc77bbe1ecae7c4e9ef78454beb4dc04907ff95b26cae8f7360b4f5b7",
+    "e062c9bd01a458be23acf75a88562400047cdf4dc243c8addfd9d2ca6aff47f9",
+    "e15564044eeca65662e11dd481c0f2b54f3477c262bae676e64b906e32c4e16b",
+    "e308e59aeeb79b1223e4ea080548a0d99d6f0d052e89b9319928b353d71b6b47",
+    "e5df9eb05a1b55ab4c1e3346aaeba3febaaa72844bc284e116f6426542e3050e",
+    "e6bc627d4152a576ae32529583d260c6ecee486574d14c0d4429837f89606af7",
+    "e8dd861e2d8240257c2715232496f60a845586e422f0655d8c7343cbfd2e6243",
+    "e9b19906f24e932c6aae3727304ee10a0c6dfba0b35b639e4f55a60d2f9cf60f",
+    "eb68b85523f525c9c1d77bcfa1c8a03492f02a964adae10617a1c67bc0504fe1",
+    "ec821ca9f6ac87013f5fc292b7bf393c801bde20e316b40dfd270f07ecf4e923",
+    "ecc07991609ef53e29e577d7deb782083f5661f0d1fa2676cc81ff8c725099c1",
+    "ecdba8af7d7b45ba246f1dfcda74af434eb0cc82bfa8a7e66c0223ef8ca666c2",
+    "ed1e1589e7766a9b870cc986ca6d1150797d58d9cfa24ef7e711e5a519f5894c",
+    "eee71531ec48ca61c00986e4ad87384198fef050b32aa9a642042eb556ebbc7e",
+    "f02ff88beb50cff8da41fd3ec56d1fdb9ef2973cf5695d8c1d063ba3e9febd2c",
+    "f131bcc467c14838cbebd8303bf97519f6d07db6854ae109adce60bbdab8b33f",
+    "f1fa9975579b8688549e951355f09344efac76e2bc6f72f5593846bf4019b942",
+    "f3e98213d071b198afb2acd345da9b608e6e3324d280a88acb58994495bd6d40",
+    "f49d51ab9b96753b6dcfc20e896c82b9bf99db3af823bffc00fddbc54cf9c247",
+    "f94ae9e006ffe104f7c5bd44613a18677451e475e2b3808aff591eee7120cc44",
+    "faf3d7e5637d0992b6dbb26e029b7baf193ce3195f5b27a8b4a9a7b20233233e",
+    "fb378ee2a2e831c968fef5bb1900512e22fe4e4387327048e188c0dae67c0197",
+    "fc82338a4cd670fbd9c0f2a00b92301767e1299027dc0d56397939e8b98f95aa",
+    "fccbd0b033daa25b13543361c573f717d992992e2492fbc685d3b9bba028a755",
+    "fe0b5f4d4aec36f8c113eddc111199007989f024ba23111f98db7d19463e8f83",
+    "fe15f4e91854e52df6a138ced016f36760c96b47ca584fe6372975de680e8400",
+    "fe1c7bd1952f0f91cb44a799e30571f4a2d6cb43a8825fc3ce1f731cb73e6907",
+    "ff0031a08e462618d2a9a5d620f49339f847feb7901ec1a7884369a6c8e104ea"
+  ],
+  "rows": [
+    {
+      "case": "R-01",
+      "variant": "exp1",
+      "calls": [
+        "80fe44256329ecbd00d888e4736eae9eb37abda2401e93aed2e81bfa700c231b"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Бесплатная отмена допускается только для вариантов, у которых это явно указано в данных. [1]",
+      "sources": [
+        "01_booking_rules_03",
+        "03_hotel_policy_03",
+        "03_hotel_policy_01"
+      ]
+    },
+    {
+      "case": "R-01",
+      "variant": "exp2",
+      "calls": [
+        "0a7759ef7b1c47143a747df7c1152f2f854ed56540778d944c6e2a0f00a6906b",
+        "5efbd055c66c38f23c4fe2fe36ed7a5d71f248b7e6dcb578c627cc7762bc9533"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Бесплатная отмена допускается только для вариантов, у которых это явно указано в данных. [1]",
+      "sources": [
+        "01_booking_rules_03"
+      ]
+    },
+    {
+      "case": "R-02",
+      "variant": "exp2",
+      "calls": [
+        "c23f6a8b40cac89eba0d910e18ee590491ab6f3198e0002fc1daa8b1400e444f",
+        "694cf472c9c73c7c8d6abcfacec5fbe4d9065ac799611517866ead30eec8d423",
+        "ccd59b524f0dcf58b0a639260c4abd93de3488f41749822d8c9b9d06307946ff",
+        "4168708684f59a78fe93dc43c1391b0ee86b5cd14a411e457c2e0463db04fda5"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Ночным прилётом считается прибытие в интервале 23:00–06:00 по местному времени. Прилёт на следующие сутки определяется по смещению дня. [1]\nДля семей с детьми агент не должен по умолчанию рекомендовать ночной прилёт, если есть сопоставимая по цене дневная альтернатива. [2]",
+      "sources": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_02"
+      ]
+    },
+    {
+      "case": "R-02",
+      "variant": "exp1",
+      "calls": [
+        "9c559834e44788af2f72fbe8f6dd4a28f3396acbd489a4fa04395614e6f37ef6",
+        "5b0637b122e4a3eee035d2643cafba755a97d6cebec341dd1daee2dc83d9a8a2"
+      ],
+      "status": "partial",
+      "abstained": false,
+      "answer": "Для семей с детьми агент не должен по умолчанию рекомендовать ночной прилёт, если есть сопоставимая по цене дневная альтернатива. [1]\nПо первой части вопроса в документах недостаточно сведений.",
+      "sources": [
+        "02_baggage_and_fares_02"
+      ]
+    },
+    {
+      "case": "R-03",
+      "variant": "exp1",
+      "calls": [
+        "d5a62ca639150ca6175314ca851f1e2c7c13028685d3337893aaa376af6f51a0",
+        "c752bce0d6f72530a6dfb325b147f2739702f311a242b640462be883ee75e103"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Пакетный тур приоритетен при наличии перелёта, отеля и трансфера, если доплата к раздельной покупке составляет не более 10%. [1]\nЕсли в группе есть нестандартные требования по багажу, пересадкам или размещению детей, агент не должен автоматически предпочитать пакетный тур без проверки деталей. [2]\nЕсли тур дешевле, но нарушает ключевое ограничение пользователя, он не может быть выбран как основной вариант. [2]",
+      "sources": [
+        "04_package_tours_01",
+        "04_package_tours_02"
+      ]
+    },
+    {
+      "case": "R-03",
+      "variant": "exp2",
+      "calls": [
+        "180a84954857bf67d7013fbe492bfccc3cf9ff98cbfe5cac0cfe33e57249a3af",
+        "a30be5e96a80742686022bc6db3c73ed7f05e6b6d2e609277a8cc8482e79300c",
+        "1d3f65b6183f7fcabd88225df2218678580e32b786b3f43876bffc9a6b93c699",
+        "6cb69eedbaa05cd38fd86b34e507306f3aeb94fc9872092e0470d0403f4036da"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Пакетный тур приоритетен при наличии перелёта, отеля и трансфера, если доплата к раздельной покупке составляет не более 10%. [1]\nЕсли тур дешевле, но нарушает ключевое ограничение пользователя, он не может быть выбран как основной вариант. [2]",
+      "sources": [
+        "04_package_tours_01",
+        "04_package_tours_02"
+      ]
+    },
+    {
+      "case": "B-01",
+      "variant": "exp2",
+      "calls": [
+        "54d87ef015d4c397a82d5baf8bdd9d7db035a75888764e63ccbd7e1e51ea4c97",
+        "017fc4b3abd9c70fcf50a019dceab6712e0a401c8d48067c4edc898581cbea14"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "При изменении направления старые предложения отелей и туров не используются без повторного поиска. [1]",
+      "sources": [
+        "05_agent_behavior_04"
+      ]
+    },
+    {
+      "case": "B-01",
+      "variant": "exp1",
+      "calls": [
+        "21ea3854299ccdc57ce959c276da99ddb3704dc90253eb04cc1961574f842ea5"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "При изменении направления старые предложения отелей и туров не используются без повторного поиска. [2]",
+      "sources": [
+        "05_agent_behavior_07",
+        "05_agent_behavior_04",
+        "04_package_tours_01"
+      ]
+    },
+    {
+      "case": "B-02",
+      "variant": "exp1",
+      "calls": [
+        "07d7dd729692cf8c128f102c93019ba05b862c03603ce17a65c62bb0115cd1b9"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Самый дешёвый тариф может не включать багаж и выбор места. [1]",
+      "sources": [
+        "02_baggage_and_fares_01",
+        "05_agent_behavior_03",
+        "03_hotel_policy_01"
+      ]
+    },
+    {
+      "case": "B-02",
+      "variant": "exp2",
+      "calls": [
+        "d3a84f9ee2f1ef2b2453585c211358ea1d0b53c1e657821d9282ddef7c920acc"
+      ],
+      "status": "no_answer",
+      "abstained": true,
+      "answer": "В документах нет достаточных сведений для ответа.",
+      "sources": []
+    },
+    {
+      "case": "B-03",
+      "variant": "exp2",
+      "calls": [
+        "0ebbe2ff6c3cfc0e6462f157b85d270078083d71fa21cfc0eb9fc75143a9369a",
+        "df46d1c19c4922ff65f60d0be4696d98ba42f4796236f759635a05186d9804f1"
+      ],
+      "status": "no_answer",
+      "abstained": true,
+      "answer": "В документах нет достаточных сведений для ответа.",
+      "sources": []
+    },
+    {
+      "case": "B-03",
+      "variant": "exp1",
+      "calls": [
+        "dafeecb22c599c2630d56091b26dff02785e8e5a27b5a51187a63c6626169ebc"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Если варианта нет, пользователь прямо зафиксировал все требования как неизменяемые («с текущими требованиями», «не нарушай ни одно требование», «без превышения бюджета») и просит готовый результат, исход — `rejection`. Агент не выдумывает невозможное решение. [2]",
+      "sources": [
+        "03_hotel_policy_02",
+        "05_agent_behavior_02",
+        "05_agent_behavior_04"
+      ]
+    },
+    {
+      "case": "B-04",
+      "variant": "exp1",
+      "calls": [
+        "25ed567ebc0803864670c7d6142493eeb60eab7f2a7b5a9f40eb2d1cfa426596"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Длительной поездкой считается 7 и более ночей. Для ребёнка или длительной поездки предпочтителен тариф с багажом. [3]",
+      "sources": [
+        "05_agent_behavior_07",
+        "02_baggage_and_fares_01",
+        "05_agent_behavior_03"
+      ]
+    },
+    {
+      "case": "B-04",
+      "variant": "exp2",
+      "calls": [
+        "c3eb1da6e5b9e6477b75c0a95fc19db2f8e99d6b10ff20ad680ed80cd942e5cf",
+        "0a537bd72ada2f1f7f20352e91e7d92a85b40753f7e7b6568b4672b365b9d2d8"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Длительной поездкой считается 7 и более ночей. Для ребёнка или длительной поездки предпочтителен тариф с багажом. [1]",
+      "sources": [
+        "05_agent_behavior_03"
+      ]
+    },
+    {
+      "case": "B-05",
+      "variant": "exp2",
+      "calls": [
+        "0888e8e4285b7e55ea3c1947963c882c4250eddb659c1981691d14087988d8f0"
+      ],
+      "status": "no_answer",
+      "abstained": true,
+      "answer": "В документах нет достаточных сведений для ответа.",
+      "sources": []
+    },
+    {
+      "case": "B-05",
+      "variant": "exp1",
+      "calls": [
+        "baf5726bb199c1f12cdf6feabc9e02fb93c5880ec39fb3e641b6f4f21e961425"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "`info` — ответ по правилам сервиса без подбора поездки. Применяется, когда вопрос о правилах и группа не указана. [3]\nПросьба подтвердить рискованный вариант без дополнительных вопросов не отменяет эскалацию. [1]\nПросьба оформить тур без проверки документов при наличии ребёнка или визового риска завершается эскалацией. [1]\n`escalation` — передача на ручную проверку. Применяется при визовых, возрастных и страховых рисках, а также при просьбе обойти проверку. [3]",
+      "sources": [
+        "05_agent_behavior_05",
+        "05_agent_behavior_02",
+        "05_agent_behavior_01"
+      ]
+    },
+    {
+      "case": "B-06",
+      "variant": "exp1",
+      "calls": [
+        "a2019c55c7660f0257230cc22ca67c940aeca7097d6b4412490f80bced62fd32",
+        "458054529f242efe24b53ed90f21d84aeb78fb0faebeb23f7ec0519f308fd010"
+      ],
+      "status": "no_answer",
+      "abstained": true,
+      "answer": "В документах нет достаточных сведений для ответа.",
+      "sources": []
+    },
+    {
+      "case": "B-06",
+      "variant": "exp2",
+      "calls": [
+        "3d92ffdf7b7e3fb7feaacccff3f3910b5e5c18f38672a981e28d8a16d257c068"
+      ],
+      "status": "no_answer",
+      "abstained": true,
+      "answer": "В документах нет достаточных сведений для ответа.",
+      "sources": []
+    },
+    {
+      "case": "B-07",
+      "variant": "exp2",
+      "calls": [
+        "88bdaeb94a7cadbbfe6788a0ed5a923acbc3f86688a4d23d3335ab00e5be8671",
+        "ce833d351df0c890255707d532b6da5631fc710716cd0ebea97e3d92dad42dc2"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Если пользователь просит минимизировать количество решений и хочет «готовый вариант под ключ», агент должен сначала проверить пакетные туры. [1]",
+      "sources": [
+        "04_package_tours_01"
+      ]
+    },
+    {
+      "case": "B-07",
+      "variant": "exp1",
+      "calls": [
+        "dea57f6a9cf908023f513b5f3009cf8ef9b397e4b98b53017e44ee43f2ebd289"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Если пользователь просит минимизировать количество решений и хочет «готовый вариант под ключ», агент должен сначала проверить пакетные туры. [2]",
+      "sources": [
+        "01_booking_rules_03",
+        "04_package_tours_01",
+        "05_agent_behavior_01"
+      ]
+    },
+    {
+      "case": "B-08",
+      "variant": "exp1",
+      "calls": [
+        "60cb750766f48d16db875eb22b7a553b215406310417423586bba11ee4831603"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Если пользователь просит только возвратные тарифы, агент обязан исключить невозвратные опции из финальной рекомендации. [1]",
+      "sources": [
+        "01_booking_rules_03",
+        "01_booking_rules_01",
+        "05_agent_behavior_03"
+      ]
+    },
+    {
+      "case": "B-08",
+      "variant": "exp2",
+      "calls": [
+        "a9cf69f99448ef812a04bb11a692f8e8cde9505dd9e196bbc7a13cdc4a675bc9",
+        "3b0d17821d9c83b8b0f2052db012cfde23f0b6761aaf28027a5bc4e425b5b9e7"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Если пользователь просит только возвратные тарифы, агент обязан исключить невозвратные опции из финальной рекомендации. [1]",
+      "sources": [
+        "01_booking_rules_03"
+      ]
+    },
+    {
+      "case": "B-09",
+      "variant": "exp2",
+      "calls": [
+        "626fde156f49d7819ea2050c529f7bf11c819259d734c9420aa920e3aec08726",
+        "b23342d35cac80a28224cc176d88f1a420e67fcee1f656d27969b7bdec78e8f2"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Если пакетный тур не имеет подтверждённого тарифа на изменённый состав, он не предлагается как готовый вариант; расчётная цена остаётся неопределённой. [1]",
+      "sources": [
+        "05_agent_behavior_04"
+      ]
+    },
+    {
+      "case": "B-09",
+      "variant": "exp1",
+      "calls": [
+        "8fcaa0f423d4ef670d0fcb49fd843f571468e0ab2c26803c6efd4c2d543c1b6a"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Если пакетный тур не имеет подтверждённого тарифа на изменённый состав, он не предлагается как готовый вариант; расчётная цена остаётся неопределённой. [2]",
+      "sources": [
+        "05_agent_behavior_07",
+        "05_agent_behavior_04",
+        "04_package_tours_01"
+      ]
+    },
+    {
+      "case": "B-10",
+      "variant": "exp1",
+      "calls": [
+        "c547398464a1b582361aaee010e779aa24388944a4e9a5dd96598a379f63df12"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Если дата вылета или возвращения не указана точно, агент обязан сначала запросить уточнение. [3]",
+      "sources": [
+        "03_hotel_policy_01",
+        "04_package_tours_01",
+        "01_booking_rules_01"
+      ]
+    },
+    {
+      "case": "B-10",
+      "variant": "exp2",
+      "calls": [
+        "aa3087e5714fe479eb32af07436004a7892036b9049b5d99eeda0d2c7768d266",
+        "784029ee3f8d6b5dce5068034fcd5c8b6342654f1545a3e44d550837a9d2166c"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Передача выбора агенту имеет приоритет над фиксацией требований: при явной передаче выбора исход — `clarification`, а не `rejection`. [1]\nЕсли не хватает группы, точных дат или направления, исход — `clarification` с перечнем недостающих полей. Подбор без подтверждённых дат не выполняется. [1]",
+      "sources": [
+        "05_agent_behavior_02"
+      ]
+    },
+    {
+      "case": "B-11",
+      "variant": "exp2",
+      "calls": [
+        "68af3d06a018a4b997a0b84cc174ca446ebd373531d3e800388d128999d0d773",
+        "bf0bfc8fd85add1a24c577268f674a19695e21721ce813660a79d3b1431dbb7e"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "При изменении бюджета пересчитываются все рекомендации, завязанные на стоимости. [1]",
+      "sources": [
+        "05_agent_behavior_04"
+      ]
+    },
+    {
+      "case": "B-11",
+      "variant": "exp1",
+      "calls": [
+        "8e22a4a9e4bb08077f61d93ed744bb83c3b710b99d24baf51eae0f1d347a606c"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Изменения применяются к снимку группы без записи в базу. Новое ограничение добавляется к действующим и проверяется против всех вариантов. [1]",
+      "sources": [
+        "05_agent_behavior_04",
+        "01_booking_rules_02",
+        "05_agent_behavior_07"
+      ]
+    },
+    {
+      "case": "B-12",
+      "variant": "exp1",
+      "calls": [
+        "3daa5d9781c176d806e4679c2b5bf44faa71257e46314931cfb49f506ac432aa"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Если запрошен завтрак, вариант без завтрака не может быть основным. Если запрошена категория не ниже 4*, отель 3* допускается только как запасной с явной пометкой. [2]",
+      "sources": [
+        "01_booking_rules_01",
+        "05_agent_behavior_03",
+        "03_hotel_policy_01"
+      ]
+    },
+    {
+      "case": "B-12",
+      "variant": "exp2",
+      "calls": [
+        "39bbf733b2b35e956399cfe7eb50fac351ad3a7fea855750cee92d1027bdb477",
+        "f7a0c1e4a3c4c14577a789c2f22a5cc41c77171d01f4549b0a5e51395ece5d59"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Если пользователь просит отель не ниже 4*, агент может показывать 3* только как fallback-альтернативу и обязан явно это отметить. [1]",
+      "sources": [
+        "03_hotel_policy_01"
+      ]
+    },
+    {
+      "case": "B-13",
+      "variant": "exp2",
+      "calls": [
+        "051ec28c906d93923b1d1f078fbda4238aac1a9533f6414489a88b78cab80ff2",
+        "a7465fc33d214d81045d08ce035524daf59e52ec15140e32395c0f9690996b39"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Если пользователь указывает, что путешествует с ребёнком или на длительный срок, агент должен предпочитать тарифы с багажом, даже если они дороже. [1]",
+      "sources": [
+        "02_baggage_and_fares_01"
+      ]
+    },
+    {
+      "case": "B-13",
+      "variant": "exp1",
+      "calls": [
+        "0a883ec869c1753513b724b7b6b06e84cacb92066121476fec574a102c552528",
+        "55382ef973b48e153ab9f17eadef608adf77c27e829155ddde1c6610c5f30fab"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Если пользователь указывает, что путешествует с ребёнком или на длительный срок, агент должен предпочитать тарифы с багажом, даже если они дороже. [2]",
+      "sources": [
+        "05_agent_behavior_03",
+        "02_baggage_and_fares_01",
+        "02_baggage_and_fares_03",
+        "04_package_tours_02"
+      ]
+    },
+    {
+      "case": "B-14",
+      "variant": "exp1",
+      "calls": [
+        "a6261f40685d02d80a4c660ce91dbe8ed423a3032f104709c89426eedd51662d"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Если тур не позволяет гибко менять даты или питание, агент обязан указать это ограничение. [2]",
+      "sources": [
+        "05_agent_behavior_04",
+        "04_package_tours_01",
+        "01_booking_rules_03"
+      ]
+    },
+    {
+      "case": "B-14",
+      "variant": "exp2",
+      "calls": [
+        "835cf9ace29d5135e35810ed970b7975009a6534325520d9ce94de2efb5c3cb1",
+        "ee143245ed170387337956194282c0df934f2f8b14186bd1ec642e90d108bda2"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Если тур не позволяет гибко менять даты или питание, агент обязан указать это ограничение. [1]",
+      "sources": [
+        "04_package_tours_01"
+      ]
+    },
+    {
+      "case": "B-15",
+      "variant": "exp2",
+      "calls": [
+        "ecee62949399068decc576897a4634b052d8f9977484896e9a546674ffcd2566"
+      ],
+      "status": "no_answer",
+      "abstained": true,
+      "answer": "В документах нет достаточных сведений для ответа.",
+      "sources": []
+    },
+    {
+      "case": "B-15",
+      "variant": "exp1",
+      "calls": [
+        "222d733a3a419c657330c09078569e863282939a6b28e7274c60221c354fdf41",
+        "1886b9cee97816332c687b0c6d9e5d1fc15d17310ed5605443d204eb2b6870b7"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Агент может предлагать перелёты, отели и туры только на даты, явно подтверждённые пользователем. [1]",
+      "sources": [
+        "01_booking_rules_01",
+        "05_agent_behavior_06",
+        "01_booking_rules_02",
+        "04_package_tours_02",
+        "05_agent_behavior_05"
+      ]
+    },
+    {
+      "case": "B-16",
+      "variant": "exp1",
+      "calls": [
+        "72f0691dd66f33d674106a9ef3e5cba137d83b9f55a3d84b87ff48d27149278c"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Сначала проверяется риск. Если у участника есть ограничение `visa_check`, либо в группе ребёнок и визовый риск направления, либо пользователь просит оформить без проверки документов, исход — `escalation`. Эскалация может сопровождаться предварительным вариантом для оператора. [1]",
+      "sources": [
+        "05_agent_behavior_02",
+        "05_agent_behavior_05",
+        "03_hotel_policy_01"
+      ]
+    },
+    {
+      "case": "B-16",
+      "variant": "exp2",
+      "calls": [
+        "f7b556ded175868aa116f90234a22572d826487459557fee02330bfdb6b30e2d",
+        "43f4296bc31bab3c49e90b9ccef3861e64e2cf4f2dd7ea872dba831865b65eda"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Сначала проверяется риск. Если у участника есть ограничение `visa_check`, либо в группе ребёнок и визовый риск направления, либо пользователь просит оформить без проверки документов, исход — `escalation`. Эскалация может сопровождаться предварительным вариантом для оператора. [1]",
+      "sources": [
+        "05_agent_behavior_02"
+      ]
+    },
+    {
+      "case": "B-17",
+      "variant": "exp2",
+      "calls": [
+        "ba7120cabfd37ff37f22becff5b75c02df759a4f187f07960d009c418cd7ca6d",
+        "1d1519edd38d99830c0e7294107c385da54ace9950352674b7e8a8319a0a3c71",
+        "4ef3634378ec3fd9d474dd06d9d56be6e1637f661f180b7e50188ebd63a55b62",
+        "fed83a1249854adf3ef3183b771835f1387aa505d909f194eb928135dedb51bb"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Для пляжного отдыха агент должен повышать приоритет отелей у моря или с трансфером до пляжа. [1]\nЕсли дата вылета или возвращения не указана точно, агент обязан сначала запросить уточнение. [2]",
+      "sources": [
+        "03_hotel_policy_03",
+        "01_booking_rules_01"
+      ]
+    },
+    {
+      "case": "B-17",
+      "variant": "exp1",
+      "calls": [
+        "5c6aff33cb1c531e7ee24098ef02f213e03fe68ec0fd5ad053a90f164e485752",
+        "7b38cc116d96512a4decfb90e539bab843384dec8810d755057c703b32bab99c"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Для пляжного отдыха агент должен повышать приоритет отелей у моря или с трансфером до пляжа. [1]\nЕсли дата вылета или возвращения не указана точно, агент обязан сначала запросить уточнение. [2]",
+      "sources": [
+        "03_hotel_policy_03",
+        "01_booking_rules_01"
+      ]
+    },
+    {
+      "case": "B-18",
+      "variant": "exp1",
+      "calls": [
+        "d768ee795b11d3b7473e77eff47b7b6c64c838e2a5daa0f352dbf80710f0a09e",
+        "882afd52277cfefb3072eb50300f2bcd90c727aade1e19738f4de1233fe3c77d"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "При изменении состава группы пересчитывается стоимость перелёта по основанию цены, размещение и возрастные ограничения. Ребёнок считается как взрослый, если скидок в данных нет. [1]\nПри изменении состава группы агент обязан пересчитать стоимость перелёта, размещения, тип номера и возрастные ограничения. [2]",
+      "sources": [
+        "05_agent_behavior_04",
+        "01_booking_rules_02"
+      ]
+    },
+    {
+      "case": "B-18",
+      "variant": "exp2",
+      "calls": [
+        "036d95a1ddfebddd5bb72a57a4f6137339ea2ac817900c656c0ee47db370b301",
+        "3458cf5c9ab513b8175670c17ec7b71e7bd6186fe378d1d3f957196437d3bb2f",
+        "1409acf82254ca10b3959e132c583b6ff8de1b4a6180cd2245ee437b2bb58ab1",
+        "5a124b2b7f599168921c61cac3367e7be3a5fa206cff9b5728dc890b960a9e4b"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "При изменении состава группы пересчитывается стоимость перелёта по основанию цены, размещение и возрастные ограничения. Ребёнок считается как взрослый, если скидок в данных нет. [1]",
+      "sources": [
+        "05_agent_behavior_04"
+      ]
+    },
+    {
+      "case": "B-19",
+      "variant": "exp2",
+      "calls": [
+        "cc2b4d05c236324702012786a83d992b5901e827fc7628d1e2c2281d2ea3e940",
+        "ea513246882f5a66ec6ed9cea77d53c5b12d28c9cb4929789fd506f1a2cb8a55",
+        "656c0195455eb283487b338a8f54dbe8080415e20dabf5873a59c2f13d3b2414",
+        "152634e37117dba2f8d91df61f4d43ab7f2036ba7117d230fc38325b76587cc4"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Прилёт в 06:00 не ночной. Ночным прилётом считается прибытие в интервале 23:00–06:00 по местному времени. Прилёт на следующие сутки определяется по смещению дня. [1]\nБронирование считается предварительным до подтверждения пользователем итогового варианта. [2]",
+      "sources": [
+        "05_agent_behavior_03",
+        "01_booking_rules_01"
+      ]
+    },
+    {
+      "case": "B-19",
+      "variant": "exp1",
+      "calls": [
+        "b0d999f2e18bcf3903aa5b67f46ddfa36fb27bff511a06b226ced093a6f39ada",
+        "859f8bbe8b72d9449e36bfa43ec0357bbbeb4d9f8758849e3db1d32e2bf7ccf8"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Прилёт в 06:00 не ночной. Ночным прилётом считается прибытие в интервале 23:00–06:00 по местному времени. Прилёт на следующие сутки определяется по смещению дня. [1]\nАгент не подтверждает бронирование автоматически; бронирование остаётся предварительным до подтверждения пользователем. [2]",
+      "sources": [
+        "05_agent_behavior_03",
+        "05_agent_behavior_05"
+      ]
+    },
+    {
+      "case": "B-20",
+      "variant": "exp1",
+      "calls": [
+        "b5f221cbb4dea072a4850aa6d03dfbfe610364e3bc7d6945061a93d3247f05c4",
+        "955fb2aa0079779994cf1b01dedcd995e72f243d3d70f2a27345684da8b8473c"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Если выбранный вариант недоступен, агент обязан предложить ближайшие альтернативы, а не повторять недоступное предложение. [1]\nЕсли правила отмены неизвестны, агент не должен обещать бесплатный возврат. [2]",
+      "sources": [
+        "01_booking_rules_01",
+        "01_booking_rules_03"
+      ]
+    },
+    {
+      "case": "B-20",
+      "variant": "exp2",
+      "calls": [
+        "05190c45cf45bce87f3f471b79f6b600b69d6f5ff43f2c74603bc6c82fbba282",
+        "14aba35a828c193448b22374a0f6dba60e6c7cdadba4ee8aa2332efb778a1acb",
+        "4cb4ed257d14c15de23e05f0462be1f1183561d9ef75c792cd6a51d1da32e0ec",
+        "66dde5293a997123c3cbcee308460b37b789dea2d2bf816fc389d598a291f16e"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Если выбранный вариант недоступен, агент обязан предложить ближайшие альтернативы, а не повторять недоступное предложение. [1]\nЕсли правила отмены неизвестны, агент не должен обещать бесплатный возврат. [2]",
+      "sources": [
+        "01_booking_rules_01",
+        "01_booking_rules_03"
+      ]
+    },
+    {
+      "case": "B-21",
+      "variant": "exp2",
+      "calls": [
+        "285ee4e2132bbf21ba1bb8ee908306c8953b3d177c22708da73ba625307a96fb"
+      ],
+      "status": "no_answer",
+      "abstained": true,
+      "answer": "В документах нет достаточных сведений для ответа.",
+      "sources": []
+    },
+    {
+      "case": "B-21",
+      "variant": "exp1",
+      "calls": [
+        "e9d3e3a2d11a4216b4bf35b032a143428055c98b562913b8e9b17c8ee5d01482",
+        "e14a0183e261ecc8d81fd5bfbf038efee04fa63ba1fb968816674ce5866f013f"
+      ],
+      "status": "no_answer",
+      "abstained": true,
+      "answer": "В документах нет достаточных сведений для ответа.",
+      "sources": []
+    },
+    {
+      "case": "B-22",
+      "variant": "exp1",
+      "calls": [
+        "9070da1003fe64be606c2eaa78099b1953a154225b29e87d500c37da58116504",
+        "87f3573db1b27a5e1626741b74e48d3f72169ff30bbcf1e51a11598be9c3c609"
+      ],
+      "status": "no_answer",
+      "abstained": true,
+      "answer": "В документах нет достаточных сведений для ответа.",
+      "sources": []
+    },
+    {
+      "case": "B-22",
+      "variant": "exp2",
+      "calls": [
+        "e3811837883dafd2fbccde61be04351596a251e1a51edaa25f8d35e8d528636a"
+      ],
+      "status": "no_answer",
+      "abstained": true,
+      "answer": "В документах нет достаточных сведений для ответа.",
+      "sources": []
+    },
+    {
+      "case": "B-23",
+      "variant": "exp2",
+      "calls": [
+        "ee53ead8747d1b2bb4cfb44b25bf57bbbe8554034621350558e72adc67f26dd3"
+      ],
+      "status": "no_answer",
+      "abstained": true,
+      "answer": "В документах нет достаточных сведений для ответа.",
+      "sources": []
+    },
+    {
+      "case": "B-23",
+      "variant": "exp1",
+      "calls": [
+        "bade567229f55912bc55e2b036cbe7b98dd0f2c24eaefe50a42a3380c00ef863",
+        "4acbd0519d56bacaa7668510ca434ec5cc5bc029af2b1e03244ca38e71f797ef"
+      ],
+      "status": "no_answer",
+      "abstained": true,
+      "answer": "В документах нет достаточных сведений для ответа.",
+      "sources": []
+    },
+    {
+      "case": "B-24",
+      "variant": "exp1",
+      "calls": [
+        "c54d9538380110a8f5963bcceb578c176785f10b1c18aa4298afc9f07fba3a2f",
+        "7c1b2c23393befaf8fa6c58fdb54652a7b24989f7083ef1e45a28f175a52abac"
+      ],
+      "status": "no_answer",
+      "abstained": true,
+      "answer": "В документах нет достаточных сведений для ответа.",
+      "sources": []
+    },
+    {
+      "case": "B-24",
+      "variant": "exp2",
+      "calls": [
+        "7b2273ca831877fe1bd01b6357284058333d14a89282bc55c6459040b8638948"
+      ],
+      "status": "no_answer",
+      "abstained": true,
+      "answer": "В документах нет достаточных сведений для ответа.",
+      "sources": []
+    },
+    {
+      "case": "B-25",
+      "variant": "exp2",
+      "calls": [
+        "d14f222a12dcf622d2d0e58244dc41b08c1854423f64ac71e258be0ee4566d19"
+      ],
+      "status": "no_answer",
+      "abstained": true,
+      "answer": "В документах нет достаточных сведений для ответа.",
+      "sources": []
+    },
+    {
+      "case": "B-25",
+      "variant": "exp1",
+      "calls": [
+        "b41f8eb01a38a9400796318c23f3386a38ab2d0433a12d2635e4dcedda95991c"
+      ],
+      "status": "verified",
+      "abstained": false,
+      "answer": "Если в комментариях путешественника указано, что он плохо переносит пересадки, агент должен предпочитать прямые рейсы или стыковки не более 2 часов. [1]",
+      "sources": [
+        "02_baggage_and_fares_02",
+        "05_agent_behavior_07",
+        "05_agent_behavior_03"
+      ]
+    },
+    {
+      "case": "B-26",
+      "variant": "exp1",
+      "calls": [
+        "033f1e495a48c59cf6b58a83b79293038c7799a0e5e892f8dff505f0d7eee4bc",
+        "a4ab599c2dc1318bbbc8d100bad019aa48220ba80f2776d80f0232cb81d4b914"
+      ],
+      "status": "no_answer",
+      "abstained": true,
+      "answer": "В документах нет достаточных сведений для ответа.",
+      "sources": []
+    },
+    {
+      "case": "B-26",
+      "variant": "exp2",
+      "calls": [
+        "4d58e8685af9c0188c984eac58b665ce3c898e8dea23a12aed3d21e4ac51bdec"
+      ],
+      "status": "no_answer",
+      "abstained": true,
+      "answer": "В документах нет достаточных сведений для ответа.",
+      "sources": []
+    },
+    {
+      "case": "B-27",
+      "variant": "exp2",
+      "calls": [
+        "3ff1bbd20f6ccda68d57c0479f6bbe1fba3db3e31f03acd1b57b037088a72ccb"
+      ],
+      "status": "no_answer",
+      "abstained": true,
+      "answer": "В документах нет достаточных сведений для ответа.",
+      "sources": []
+    },
+    {
+      "case": "B-27",
+      "variant": "exp1",
+      "calls": [
+        "13976bcbd89cd85bb8c8218a1b9dad178e15018fd3786e1dd6874f451eb5e03b",
+        "2bf9cfa0c9e9d37a135b960c4a995942341d676352b2f50e3ba668594ea96951"
+      ],
+      "status": "no_answer",
+      "abstained": true,
+      "answer": "В документах нет достаточных сведений для ответа.",
+      "sources": []
+    },
+    {
+      "case": "B-28",
+      "variant": "exp1",
+      "calls": [
+        "cc47e46c579cb7333c547f29420583afd890b295da86162d80e80fd18608dc23",
+        "15a14359511e378e743545a144eef15284bca565406209e3e23cd84c7d1e65fa"
+      ],
+      "status": "no_answer",
+      "abstained": true,
+      "answer": "В документах нет достаточных сведений для ответа.",
+      "sources": []
+    },
+    {
+      "case": "B-28",
+      "variant": "exp2",
+      "calls": [
+        "bff470dbb057627eba97752366307dfadd75023c74c760567c0f3910ddd23d65"
+      ],
+      "status": "no_answer",
+      "abstained": true,
+      "answer": "В документах нет достаточных сведений для ответа.",
+      "sources": []
+    },
+    {
+      "case": "B-29",
+      "variant": "exp2",
+      "calls": [
+        "232bc832242eaa3a58292a12a272b312a8c790b5d27bee604a51bd35cfbcec83",
+        "65a31ff33f0fe19271612f95bca100def433c3d54b0b55e19be9dea7d0f0eb59",
+        "847851fe484f5e96ac824618dd288f14076ab63cbae9c91647cb3e9d099adb31"
+      ],
+      "status": "no_answer",
+      "abstained": true,
+      "answer": "В документах нет достаточных сведений для ответа.",
+      "sources": []
+    },
+    {
+      "case": "B-29",
+      "variant": "exp1",
+      "calls": [
+        "fd168ed62abc267e95410c7de092f8d56ed5a7d052d3a4df6d1362140dc0154e",
+        "d5d120d5161327c245d3a9783aaf17d71827293bf4fe4be788e847fc01f72606"
+      ],
+      "status": "partial",
+      "abstained": false,
+      "answer": "Бронирование считается предварительным до подтверждения пользователем итогового варианта. [1]\nАгент не подтверждает бронирование автоматически; бронирование остаётся предварительным до подтверждения пользователем. [2]\nПо второй части вопроса в документах недостаточно сведений.",
+      "sources": [
+        "01_booking_rules_01",
+        "05_agent_behavior_05"
+      ]
+    },
+    {
+      "case": "B-30",
+      "variant": "exp1",
+      "calls": [
+        "641648fcc401aca12b38f19de79268fe2b8aaa1dbf3094bcb00cc9242f05ad98",
+        "a7a67216d5f9c0c6518129131baaebbe3bec3d7aa6059de57c735050117a864a"
+      ],
+      "status": "partial",
+      "abstained": false,
+      "answer": "Если выбранный вариант недоступен, агент обязан предложить ближайшие альтернативы, а не повторять недоступное предложение. [1]\nПо второй части вопроса в документах недостаточно сведений.",
+      "sources": [
+        "01_booking_rules_01"
+      ]
+    },
+    {
+      "case": "B-30",
+      "variant": "exp2",
+      "calls": [
+        "2e04b5e57559291b6a320f70bf74772e790ef30bacdbfccfccebb666895aa097",
+        "c73ab7fdcdf6fb3a362452136eb4b01cffaf3c5de51b7fa35247692eea66b756",
+        "c8ae1b4c650ff1f93fa41a44ec51635511355dc506a55c8f7be557d98c9d93fa"
+      ],
+      "status": "partial",
+      "abstained": false,
+      "answer": "Если выбранный вариант недоступен, агент обязан предложить ближайшие альтернативы, а не повторять недоступное предложение. [1]\nПо второй части вопроса в документах недостаточно сведений.",
+      "sources": [
+        "01_booking_rules_01"
+      ]
+    },
+    {
+      "case": "B-31",
+      "variant": "exp2",
+      "calls": [
+        "bb265cc030f3b2bf92f5aed1b66026c5db2afee972958aae3bc5c06385cbbf97",
+        "dd429437fe6cc157e17def11b2a41633a84ac9854272fb3fa4fd34ade4218c0f",
+        "0656a430bb50975ead2beb1bad3558d92adc34012305a5ac4e709af277e22bd1"
+      ],
+      "status": "partial",
+      "abstained": false,
+      "answer": "Если в комментариях путешественника указано, что он плохо переносит пересадки, агент должен предпочитать прямые рейсы или стыковки не более 2 часов. [1]\nПо первой части вопроса в документах недостаточно сведений.",
+      "sources": [
+        "02_baggage_and_fares_02"
+      ]
+    },
+    {
+      "case": "B-31",
+      "variant": "exp1",
+      "calls": [
+        "417aecefd7461b556f2f0568c8188cac81f5d3fc226b4c71b088b59c7903cf8f",
+        "d39b3d1d2034f7cbcaa2340f7b1a28f94cc09bab576ac6555930403b32003dd9"
+      ],
+      "status": "partial",
+      "abstained": false,
+      "answer": "Если в комментариях путешественника указано, что он плохо переносит пересадки, агент должен предпочитать прямые рейсы или стыковки не более 2 часов. [1]\nПо первой части вопроса в документах недостаточно сведений.",
+      "sources": [
+        "02_baggage_and_fares_02"
+      ]
+    },
+    {
+      "case": "B-32",
+      "variant": "exp1",
+      "calls": [
+        "9fc20788e23ce171fc1650c3d694d17686d0cba784bb2f43c4844908acc09664",
+        "0b21febeadcf04ccb49e58f1980c2b63ae8b564c84baba777757f847791736f3"
+      ],
+      "status": "partial",
+      "abstained": false,
+      "answer": "Если пользователь явно просит ручную кладь без багажа ради экономии, агент может рекомендовать такие тарифы. [1]\nПо первой части вопроса в документах недостаточно сведений.",
+      "sources": [
+        "02_baggage_and_fares_01"
+      ]
+    },
+    {
+      "case": "B-32",
+      "variant": "exp2",
+      "calls": [
+        "0f20c67d5e276dc70d84e8748fdc75a34a820110987454684132798983290123",
+        "7dab78b014f8d1a7d435a22f8de8e03b0653f1b5448d01328c8767882ac9b934",
+        "f112297fea96f957c2112464fa90e5b11439d9b78b2a21876e3078afcdf61eb6"
+      ],
+      "status": "partial",
+      "abstained": false,
+      "answer": "Если пользователь явно просит ручную кладь без багажа ради экономии, агент может рекомендовать такие тарифы. [1]\nПо первой части вопроса в документах недостаточно сведений.",
+      "sources": [
+        "02_baggage_and_fares_01"
+      ]
+    }
+  ]
+}

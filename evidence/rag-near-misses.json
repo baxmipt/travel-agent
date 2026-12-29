@@ -1,0 +1,66 @@
+{
+  "corpus_sha256": "c4211342a9d2775206dffc09a9a487704eff702eca5f5de2f36b2a7c11e697fd",
+  "cases_sha256": "8f7637986ac084687de8d598f672569098d446b5c70da6c679e4075d53b9e41a",
+  "rankings": {
+    "X-01": [
+      "02_baggage_and_fares_03",
+      "02_baggage_and_fares_01",
+      "02_baggage_and_fares_02"
+    ],
+    "X-02": [
+      "02_baggage_and_fares_02",
+      "05_agent_behavior_03",
+      "01_booking_rules_01"
+    ],
+    "X-03": [
+      "02_baggage_and_fares_02",
+      "05_agent_behavior_03",
+      "02_baggage_and_fares_01"
+    ],
+    "X-04": [
+      "02_baggage_and_fares_02",
+      "05_agent_behavior_03",
+      "05_agent_behavior_07"
+    ],
+    "X-05": [
+      "02_baggage_and_fares_01",
+      "02_baggage_and_fares_02",
+      "05_agent_behavior_03"
+    ],
+    "X-06": [
+      "05_agent_behavior_03",
+      "02_baggage_and_fares_02",
+      "03_hotel_policy_01"
+    ],
+    "X-07": [
+      "03_hotel_policy_01",
+      "05_agent_behavior_03",
+      "02_baggage_and_fares_01"
+    ],
+    "X-08": [
+      "03_hotel_policy_02",
+      "05_agent_behavior_03",
+      "03_hotel_policy_03"
+    ],
+    "X-09": [
+      "04_package_tours_01",
+      "05_agent_behavior_07",
+      "02_baggage_and_fares_03"
+    ],
+    "X-10": [
+      "05_agent_behavior_07",
+      "05_agent_behavior_03",
+      "01_booking_rules_02"
+    ],
+    "X-11": [
+      "05_agent_behavior_02",
+      "05_agent_behavior_07",
+      "05_agent_behavior_05"
+    ],
+    "X-12": [
+      "01_booking_rules_02",
+      "05_agent_behavior_04",
+      "04_package_tours_01"
+    ]
+  }
+}

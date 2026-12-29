@@ -56,16 +56,19 @@ uv run --group agent --frozen --env-file .env python -m travel_agent.bench.live_
 
 ## Общая версия веб-чата
 
-Ветка `agent/ui-smart`. Создайте локальный `.env` по `.env.example` и укажите свой ключ GigaChat.
+Ветка `main`. Создайте локальный `.env` по `.env.example` и укажите свой ключ GigaChat.
 
 ```bash
 git fetch origin
-git switch agent/ui-smart
+git switch main
 git pull --ff-only
-uv sync --locked --group web
+uv sync --locked --group web --group rag-e5
+uv run --locked --group web --group rag-e5 --env-file .env python scripts/prepare_web_rag.py
 uv run --locked --group web python -m travel_agent.db.build
-uv run --locked --group web --env-file .env chainlit run ui/app.py --host 127.0.0.1 --port 51339 --headless
+uv run --locked --group web --group rag-e5 --env-file .env chainlit run ui/app.py --host 127.0.0.1 --port 51339 --headless
 ```
 
 [Запуск MLflow и состав общей версии](docs/team-setup.md).
 [Презентация, схема, ноутбуки и результаты проверки](docs/defense/).
+
+Поиск правил поддерживает hybrid Qdrant + BM25. Дополнительный E5 ставится группой rag-e5. История измерений находится в docs/rag-experiment.md и docs/rag-semantic.md. Начальный справочный режим TRAVEL_RAG_ANSWER=exp2, расширенный dialog включается отдельно.

@@ -1,46 +1,18 @@
 import argparse
 import asyncio
 import shutil
-from pathlib import Path
 
 from mcp import Client
 
-from mcp_config import QDRANT_PATH, ROOT, server_parameters
+from travel_agent.agent.mcp_clients import QDRANT_PATH, ROOT, knowledge_base_parameters
+from travel_agent.rag.corpus import policy_chunks, policy_entries
 
 
-def read_sections() -> list[tuple[str, dict[str, str]]]:
+def read_sections() -> list[tuple[str, dict]]:
     sections = []
-    for path in sorted((ROOT / "data" / "documents").glob("*.md")):
-        title = ""
-        section = ""
-        body = []
-        number = 0
-
-        def save_section() -> None:
-            if not section or not body:
-                return
-            number_id = f"{path.stem}_{number:02d}"
-            metadata = {
-                "document_id": number_id,
-                "chunk_id": f"{number_id}_chunk_001",
-                "source": path.relative_to(ROOT).as_posix(),
-                "title": title,
-                "section": section,
-            }
-            information = "\n".join((title, section, "\n".join(body))).strip()
-            sections.append((information, metadata))
-
-        for line in path.read_text(encoding="utf-8").splitlines():
-            if line.startswith("# "):
-                title = line[2:].strip()
-            elif line.startswith("## "):
-                save_section()
-                number += 1
-                section = line[3:].strip()
-                body = []
-            elif section:
-                body.append(line)
-        save_section()
+    for entry in policy_entries(policy_chunks()):
+        information = entry.pop("text")
+        sections.append((information, entry))
     return sections
 
 
@@ -51,9 +23,12 @@ async def ingest(reset: bool) -> None:
     if QDRANT_PATH.exists():
         if not reset:
             raise RuntimeError("Index exists. Pass --reset to rebuild it.")
+        runtime = (ROOT / ".runtime").resolve()
+        if QDRANT_PATH == runtime or not QDRANT_PATH.is_relative_to(runtime):
+            raise RuntimeError("Only an index inside .runtime can be reset")
         shutil.rmtree(QDRANT_PATH)
 
-    async with Client(server_parameters()) as client:
+    async with Client(knowledge_base_parameters(read_only=False)) as client:
         tools = {tool.name for tool in (await client.list_tools()).tools}
         if "qdrant-store" not in tools:
             raise RuntimeError("Qdrant MCP server does not expose qdrant-store")

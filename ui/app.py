@@ -19,7 +19,7 @@ from pathlib import Path
 
 import chainlit as cl
 from travel_agent.agent.observability import (
-    chat_turn, end_session, initialize, invoke_llm, observe, record_error, record_response,
+    chat_turn, end_session, initialize, invoke_llm, record_error, record_response,
 )
 
 from travel_agent.agent.crisis import crisis_reply, crisis_state, resume_only
@@ -28,8 +28,10 @@ from travel_agent.agent.web_boundaries import (
     TRIP_ACTION, boundary_answer, clarify_local_request, landmark_answer, local_request, local_scope_reply,
 )
 from travel_agent.agent.web_locale import CITY_EN, english_status, normalized_english, readable_reply, reply_language
+from travel_agent.agent.web_rag import WebRules
 
 CHAT_LOG = Path(__file__).resolve().parent.parent / ".runtime" / "ui-chat.jsonl"
+_web_rules = None
 
 
 def _chat_log(event: str, **fields) -> None:
@@ -90,7 +92,7 @@ async def _reply(text: str, *, outcome: str | None = None, prefix: str = "") -> 
     await _send(text)
 
 from travel_agent.agent.rules import (
-    NIGHT_FROM, NIGHT_TO, TOUR_PREMIUM_MAX, baggage_compromise, hotel_violations, merge_constraints, _hotel_label,
+    TOUR_PREMIUM_MAX, baggage_compromise, hotel_violations, merge_constraints, _hotel_label,
 )
 from travel_agent.agent.options import build_hotel_options, build_options, min_feasible_total, upgrade_hints
 from travel_agent.agent.schemas import Constraints
@@ -106,8 +108,6 @@ TRIP_RECALL = re.compile(
     r"(?:посмотри|возьми)\s+(?:из сообщения\s+)?выше|i already (?:said|told|gave|wrote))\b",
 )
 
-RULES_DIR = Path(__file__).resolve().parent.parent / "data" / "documents"
-_rules_cache: str | None = None
 
 
 def _package_policy(text: str) -> str | None:
@@ -135,36 +135,51 @@ def _package_policy(text: str) -> str | None:
     return answer + " Источник: «Правила подбора пакетных туров», раздел «Когда предлагать тур», пункт 1."
 
 
-def _rules_context(question: str = "") -> str:
-    global _rules_cache
-    with observe("rules.retrieve", "RETRIEVER", {"query": question},
-                 {"retrieval.strategy": "local_markdown_context", "retrieval.limit_chars": 12000,
-                  "retrieval.cache_hit": _rules_cache is not None}) as span:
-        if _rules_cache is None:
-            _rules_cache = "\n\n".join(
-                path.read_text(encoding="utf-8") for path in sorted(RULES_DIR.glob("*.md"))
-            )[:12000]
-        if span:
-            span.set_outputs({"context": _rules_cache,
-                              "sources": [p.name for p in sorted(RULES_DIR.glob("*.md"))]})
-        return _rules_cache
-
-
 async def _answer_side(question: str, req: dict) -> str:
+    global _web_rules
     plain = cl.user_session.get("plain")
     if plain is None:
         return "🙏 Не могу ответить без подключения к модели."
+    try:
+        if _web_rules is None:
+            _web_rules = WebRules()
+        rule_question = question
+        if cl.user_session.get("reply_language") == "en":
+            translated = await invoke_llm(plain, [
+                ("system", "Переведи вопрос на русский для поиска по правилам поездок. Сформулируй прямой вопрос "
+                           "о действии или условии, убрав вводные обороты вроде «что говорит ваше правило». "
+                           "Используй подходящие термины документов: визовый риск, ручная проверка, ручная кладь, "
+                           "багаж, длинная пересадка, бесплатная отмена. Визовая неопределённость означает визовый риск. "
+                           "Сохрани предмет, условия, отрицания и числа. Не добавляй факты. "
+                           "Верни только вопрос. Не отвечай на него."),
+                ("human", question),
+            ], purpose="rules.query.translate")
+            rule_question = readable_reply(translated.content)
+            if not rule_question or re.findall(r"\d+", question) != re.findall(r"\d+", rule_question):
+                raise ValueError("Invalid query translation")
+        answer, status, spent = await _web_rules.answer(
+            rule_question, plain.bind(temperature=0.01, max_tokens=384), cl.user_session.get("rag_spent_tokens") or 0,
+        )
+        cl.user_session.set("rag_spent_tokens", spent)
+        if status != "no_answer":
+            text = answer.decision_rationale
+            for code, label in {"visa_check": "необходимость проверки визы", "escalation": "ручная проверка",
+                                "info": "справочный ответ", "recommendation": "подбор варианта",
+                                "clarification": "уточнение", "rejection": "отказ"}.items():
+                text = text.replace(f"`{code}`", label)
+            refs = "\n".join(f"[{i}] {ref.source} · {ref.section}"
+                             for i, ref in enumerate(answer.rule_refs, 1))
+            return text + ("\n\nИсточники:\n" + refs if refs else "")
+    except Exception as exc:
+        _chat_log("rag_answer_error", error=type(exc).__name__)
+        return "Сейчас не удалось проверить правила по документам. Попробуйте задать вопрос ещё раз."
     complete = all(req.get(k) for k in ("destination", "nights", "travelers_count", "budget_rub"))
     facts = [
-        _rules_context(question),
-        f"Правила подбора: ночной прилёт {NIGHT_FROM}–{NIGHT_TO} при ребёнке не предлагается; "
-        "ребёнок требует багаж; пакетный тур при ребёнке без явного запроса не предлагается; "
-        "надбавка тура над раздельной сборкой не более 10%; бюджет и обязательные ограничения проверяются.",
         "Текущая заявка: " + (_summary(req) if complete else "ещё не собрана"),
     ]
     dest = req.get("destination")
     if not dest:
-        q = question.casefold()
+        q = normalized_english(question).casefold()
         for code, name in DESTINATIONS.items():
             if name.casefold() in q:
                 dest = code
@@ -201,8 +216,9 @@ async def _answer_side(question: str, req: dict) -> str:
     system = (
         "Ты подборщик поездок. Отвечай кратко и дружелюбно, обычными фразами без служебных меток. "
         + ("Ответь по-английски. " if cl.user_session.get("reply_language") == "en" else "Ответь по-русски. ")
-        + "Отвечай ТОЛЬКО по контексту ниже: правила и текущие данные. Если в контексте есть правило по теме вопроса — "
-        "назови его прямо (пороги, условия). Не выдумывай цены, рейсы и отели. Раздельные тарифы нельзя выдавать за доли цены пакета. "
+        + "Отвечай ТОЛЬКО по данным каталога и текущей заявки ниже. Правила документов уже проверены отдельным поиском, "
+        "подтверждённого ответа в них нет. Не придумывай правила, цены, рейсы и отели. Если вопрос не относится к данным "
+        "каталога или заявки, верни ровно NO_ANSWER. Раздельные тарифы нельзя выдавать за доли цены пакета. "
         "У тебя нет карты, расписания местного транспорта, прогноза и доступа к уведомлениям. "
         "Если вопрос об этом или ответа в контексте нет, назови конкретное ограничение. Не запрашивай параметры тура "
         "в ответ на справочный вопрос. Доступные направления каталога: " + ", ".join(DESTINATIONS.values()) + ". "
@@ -211,6 +227,8 @@ async def _answer_side(question: str, req: dict) -> str:
     try:
         answer = await invoke_llm(plain, [("system", system), ("human", question)], purpose="rules.answer")
         if content := readable_reply(answer.content):
+            if "NO_ANSWER" in content:
+                return "В документах нет достаточных сведений для ответа на этот вопрос."
             return content
         _chat_log("invalid_side_answer")
     except Exception as exc:
@@ -283,11 +301,12 @@ async def _extract(text: str, req: dict, question: str | None, *, compare: bool 
     ) and not (
         delta.why_price or delta.package_price or delta.visa_risk or delta.hotel_change or hotel_change
     ):
+        explicit_change = any(value is not None for key, value in delta.model_dump().items()
+                              if key not in {"side_question", "destination_code", "capabilities", "confirm"})
         intent = deepcopy(delta)
         candidate = deepcopy(req)
         apply_delta(candidate, intent, text=normalized)
-        if candidate != req and any(value is not None for key, value in intent.model_dump().items()
-                                    if key not in {"side_question", "destination_code", "capabilities", "confirm"}):
+        if candidate != req and explicit_change:
             delta.side_question = None
         else:
             return TripRequestDelta(side_question=text)
@@ -1277,3 +1296,5 @@ async def on_message(message: cl.Message):
 @cl.on_chat_end
 async def finish_session():
     end_session(cl.user_session.get("id"))
+    if _web_rules is not None:
+        await _web_rules.close()

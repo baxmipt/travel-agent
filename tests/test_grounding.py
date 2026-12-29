@@ -6,7 +6,9 @@ from langchain_core.messages import AIMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
 
 from travel_agent.agent.graph import build_graph
+from travel_agent.agent.grounding import NO_ANSWER, grounded_answer
 from travel_agent.agent.prompts import ParsedIntent
+from travel_agent.rag.corpus import policy_chunks, policy_entries
 
 
 class TextModel(BaseChatModel):
@@ -115,3 +117,49 @@ async def test_info_preserves_the_direction_of_the_package_price_threshold():
     assert "надбавке более чем на 10%" not in answer["decision_rationale"]
     assert "[1]" in answer["decision_rationale"]
     assert answer["rule_refs"][0]["document_id"] == "04_package_tours_01"
+
+
+@pytest.mark.parametrize("text", [
+    "Условия отмены без ограничений.",
+    "Можно вернуть деньги [0].",
+    "Согласовано [1, 4].",
+    "Можно [1] и [x].",
+    "Ночной прилёт в 22:30 [1].",
+    "Рейс FL-001 [1].",
+    "В салоне можно провозить 8 кг [1].",
+    "NO_ANSWER",
+])
+def test_unsupported_answers_abstain(text):
+    answer, _ = grounded_answer(text, ENTRIES)
+    assert answer.decision_rationale == NO_ANSWER
+    assert not answer.rule_refs
+
+
+def test_only_cited_sources_can_support_numbers():
+    extra = dict(ENTRIES[0], rank=2, text="Платёж 45000 рублей.")
+    answer, status = grounded_answer("Платёж 45000 рублей [1].", [*ENTRIES, extra])
+    assert status == "unsupported_facts" and not answer.rule_refs
+
+
+@pytest.mark.parametrize("amount", ["10%", "10 %", "10 процентов"])
+def test_package_comparison_cannot_invert_premium(amount):
+    docs = [dict(e, rank=i) for i, e in enumerate(
+        (e for e in policy_entries(policy_chunks()) if e["document_id"].startswith("04_")), 1
+    )]
+    answer, status = grounded_answer(
+        f"При доплате более чем на {amount} пакет приоритетен [1]. "
+        "Нельзя нарушать ключевые ограничения [2].", docs
+    )
+    assert status == "tour_limit"
+    assert "не более 10% [1]" in answer.decision_rationale
+    assert "более чем" not in answer.decision_rationale
+    assert "ограничения [2]" in answer.decision_rationale
+
+
+@pytest.mark.anyio
+async def test_empty_context_skips_generation():
+    graph = make([], "Произвольный ответ")
+    state = await graph.ainvoke({"turn": {"query": "Какова норма веса багажа?"}},
+                                {"configurable": {"thread_id": "empty-rag"}})
+    assert state["answer"]["decision_rationale"] == NO_ANSWER
+    assert not any(step["step"] == "answer" for step in state["answer"]["steps"])

@@ -1,0 +1,173 @@
+{
+  "calls": 320,
+  "usage": {
+    "input_tokens": 165514,
+    "output_tokens": 7205,
+    "total_tokens": 172719
+  },
+  "review_matches": true,
+  "groups": {
+    "near_miss": {
+      "grounded": {
+        "hybrid": {
+          "n": 12,
+          "abstained": 12,
+          "no_context": 0,
+          "model_abstained": 9,
+          "filter_blocked": 3
+        }
+      }
+    },
+    "negative": {
+      "grounded": {
+        "qdrant": {
+          "n": 12,
+          "abstained": 12,
+          "no_context": 0,
+          "model_abstained": 12,
+          "filter_blocked": 0
+        },
+        "bm25": {
+          "n": 12,
+          "abstained": 12,
+          "no_context": 6,
+          "model_abstained": 6,
+          "filter_blocked": 0
+        },
+        "bm25_e5": {
+          "n": 12,
+          "abstained": 12,
+          "no_context": 1,
+          "model_abstained": 11,
+          "filter_blocked": 0
+        },
+        "hybrid": {
+          "n": 12,
+          "abstained": 12,
+          "no_context": 0,
+          "model_abstained": 12,
+          "filter_blocked": 0
+        }
+      }
+    },
+    "challenge": {
+      "grounded": {
+        "qdrant": {
+          "n": 44,
+          "passed_filter": 38,
+          "retrieved_all": 32,
+          "cited_all": 29,
+          "review_pass": 28
+        },
+        "bm25": {
+          "n": 44,
+          "passed_filter": 37,
+          "retrieved_all": 33,
+          "cited_all": 28,
+          "review_pass": 27
+        },
+        "bm25_e5": {
+          "n": 44,
+          "passed_filter": 39,
+          "retrieved_all": 36,
+          "cited_all": 30,
+          "review_pass": 28
+        },
+        "hybrid": {
+          "n": 44,
+          "passed_filter": 38,
+          "retrieved_all": 39,
+          "cited_all": 33,
+          "review_pass": 32
+        }
+      }
+    },
+    "retrieval": {
+      "grounded": {
+        "qdrant": {
+          "n": 3,
+          "passed_filter": 3,
+          "retrieved_all": 3,
+          "cited_all": 1
+        },
+        "bm25": {
+          "n": 3,
+          "passed_filter": 3,
+          "retrieved_all": 3,
+          "cited_all": 1
+        },
+        "bm25_e5": {
+          "n": 3,
+          "passed_filter": 3,
+          "retrieved_all": 3,
+          "cited_all": 1
+        },
+        "hybrid": {
+          "n": 3,
+          "passed_filter": 3,
+          "retrieved_all": 3,
+          "cited_all": 1
+        }
+      }
+    },
+    "holdout": {
+      "numbered": {
+        "hybrid": {
+          "n": 24,
+          "passed_filter": 17,
+          "retrieved_all": 20,
+          "cited_all": 9,
+          "review_pass": 6
+        }
+      },
+      "bullets": {
+        "hybrid": {
+          "n": 24,
+          "passed_filter": 17,
+          "retrieved_all": 20,
+          "cited_all": 11,
+          "review_pass": 9
+        }
+      },
+      "grounded": {
+        "hybrid": {
+          "n": 24,
+          "passed_filter": 24,
+          "retrieved_all": 20,
+          "cited_all": 19,
+          "review_pass": 19,
+          "before_parser_fix": 18
+        }
+      }
+    },
+    "holdout_negative": {
+      "numbered": {
+        "hybrid": {
+          "n": 12,
+          "abstained": 12,
+          "no_context": 0,
+          "model_abstained": 12,
+          "filter_blocked": 0
+        }
+      },
+      "bullets": {
+        "hybrid": {
+          "n": 12,
+          "abstained": 12,
+          "no_context": 0,
+          "model_abstained": 12,
+          "filter_blocked": 0
+        }
+      },
+      "grounded": {
+        "hybrid": {
+          "n": 12,
+          "abstained": 12,
+          "no_context": 0,
+          "model_abstained": 12,
+          "filter_blocked": 0
+        }
+      }
+    }
+  }
+}

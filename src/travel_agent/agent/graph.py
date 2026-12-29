@@ -1,3 +1,4 @@
+import asyncio
 import json
 import inspect
 import logging
@@ -13,9 +14,13 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 
 from travel_agent.agent.destinations import destination_code
+from travel_agent.agent.compound import answer_question
+from travel_agent.agent.dialog import answer_dialog
+from travel_agent.agent.grounding import NO_ANSWER
 from travel_agent.agent.mcp_clients import ToolClients
 from travel_agent.agent.prompts import INFO_PROMPT, PARSE_PROMPT, ParsedIntent
 from travel_agent.agent.qdrant import format_context
+from travel_agent.agent.semantic import answer_with_support
 from travel_agent.agent.rules import (
     TOUR_PREMIUM_MAX,
     baggage_compromise,
@@ -104,6 +109,8 @@ class TurnWork(TypedDict, total=False):
     sources: list[dict]
     context: str
     draft: str
+    rag_answer: dict
+    rag_status: str
 
 
 class WorkflowState(AgentState, total=False):
@@ -284,7 +291,22 @@ def _package_price_policy(query: str, entries: list[dict]) -> str | None:
 
 
 
-def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=None):
+async def _search_rules(tools, query: str, trace: Trace) -> list[dict]:
+    try:
+        rows = await tools.qdrant_find(query)
+        entries = [e for e in rows if isinstance(e, dict) and e.get("source")
+                   and isinstance(e.get("text"), str) and e["text"].strip()]
+    except Exception as exc:
+        logger.warning("Rule search unavailable (%s)", type(exc).__name__)
+        trace.step("rule_search_failed", error=type(exc).__name__)
+        return []
+    mode = getattr(tools, "rag_mode", "qdrant")
+    trace.step("qdrant-find" if mode in ("qdrant", "hybrid") else "local-search",
+               mode=mode, returned=len(entries))
+    return entries
+
+
+def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=None, rag_dialog=True):
     parser = PydanticOutputParser(pydantic_object=ParsedIntent)
 
     def prepare_input(state: WorkflowState) -> dict:
@@ -438,11 +460,12 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
     async def retrieve_knowledge(state: WorkflowState) -> dict:
         trace = Trace(state.get("steps"))
         query = state["turn"]["query"]
-        entries = await tools.qdrant_find(query)
-        trace.step("qdrant-find", returned=len(entries))
+        if isinstance(getattr(tools, "rag_mode", None), str):
+            return {"work": {**state["work"], "rule_query": query}, "steps": trace.steps}
+        entries = await _search_rules(tools, query, trace)
         context = format_context(entries)
         if not context:
-            answer = AgentAnswer("info", decision_rationale="В базе правил не нашлось ответа.")
+            answer = AgentAnswer("info", decision_rationale=NO_ANSWER)
             return {"answer": answer.to_dict(), "steps": trace.steps}
         return {
             "steps": trace.steps,
@@ -453,6 +476,37 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
         trace = Trace(state["steps"])
         query = state["turn"]["query"]
         work = state["work"]
+        if isinstance(getattr(tools, "rag_mode", None), str):
+            spent = state.get("spent_tokens", 0)
+            async def generate(question, context, prompt=INFO_PROMPT):
+                nonlocal spent
+                if spent >= SESSION_TOKEN_LIMIT:
+                    trace.step("session_limit", spent_tokens=spent)
+                    return ""
+                started = time.perf_counter()
+                response = await model.ainvoke([
+                    ("system", prompt),
+                    ("human", json.dumps({"вопрос": question, "выдержки": context}, ensure_ascii=False)),
+                ])
+                usage = _tokens(response)
+                trace.step("answer", model_ms=round((time.perf_counter() - started) * 1000, 1), **usage)
+                spent += sum(usage.values())
+                return response.text or ""
+
+            async def search(question):
+                return await _search_rules(tools, question, trace)
+
+            index = tools.clause_index if isinstance(tools, ToolClients) else None
+            if index and rag_dialog:
+                answer, status = await answer_dialog(
+                    query, search, generate, lambda q: asyncio.to_thread(index.rank, q), index.entries)
+            elif index:
+                answer, status = await answer_with_support(
+                    query, search, generate, lambda q: asyncio.to_thread(index.rank, q))
+            else:
+                answer, status = await answer_question(query, search, generate)
+            return {"steps": trace.steps, "spent_tokens": spent,
+                    "work": {**work, "rag_answer": answer.to_dict(), "rag_status": status}}
         if text := _package_price_policy(query, work["sources"]):
             return {"steps": trace.step("package_policy"), "work": {**work, "draft": text}}
         payload = {"вопрос": query, "выдержки": work["context"]}
@@ -469,6 +523,9 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
 
     def verify_knowledge(state: WorkflowState) -> dict:
         trace = Trace(state["steps"])
+        if "rag_answer" in state["work"]:
+            return {"answer": state["work"]["rag_answer"],
+                    "steps": trace.step("grounding", status=state["work"]["rag_status"])}
         text = state["work"]["draft"]
         entries = state["work"]["sources"]
         invented = _ungrounded(text, entries)
@@ -570,9 +627,9 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
         work = state["work"]
         constraints = Constraints(**state["intent"]["constraints"])
         query = _rule_query(state["turn"]["query"], work["effective"], constraints)
-        entries = await tools.qdrant_find(query)
+        entries = await _search_rules(tools, query, trace)
         return {
-            "steps": trace.step("qdrant-find", returned=len(entries)),
+            "steps": trace.steps,
             "work": {**work, "rule_query": query, "sources": entries},
         }
 

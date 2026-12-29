@@ -224,6 +224,8 @@ EXTRACT_PROMPT = """Ты помощник-турагент. Из реплики 
 При замене отеля why_price и side_question оставляй null и извлекай новый бюджет, если он указан.
 Если реплика — вопрос о правилах, данных, услугах или посторонняя тема, а не изменение заявки,
 верни side_question текстом вопроса и остальные поля null, кроме исключений выше.
+Гипотетические вопросы о правилах, например «Можно ли предложить семье с ребёнком билет без багажа?»,
+это только side_question. Упомянутые в условии ребёнок, багаж и бюджет не меняют заявку пользователя.
 Вопросы «какие отели/рейсы есть в городе» — это side_question; город в таком вопросе верни
 ещё и в destination_code.
 Валюту не пересчитывай: бюджет в долларах/евро/иной валюте = budget_currency код валюты,
@@ -503,7 +505,7 @@ def _ground_fields(delta: TripRequestDelta, message: str, req: dict) -> None:
         )
         if re.search(feature_off, message):
             setattr(delta, field, False)
-        elif ("?" not in message or re.search(r"\b(?:подбер\w*|подбир\w*|найди|хочу|ищу)\b", message)) and re.search(
+        elif ("?" not in message or re.search(r"\b(?:подбер\w*|подбир\w*|подобра\w*|найди|хочу|ищу)\b", message)) and re.search(
             rf"\b(?:с|нуж\w*|обязател\w*)\s+{feature}|{feature}\s+(?:нуж\w*|обязател\w*)\b", message,
         ):
             setattr(delta, field, True)
