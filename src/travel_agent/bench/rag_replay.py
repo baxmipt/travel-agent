@@ -64,7 +64,8 @@ async def run():
         db = Path(directory) / "travelers.sqlite"
         build(db)
         async with ToolClients(db, rag_mode=DEFAULT_MODE) as tools:
-            graph = build_graph(model, tools, intent_model=model)
+            # The archive contains only exp2 completions. No calls for dialogue classification.
+            graph = build_graph(model, tools, intent_model=model, rag_dialog=False)
             rows = await evaluate(graph, tools, cases, contexts)
             if tools.rag_mode != DEFAULT_MODE:
                 raise RuntimeError("The configured ranker was unavailable")

@@ -25,7 +25,16 @@ def code():
         raise ValueError("The exp1 pipeline changed")
     base = ROOT / "src/travel_agent/agent"
     return digest([BASELINE, *((base / f).read_text(encoding="utf-8")
-                               for f in ("semantic.py", "graph.py", "mcp_clients.py"))])
+                               for f in ("semantic.py", "mcp_clients.py"))])
+
+
+def compatible(signature):
+    # Older archives also hashed graph.py. This comparison directly invokes
+    # exp1 and exp2, independently of the current application graph.
+    legacy = "80559637ce1f297430046d3d4d8ea8e3a801027cc3638a085a7b636909f71cc9"
+    original_pipeline = "9ed42dc18c4973f3db2bd8361b8726f7e8839c6786a25c7c1c9d60151ec6c148"
+    current = code()
+    return signature == current or (signature == legacy and current == original_pipeline)
 
 
 def dataset(pilot=False):
@@ -79,7 +88,7 @@ async def compare(complete, pilot=False):
     samples = dataset(pilot)
     table = read(paths(pilot)[0])
     entries = policy_entries(policy_chunks())
-    if (table["corpus"], table["samples"], table["code"]) != (digest(entries), digest(samples), code()):
+    if (table["corpus"], table["samples"]) != (digest(entries), digest(samples)) or not compatible(table["code"]):
         raise ValueError("Stale rankings")
     index = ClauseIndex(entries)
     docs = {e["document_id"]: e for e in entries}

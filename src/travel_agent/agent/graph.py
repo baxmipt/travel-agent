@@ -15,6 +15,7 @@ from langgraph.graph import END, START, StateGraph
 
 from travel_agent.agent.compound import answer_question
 from travel_agent.agent.destinations import destination_code
+from travel_agent.agent.dialog import answer_dialog
 from travel_agent.agent.mcp_clients import ToolClients
 from travel_agent.agent.semantic import answer_with_support
 from travel_agent.agent.prompts import INFO_PROMPT, PARSE_PROMPT, ParsedIntent
@@ -241,7 +242,7 @@ def _ground_refs(answer: AgentAnswer, entries: list[dict]) -> None:
     ]
 
 
-def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=None):
+def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=None, rag_dialog=True):
     parser = PydanticOutputParser(pydantic_object=ParsedIntent)
 
     async def parse(state: AgentState) -> dict:
@@ -387,11 +388,13 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
             if spent >= SESSION_TOKEN_LIMIT:
                 trace.step("session_limit", spent_tokens=spent)
                 return ""
+            model_started = time.perf_counter()
             response = await model.ainvoke([
                 ("system", prompt),
                 ("human", json.dumps({"вопрос": question, "выдержки": context}, ensure_ascii=False)),
             ])
-            trace.step("answer", **_tokens(response))
+            trace.step("answer", model_ms=round((time.perf_counter() - model_started) * 1000, 1),
+                       **_tokens(response))
             spent += sum(_tokens(response).values())
             return response.text or ""
 
@@ -400,7 +403,11 @@ def build_graph(model, tools: ToolClients, *, checkpointer=None, intent_model=No
         async def search(text):
             return await _search_rules(tools, text, trace)
 
-        if index:
+        if index and rag_dialog:
+            answer, status = await answer_dialog(
+                query, search, generate, lambda q: asyncio.to_thread(index.rank, q), index.entries,
+            )
+        elif index:
             answer, status = await answer_with_support(
                 query, search, generate, lambda q: asyncio.to_thread(index.rank, q),
             )
