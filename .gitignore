@@ -13,6 +13,7 @@ wheels/
 *.sqlite
 vendor/qdrant-mcp/
 .runtime/
+.files/
 .langgraph_api/
 .chainlit/
 chainlit.md
