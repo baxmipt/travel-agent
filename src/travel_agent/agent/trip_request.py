@@ -404,6 +404,8 @@ def _ground_fields(delta: TripRequestDelta, message: str, req: dict) -> None:
         delta.baggage_required = False
     elif re.search(r"\b(?:с багажом|багаж (?:нуж\w*|включить))\b", message):
         delta.baggage_required = True
+    elif re.search(r"\b(?:(?<!не )с ручной кладью|(?:только|достаточно|хватит) ручн(?:ая|ой) клад[ьи])\b", message):
+        delta.baggage_required = False
     if NO_CHILD.search(message):
         delta.with_child = False
     elif CHILD.search(message):

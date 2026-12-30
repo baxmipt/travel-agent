@@ -30,6 +30,7 @@ from travel_agent.agent.web_boundaries import (
 from travel_agent.agent.web_locale import CITY_EN, english_status, normalized_english, readable_reply, reply_language
 from travel_agent.agent.web_rag import WebRules
 from travel_agent.agent.web_cards import card_details, fingerprint, referenced_cards
+from travel_agent.agent.web_policy import _direct_speech
 
 CHAT_LOG = Path(__file__).resolve().parent.parent / ".runtime" / "ui-chat.jsonl"
 _web_rules = None
@@ -69,7 +70,9 @@ async def _send(text: str, elements=None) -> None:
     record_response(text)
     sources = cl.user_session.get("rule_elements") or []
     cl.user_session.set("rule_elements", None)
-    await cl.Message(content=text, elements=elements or sources).send()
+    actions = cl.user_session.get("reply_actions") or []
+    cl.user_session.set("reply_actions", None)
+    await cl.Message(content=text, elements=elements or sources, actions=actions).send()
 
 
 async def _reply(text: str, *, outcome: str | None = None, prefix: str = "") -> None:
@@ -167,7 +170,7 @@ async def _answer_side(question: str, req: dict) -> str:
         cl.user_session.set("rag_spent_tokens", spent)
         if status != "no_answer":
             cl.user_session.set("last_rule_verified", status == "verified")
-            text = answer.decision_rationale
+            text = "\n".join("• " + _direct_speech(line) for line in answer.decision_rationale.splitlines() if line.strip())
             for code, label in {"visa_check": "необходимость проверки визы", "escalation": "ручная проверка",
                                 "info": "справочный ответ", "recommendation": "подбор варианта",
                                 "clarification": "уточнение", "rejection": "отказ"}.items():
@@ -177,9 +180,10 @@ async def _answer_side(question: str, req: dict) -> str:
             for i, ref in enumerate(answer.rule_refs, 1):
                 path = (root / ref.source).resolve()
                 if path.parent == (root / "data/documents").resolve() and path.is_file():
-                    elements.append(cl.Text(name=f"source_{i}.md", content=path.read_text(encoding="utf-8"), display="side"))
+                    name = f"source_{i}.md" if cl.user_session.get("reply_language") == "en" else ref.section
+                    elements.append(cl.Text(name=name, content=path.read_text(encoding="utf-8"), display="side"))
             cl.user_session.set("rule_elements", elements)
-            refs = "\n".join(f"[{i}] source_{i}.md · {ref.section}"
+            refs = "\n".join(f"[{i}] " + (f"source_{i}.md · {ref.section}" if cl.user_session.get("reply_language") == "en" else ref.section)
                              for i, ref in enumerate(answer.rule_refs, 1))
             return text + ("\n\nИсточники:\n" + refs if refs else "")
     except Exception as exc:
@@ -276,6 +280,9 @@ async def _card_turn(text, req, options):
         elements = [cl.Text(name=p.stem, content=p.read_text(encoding="utf-8"), display="side") for p in paths]
         await _send("Документы: " + ", ".join(e.name for e in elements), elements)
         return "handled"
+    if query == "/status":
+        await _reply(_summary(req) if req else "Параметры поездки ещё не заданы.")
+        return "handled"
     if query in {"/options", "/continue", "вернись к подбору", "вернуться к подбору", "покажи варианты"}:
         body = (_english_plan(req, options) if language == "en" else _format_options(options, [], req)) if options else "Подборки пока нет. Сначала подберём поездку."
         await _reply(body)
@@ -293,12 +300,18 @@ async def _card_turn(text, req, options):
             numbers = [selected[1]]
         if numbers:
             answer += "\n\n" + card_details(options, numbers, _package_comparison, language)
-        if (cl.user_session.get("last_rule_verified") and options
+        if (cl.user_session.get("last_rule_verified")
                 and not cl.user_session.get("pending") and not req.get("amenities", {}).get("free_cancellation_required")
                 and all(o.total <= req.get("budget_rub", 0) for o in options)):
             cl.user_session.set("cancel_filter", stamp)
             answer += ("\n\nKeep only hotels with free cancellation? Answer yes or no." if language == "en" else
-                       "\n\nОставить в подборке только отели с бесплатной отменой? Ответьте «да» или «нет».")
+                       "\n\nОставить в подборке только отели с бесплатной отменой? Ответьте «да» или «нет»." if options else
+                       "\n\nПодборки пока нет. Начать подбор только отелей с бесплатной отменой?")
+            cl.user_session.set("reply_actions", [
+                cl.Action(name="policy_choice", payload={"stamp":stamp,"reply":reply}, label=label)
+                for reply,label in (("Да","Free hotel cancellation" if language=="en" else "С бесплатной отменой отеля"),
+                                    ("Нет","Leave unchanged" if language=="en" else "Оставить как есть"),
+                                    ("/status","My request" if language=="en" else "Моя заявка"))])
         await _reply(answer)
         return "handled"
     if numbers:
@@ -1379,3 +1392,17 @@ async def finish_session():
     end_session(cl.user_session.get("id"))
     if _web_rules is not None:
         await _web_rules.close()
+
+
+@cl.action_callback("policy_choice")
+async def policy_choice(action: cl.Action):
+    req = cl.user_session.get("req") or {}
+    options = cl.user_session.get("last_options") or []
+    stamp = action.payload.get("stamp")
+    if stamp != cl.user_session.get("cancel_filter") or stamp != fingerprint(req, options):
+        await _reply("Это предложение уже неактуально. Условия заявки не менял.")
+        return
+    message = cl.Message(content=action.payload["reply"], type="user_message")
+    await message.send()
+    from chainlit.config import config
+    await config.code.on_message(message)

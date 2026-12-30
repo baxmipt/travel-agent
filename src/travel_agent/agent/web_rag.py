@@ -10,6 +10,7 @@ from travel_agent.agent.semantic import SELECT, answer_part, answer_with_support
 from travel_agent.agent.compound import parts
 from travel_agent.rag.clauses import ClauseIndex
 from travel_agent.rag.search import PolicySearch
+from travel_agent.agent.web_policy import _web_overview
 
 
 class WebRules:
@@ -46,6 +47,13 @@ class WebRules:
 
     async def answer(self, question, model, spent_tokens=0):
         async with self._lock:
+            overview = _web_overview(question, self.search.entries)
+            if overview:
+                with observe("rules.overview", "RETRIEVER", {"query": question},
+                             {"retrieval.strategy": "complete_source_section"}) as span:
+                    if span:
+                        span.set_outputs({"answer": overview.to_dict(), "status": "verified"})
+                return overview, "verified", spent_tokens
             client = await self._client()
 
             async def search(query):

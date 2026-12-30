@@ -20,6 +20,14 @@ def test_displayed_card_references_and_cancellation_do_not_change_selection():
     request = {}
     apply_delta(request, TripRequestDelta(), text='on 2027-01-18 for 7 nights')
     assert request['nights'] == 7 and request['end_date'] == '2027-01-25'
+    for text in ['Из Москвы в Казань на 4 ночи вдвоём, только туда, с ручной кладью. Бюджет 35 тысяч рублей.',
+                 'Только ручной клади достаточно', 'Хватит ручной клади']:
+        request = {}
+        apply_delta(request, TripRequestDelta(baggage_required=True), text=text)
+        assert request['baggage_required'] is False
+    request = {}
+    apply_delta(request, TripRequestDelta(), text='С багажом и с ручной кладью')
+    assert request['baggage_required'] is True
     option = SimpleNamespace(label="Экономный", total=33000, flight_total=12200, hotel_total=20800,
         tour_id=None, flight={"flight_id":"F", "airline":"Pobeda", "departure_time":"21:30",
                              "arrival_time":"23:10", "baggage_included":False},
@@ -51,10 +59,10 @@ def test_recovery_requires_cited_source_and_independent_positive_verdict(monkeyp
         def response(text):
             return SimpleNamespace(content=text, usage_metadata={'input_tokens':30,'output_tokens':2})
         model = SimpleNamespace(ainvoke=AsyncMock(side_effect=[response('[A]'),response('RULE')]))
-        answer,status,spent = await rules.answer('Какие ограничения на отмену брони?', model)
+        answer,status,spent = await rules.answer('Можно ли бесплатно отменить бронирование?', model)
         assert status == 'verified' and answer.rule_refs and 'Бесплатная отмена' in answer.decision_rationale
         assert spent == 64
         denied = SimpleNamespace(ainvoke=AsyncMock(side_effect=[response('[A]'),response('GAP')]))
-        _,status,_ = await rules.answer('Какие ограничения на отмену брони?', denied)
+        _,status,_ = await rules.answer('Можно ли бесплатно отменить бронирование?', denied)
         assert status == 'no_answer' and denied.ainvoke.await_count == 2
     asyncio.run(run())
