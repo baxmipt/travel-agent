@@ -6,7 +6,8 @@ from mcp import Client
 from travel_agent.agent.graph import SESSION_TOKEN_LIMIT, _tokens
 from travel_agent.agent.mcp_clients import knowledge_base_parameters, qdrant_find
 from travel_agent.agent.observability import invoke_llm, observe
-from travel_agent.agent.semantic import SELECT, answer_with_support
+from travel_agent.agent.semantic import SELECT, answer_part, answer_with_support
+from travel_agent.agent.compound import parts
 from travel_agent.rag.clauses import ClauseIndex
 from travel_agent.rag.search import PolicySearch
 
@@ -78,6 +79,21 @@ class WebRules:
             with observe("rules.exp2", "CHAIN", {"query": question},
                          {"rag.answer_mode": "exp2"}) as span:
                 answer, status = await answer_with_support(question, search, generate, rank)
+                if status == "no_answer" and len(parts(question)) == 1:
+                    entries = await rank(question)
+                    sources = {e['chunk_id']: e for e in self.search.entries}
+                    async def no_extra(query):
+                        return []
+                    for entry in entries[:3]:
+                        source = sources[entry['chunk_id']]
+                        with observe("rules.recover", "CHAIN", {"query": question, "entry": source},
+                                     {"rag.recovery": "isolated_source"}) as recovery:
+                            candidate, checked = await answer_part(question, [source], no_extra, generate, focused=True)
+                            if recovery:
+                                recovery.set_outputs({"status": checked, "answer": candidate.to_dict()})
+                        if checked == "verified":
+                            answer, status = candidate, checked
+                            break
                 if span:
                     span.set_outputs({"answer": answer.to_dict(), "status": status,
                                       "spent_tokens": spent_tokens})

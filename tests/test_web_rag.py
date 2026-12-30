@@ -51,7 +51,7 @@ def test_mcp_scope_is_owned_by_one_task_and_close_drains_request(monkeypatch):
         async def exp2(*args):
             entered.set()
             await released.wait()
-            return AgentAnswer("info"), "no_answer"
+            return AgentAnswer("info"), "verified"
 
         monkeypatch.setattr(web_rag, "Client", FakeClient)
         monkeypatch.setattr(web_rag, "knowledge_base_parameters", lambda _: None)

@@ -1,0 +1,28 @@
+{
+  "port": 51339,
+  "sessions": 45,
+  "turns": 161,
+  "repository_tests": 245,
+  "errors": 0,
+  "source_sha256": "dca4a8aa6b21a46296ff1f2f230580ef550920e6c17f568e58611afec14a8197",
+  "presentation": "passed with explicit date and round-trip consent; one-way not invented",
+  "source_panels": "5 documents and cited source return HTTP 200",
+  "filter": "non-refundable HT-722 removed only after approval",
+  "recovery_traces": [
+    "tr-d864eabdeaa4782617eaf5d3007dc13b"
+  ],
+  "date": "2026-12-30",
+  "scope": "Интеграция карточек и отмены в веб-чате; 9 новых и 36 прежних живых диалогов",
+  "core_unchanged": [
+    "src/travel_agent/agent/graph.py",
+    "src/travel_agent/agent/rules.py",
+    "src/travel_agent/agent/options.py",
+    "src/travel_agent/db/tools.py"
+  ],
+  "input_fixes": [
+    "Калининграде распознаётся как Калининград",
+    "Одна дата заезда не заменяет дату выезда",
+    "Явные 7 nights сохраняют длительность"
+  ],
+  "presentation_note": "Исходный запрос из презентации проверен дословно. Для продолжения пользователь явно указал дату 2027-01-18 и согласился на туда-обратно: отдельный one-way тариф в каталоге не подтверждён."
+}

@@ -19,6 +19,7 @@ DESTINATIONS = {
     "BCN": "Барселона", "HKT": "Пхукет",
 }
 DESTINATION_ALIASES = {"Казань": r"Казан[ьи]", "Анталья": r"Анталь[яюеи]", "Барселона": r"Барселон[аеуы]",
+                       "Калининград": r"Калининград(?:а|е|у|ом)?",
                        "Горный Алтай": r"Горн(?:ый|ом|ого) Алта[йея]"}
 ORIGINS = {"Moscow": "Москва", "St Petersburg": "Санкт-Петербург"}
 ORIGINS_GEN = {"Moscow": "Москвы", "St Petersburg": "Санкт-Петербурга"}
@@ -449,6 +450,7 @@ def _ground_fields(delta: TripRequestDelta, message: str, req: dict) -> None:
     elif len(dates) == 1 and (re.search(rf"\b(?:с|on|заезд(?:а| на)?)\s+{re.escape(dates[0])}\b", message)
                              or message.strip(" .!?") == dates[0]):
         delta.start_date = dates[0]
+        delta.end_date = None
     elif req.get("start_date") and not dates and not DATE_MENTION.search(message):
         delta.start_date = delta.end_date = None
     if not dates and re.search(r"\b(?:заезд\s+)?завтра\b", message) and "выезд завтра" not in message:
@@ -457,7 +459,7 @@ def _ground_fields(delta: TripRequestDelta, message: str, req: dict) -> None:
         delta.start_date = date.today().isoformat()
     elif not dates and re.search(r"\bпослезавтра\b", message) and "выезд послезавтра" not in message:
         delta.start_date = (date.today() + timedelta(days=2)).isoformat()
-    duration = NIGHTS.search(message)
+    duration = NIGHTS.search(message) or re.search(r"\b(\d+)\s+nights?\b", message)
     if not duration:
         duration = re.search(r"\b(?:сократ\w*|уменьш\w*)\s+(?:поездк\w*|срок)\s+до\s+"
                              r"(\d+|одной|две|три|пять|шесть|семь)\s+(?:ноч\w*|суток|дня|дней)\b", message)
