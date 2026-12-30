@@ -29,6 +29,7 @@ from travel_agent.agent.web_boundaries import (
 )
 from travel_agent.agent.web_locale import CITY_EN, english_status, normalized_english, readable_reply, reply_language
 from travel_agent.agent.web_rag import WebRules
+from travel_agent.agent.web_cards import card_details, fingerprint, referenced_cards
 
 CHAT_LOG = Path(__file__).resolve().parent.parent / ".runtime" / "ui-chat.jsonl"
 _web_rules = None
@@ -64,9 +65,11 @@ async def _english_reply(text: str) -> str:
     return localized or text
 
 
-async def _send(text: str) -> None:
+async def _send(text: str, elements=None) -> None:
     record_response(text)
-    await cl.Message(content=text).send()
+    sources = cl.user_session.get("rule_elements") or []
+    cl.user_session.set("rule_elements", None)
+    await cl.Message(content=text, elements=elements or sources).send()
 
 
 async def _reply(text: str, *, outcome: str | None = None, prefix: str = "") -> None:
@@ -137,6 +140,7 @@ def _package_policy(text: str) -> str | None:
 
 async def _answer_side(question: str, req: dict) -> str:
     global _web_rules
+    cl.user_session.set("last_rule_verified", False)
     plain = cl.user_session.get("plain")
     if plain is None:
         return "🙏 Не могу ответить без подключения к модели."
@@ -162,12 +166,20 @@ async def _answer_side(question: str, req: dict) -> str:
         )
         cl.user_session.set("rag_spent_tokens", spent)
         if status != "no_answer":
+            cl.user_session.set("last_rule_verified", status == "verified")
             text = answer.decision_rationale
             for code, label in {"visa_check": "необходимость проверки визы", "escalation": "ручная проверка",
                                 "info": "справочный ответ", "recommendation": "подбор варианта",
                                 "clarification": "уточнение", "rejection": "отказ"}.items():
                 text = text.replace(f"`{code}`", label)
-            refs = "\n".join(f"[{i}] {ref.source} · {ref.section}"
+            elements = []
+            root = Path(__file__).resolve().parents[1]
+            for i, ref in enumerate(answer.rule_refs, 1):
+                path = (root / ref.source).resolve()
+                if path.parent == (root / "data/documents").resolve() and path.is_file():
+                    elements.append(cl.Text(name=f"source_{i}.md", content=path.read_text(encoding="utf-8"), display="side"))
+            cl.user_session.set("rule_elements", elements)
+            refs = "\n".join(f"[{i}] source_{i}.md · {ref.section}"
                              for i, ref in enumerate(answer.rule_refs, 1))
             return text + ("\n\nИсточники:\n" + refs if refs else "")
     except Exception as exc:
@@ -237,6 +249,68 @@ async def _answer_side(question: str, req: dict) -> str:
             if cl.user_session.get("reply_language") == "en" else
             "У меня нет подтверждённых данных по этому вопросу. Что именно нужно уточнить по каталогу?")
 from travel_agent.db.tools import flight_origins, search_free_request
+
+
+async def _card_turn(text, req, options):
+    language = cl.user_session.get("reply_language") or "ru"
+    query = text.casefold().strip().rstrip(".!?")
+    stamp = fingerprint(req, options)
+    proposal = cl.user_session.get("cancel_filter")
+    yes = query in {"да", "давай", "согласен", "yes", "apply", "/apply"}
+    no = query in {"нет", "оставь как есть", "no"}
+    if proposal and re.match(r"(?:да|yes)\b", query) and re.search(r"\b(?:если|if|provided)\b", query):
+        await _reply("Сохраню текущий потолок бюджета. Сам фильтр бесплатный, но подходящий отель может стоить дороже "
+                     "нынешнего. Применить фильтр в пределах текущего бюджета? Ответьте «да» или «нет».")
+        return "handled"
+    if proposal and (yes or no):
+        cl.user_session.set("cancel_filter", None)
+        if proposal != stamp:
+            await _reply("Подборка уже изменилась. Фильтр не применял; уточните актуальные условия.")
+            return "handled"
+        if no:
+            await _reply("Оставил заявку и подборку без изменений.")
+            return "handled"
+        return "apply"
+    if query == "/rules":
+        paths = sorted((Path(__file__).resolve().parents[1] / "data/documents").glob("*.md"))
+        elements = [cl.Text(name=p.stem, content=p.read_text(encoding="utf-8"), display="side") for p in paths]
+        await _send("Документы: " + ", ".join(e.name for e in elements), elements)
+        return "handled"
+    if query in {"/options", "/continue", "вернись к подбору", "вернуться к подбору", "покажи варианты"}:
+        body = (_english_plan(req, options) if language == "en" else _format_options(options, [], req)) if options else "Подборки пока нет. Сначала подберём поездку."
+        await _reply(body)
+        return "handled"
+    numbers = referenced_cards(text, shown=bool(options))
+    cancellation = bool(re.search(r"отмен\w*|возврат\w*|cancell\w*|refund\w*", query))
+    information = bool(re.search(r"\?|\b(?:каки\w*|условия|ограничения|можно|как|what|can|when)\b", text, re.I))
+    edits = bool(re.search(r"\b(?:оставь|подбери|измени\w*|убери|добав\w*|только возврат\w*|filter)\b", query))
+    if cancellation and information and not edits:
+        answer = await _answer_side(text.removeprefix("/rules "), req)
+        if language == "en":
+            answer = await _english_reply(answer)
+        selected = cl.user_session.get("selected_card")
+        if not numbers and selected and selected[0] == stamp:
+            numbers = [selected[1]]
+        if numbers:
+            answer += "\n\n" + card_details(options, numbers, _package_comparison, language)
+        if (cl.user_session.get("last_rule_verified") and options
+                and not cl.user_session.get("pending") and not req.get("amenities", {}).get("free_cancellation_required")
+                and all(o.total <= req.get("budget_rub", 0) for o in options)):
+            cl.user_session.set("cancel_filter", stamp)
+            answer += ("\n\nKeep only hotels with free cancellation? Answer yes or no." if language == "en" else
+                       "\n\nОставить в подборке только отели с бесплатной отменой? Ответьте «да» или «нет».")
+        await _reply(answer)
+        return "handled"
+    if numbers:
+        if len(numbers) == 1 and 1 <= numbers[0] <= len(options):
+            cl.user_session.set("selected_card", (stamp, numbers[0]))
+        await _reply(card_details(options, numbers, _package_comparison, language))
+        return "handled"
+    if query.startswith("/rules "):
+        await _reply(await _answer_side(text[7:], req))
+        return "handled"
+    cl.user_session.set("cancel_filter", None)
+    return None
 
 
 def _make_extractor():
@@ -681,8 +755,12 @@ async def on_message(message: cl.Message):
                      "попросите родителя или опекуна уточнить у авиакомпании правила сопровождения и документы. "
                      "До проверки я не могу подтвердить, что взрослый не нужен.")
         return
+    card_action = await _card_turn(text, req, last_options)
+    if card_action == "handled":
+        return
+    accepted_cancellation = card_action == "apply"
     pending = cl.user_session.get("pending")
-    if not prev_question and not pending and last_options and re.fullmatch(r"\s*(?:да|yes)[.!?\s]*", query):
+    if not accepted_cancellation and not prev_question and not pending and last_options and re.fullmatch(r"\s*(?:да|yes)[.!?\s]*", query):
         await _reply("Уточните, что именно подтвердить или изменить. Сейчас показаны варианты в пределах бюджета.")
         return
     route_choices = pending[1] if pending and pending[0] == "switch_origin" else ()
@@ -826,7 +904,10 @@ async def on_message(message: cl.Message):
     trip_inputs = cl.user_session.get("trip_inputs") or []
     async with cl.Step(name="Понимаю запрос") as step:
         try:
-            if confirmed_origin:
+            if accepted_cancellation:
+                delta = TripRequestDelta(free_cancellation=True)
+                apply_delta(draft, delta)
+            elif confirmed_origin:
                 delta = TripRequestDelta(origin_city=confirmed_origin)
                 apply_delta(draft, delta)
             elif accept_budget_edit:
