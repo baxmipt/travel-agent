@@ -495,6 +495,10 @@ def _ground_fields(delta: TripRequestDelta, message: str, req: dict) -> None:
             delta.origin_city = ORIGIN_ALIASES.get(origin[1], origin[1].capitalize())
             break
     _ground_budget(delta, message)
+    relative = re.search(r"\b(?:бюджет\w*\s+)?(?P<verb>сократ\w*|уменьш\w*|сниз\w*|увелич\w*|повыс\w*|подним\w*)\s+(?:бюджет\w*\s+)?на\s+", message)
+    if relative and req.get('budget_rub') and (amount := MONEY.match(message, relative.end())) and not delta.budget_currency in {'USD','EUR','GBP'}:
+        delta.budget_rub = req['budget_rub'] + (-1 if re.match(r'сократ|уменьш|сниз',relative['verb']) else 1) * money_amount(amount)
+        delta.budget_per_person = False
     if not any(m["currency"] or m["scale"] or m["prefix_scale"]
                for m in _money_outside_dates(message)) and not re.search(
         r"\b(?:бюджет|лимит|рубл\w*|тысяч\w*|миллион\w*)\b", message,

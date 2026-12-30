@@ -227,7 +227,8 @@ def record_error(stage: str, error, *, handled=True):
 def snapshot(session) -> dict:
     keys = ("req", "last_options", "last_question", "last_field", "pending", "crisis", "reply_language",
             "trip_inputs", "last_change", "comparison", "hotel_change_explanation", "solo_minor",
-            "paused_dialog", "paused_trip_text", "selected_card", "cancel_filter", "last_rule_verified")
+            "paused_dialog", "paused_trip_text", "selected_card", "cancel_filter", "last_rule_verified",
+            "rule_offer", "request_history", "debug")
     return {"schema_version": 1, **{key: clean(session.get(key)) for key in keys}}
 
 

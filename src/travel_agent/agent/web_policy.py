@@ -126,3 +126,22 @@ def _direct_speech(line: str) -> str:
     return re.sub(r"\b([Яя]) не должен обещать\b", r"\1 не могу обещать", line)
 
 
+def source_section(content, section):
+    lines = content.splitlines()
+    start = next((i for i,line in enumerate(lines) if line.strip() == '## ' + section), None)
+    if start is None:
+        return content
+    end = next((i for i in range(start+1,len(lines)) if lines[i].startswith('## ')),len(lines))
+    return '\n'.join([lines[0], '', *lines[start:end]])
+
+
+def followup_context(answer, entries):
+    refs = {(r.source,r.section) for r in answer.rule_refs}
+    selected = [e for e in entries if (e['source'],e['section']) in refs]
+    if len(selected) != 1:
+        return answer
+    _,blocks = policy_context(selected)
+    lines = list(_rules(blocks).values())
+    return _render(lines) if 2 <= len(lines) <= 6 else answer
+
+

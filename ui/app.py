@@ -13,9 +13,11 @@ import json
 import os
 import re
 from copy import deepcopy
+from contextlib import nullcontext
 from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
+from types import SimpleNamespace
 
 import chainlit as cl
 from travel_agent.agent.observability import (
@@ -31,9 +33,20 @@ from travel_agent.agent.web_locale import CITY_EN, english_status, normalized_en
 from travel_agent.agent.web_rag import WebRules
 from travel_agent.agent.web_cards import card_details, fingerprint, referenced_cards
 from travel_agent.agent.web_policy import _direct_speech
+from travel_agent.agent.web_dialog import HELP, budget_reply, buttons, english_overview, english_summary, navigation, policy_offer
 
 CHAT_LOG = Path(__file__).resolve().parent.parent / ".runtime" / "ui-chat.jsonl"
 _web_rules = None
+
+
+def _action_stamp():
+    return json.dumps([fingerprint(cl.user_session.get("req") or {}, cl.user_session.get("last_options") or []),
+                       cl.user_session.get("pending"), cl.user_session.get("last_field"),
+                       cl.user_session.get("rule_offer")], ensure_ascii=False, sort_keys=True)
+
+
+def _step(name):
+    return cl.Step(name=name) if cl.user_session.get("debug") else nullcontext(SimpleNamespace())
 
 
 def _chat_log(event: str, **fields) -> None:
@@ -67,11 +80,43 @@ async def _english_reply(text: str) -> str:
 
 
 async def _send(text: str, elements=None) -> None:
+    extra_question = cl.user_session.get('turn_rule_question')
+    cl.user_session.set('turn_rule_question',None)
+    if extra_question:
+        text += '\n\n' + await _answer_side(extra_question,cl.user_session.get('req') or {})
+    notice = cl.user_session.get("turn_notice")
+    cl.user_session.set("turn_notice", None)
+    if notice:
+        if cl.user_session.get('reply_language') == 'en':
+            notice = await _english_reply(notice)
+        text = notice + "\n\n" + text
+    req = cl.user_session.get("req") or {}
+    previous = cl.user_session.get("turn_req_before")
+    if previous is not None and previous != req:
+        history = cl.user_session.get("request_history") or []
+        cl.user_session.set("request_history", [*history[-7:], deepcopy(previous)])
+        cl.user_session.set("turn_req_before", deepcopy(req))
     record_response(text)
     sources = cl.user_session.get("rule_elements") or []
     cl.user_session.set("rule_elements", None)
-    actions = cl.user_session.get("reply_actions") or []
-    cl.user_session.set("reply_actions", None)
+    offer = cl.user_session.get("rule_offer")
+    if offer and offer['stamp'] != fingerprint(req, cl.user_session.get("last_options") or []):
+        cl.user_session.set("rule_offer", None)
+        cl.user_session.set("cancel_filter", None)
+        offer = None
+    choices = [] if cl.user_session.get("crisis") else buttons(req, cl.user_session.get("last_options") or [],
+        cl.user_session.get("pending"), cl.user_session.get("last_field"), offer)
+    if cl.user_session.get('reply_language') == 'en':
+        labels = {'Продолжить подбор':'Continue planning','Моя заявка':'My request','Правила':'Rules','Помощь':'Help',
+                  'С багажом':'Checked baggage','Ручная кладь':'Carry-on only','С ребёнком':'With a child','Без детей':'No children',
+                  'Туда и обратно':'Round trip','В одну сторону':'One way','Только отель':'Hotel only','Оставить бюджет':'Keep current budget',
+                  'Оставить фильтр как есть':'Keep current filters','С бесплатной отменой отеля':'Free hotel cancellation',
+                  'С завтраком':'Breakfast','Без пересадок':'Direct flights','Семейный номер':'Family room','У пляжа':'Near the beach'}
+        choices = [(labels.get(label,re.sub(r'^Вариант ', 'Option ',re.sub(r'^Установить (\d+) ₽$',r'Set budget to \1 RUB',label))),reply) for label,reply in choices]
+    stamp = _action_stamp()
+    cl.user_session.set("action_replies", [reply for _,reply in choices])
+    actions = [cl.Action(name="dialog_action", payload={"stamp":stamp,"reply":reply}, label=label)
+               for label,reply in choices]
     await cl.Message(content=text, elements=elements or sources, actions=actions).send()
 
 
@@ -144,14 +189,25 @@ def _package_policy(text: str) -> str | None:
 async def _answer_side(question: str, req: dict) -> str:
     global _web_rules
     cl.user_session.set("last_rule_verified", False)
+    cl.user_session.set("rule_offer", None)
+    cl.user_session.set("cancel_filter", None)
     plain = cl.user_session.get("plain")
     if plain is None:
         return "🙏 Не могу ответить без подключения к модели."
     try:
         if _web_rules is None:
             _web_rules = WebRules()
-        rule_question = question
-        if cl.user_session.get("reply_language") == "en":
+        rule_question = english_overview(question) or question
+        previous = cl.user_session.get('rule_topic')
+        followup = bool(previous and re.match(r'\s*(?:(?:а|и) )?(?:если\b|без него|для них|в таком случае|what if|and if)',question,re.I))
+        if followup:
+            contextual = await invoke_llm(plain,[('system','Восстанови самостоятельный вопрос о правилах поездки из двух реплик. Сохрани тему, все условия, отрицания и числа последней реплики. Не отвечай, не добавляй факты. Только полный вопрос.'),
+                ('human',f'Предыдущий вопрос: {previous}\nНовая реплика: {question}')],purpose='rules.context')
+            expanded = readable_reply(contextual.content)
+            if expanded and all(n in re.findall(r'\d+',expanded) for n in re.findall(r'\d+',question)):
+                rule_question = expanded
+        cl.user_session.set('rule_topic',rule_question[:500])
+        if cl.user_session.get("reply_language") == "en" and not english_overview(question):
             translated = await invoke_llm(plain, [
                 ("system", "Переведи вопрос на русский для поиска по правилам поездок. Сформулируй прямой вопрос "
                            "о действии или условии, убрав вводные обороты вроде «что говорит ваше правило». "
@@ -159,7 +215,7 @@ async def _answer_side(question: str, req: dict) -> str:
                            "багаж, длинная пересадка, бесплатная отмена. Визовая неопределённость означает визовый риск. "
                            "Сохрани предмет, условия, отрицания и числа. Не добавляй факты. "
                            "Верни только вопрос. Не отвечай на него."),
-                ("human", question),
+                ("human", rule_question),
             ], purpose="rules.query.translate")
             rule_question = readable_reply(translated.content)
             if not rule_question or re.findall(r"\d+", question) != re.findall(r"\d+", rule_question):
@@ -169,6 +225,9 @@ async def _answer_side(question: str, req: dict) -> str:
         )
         cl.user_session.set("rag_spent_tokens", spent)
         if status != "no_answer":
+            if followup and status == 'verified' and not re.search(r'\d',question):
+                from travel_agent.agent.web_policy import followup_context
+                answer = followup_context(answer,_web_rules.search.entries)
             cl.user_session.set("last_rule_verified", status == "verified")
             text = "\n".join("• " + _direct_speech(line) for line in answer.decision_rationale.splitlines() if line.strip())
             for code, label in {"visa_check": "необходимость проверки визы", "escalation": "ручная проверка",
@@ -181,11 +240,20 @@ async def _answer_side(question: str, req: dict) -> str:
                 path = (root / ref.source).resolve()
                 if path.parent == (root / "data/documents").resolve() and path.is_file():
                     name = f"source_{i}.md" if cl.user_session.get("reply_language") == "en" else ref.section
-                    elements.append(cl.Text(name=name, content=path.read_text(encoding="utf-8"), display="side"))
+                    from travel_agent.agent.web_policy import source_section
+                    elements.append(cl.Text(name=name, content=source_section(path.read_text(encoding="utf-8"), ref.section), display="side"))
             cl.user_session.set("rule_elements", elements)
             refs = "\n".join(f"[{i}] " + (f"source_{i}.md · {ref.section}" if cl.user_session.get("reply_language") == "en" else ref.section)
                              for i, ref in enumerate(answer.rule_refs, 1))
-            return text + ("\n\nИсточники:\n" + refs if refs else "")
+            text += "\n\nИсточники:\n" + refs if refs else ""
+            offer = policy_offer(rule_question, answer, req) if status == "verified" else None
+            if offer:
+                offer['stamp'] = fingerprint(req, cl.user_session.get("last_options") or [])
+                cl.user_session.set("rule_offer", offer)
+                if 'free_cancellation' in offer['delta']:
+                    cl.user_session.set("cancel_filter", offer['stamp'])
+                text += f"\n\nОставить для подбора только {offer['description']}? Подтвердите кнопкой или ответом «да»."
+            return text
     except Exception as exc:
         _chat_log("rag_answer_error", error=type(exc).__name__)
         return "Сейчас не удалось проверить правила по документам. Попробуйте задать вопрос ещё раз."
@@ -259,38 +327,71 @@ async def _card_turn(text, req, options):
     language = cl.user_session.get("reply_language") or "ru"
     query = text.casefold().strip().rstrip(".!?")
     stamp = fingerprint(req, options)
-    proposal = cl.user_session.get("cancel_filter")
+    offer = cl.user_session.get("rule_offer")
+    proposal = offer.get('stamp') if offer else None
     yes = query in {"да", "давай", "согласен", "yes", "apply", "/apply"}
     no = query in {"нет", "оставь как есть", "no"}
     if proposal and re.match(r"(?:да|yes)\b", query) and re.search(r"\b(?:если|if|provided)\b", query):
         await _reply("Сохраню текущий потолок бюджета. Сам фильтр бесплатный, но подходящий отель может стоить дороже "
                      "нынешнего. Применить фильтр в пределах текущего бюджета? Ответьте «да» или «нет».")
         return "handled"
-    if proposal and (yes or no):
+    if proposal and (query in {'/apply','/decline-filter'} or (yes or no) and not cl.user_session.get('pending')):
         cl.user_session.set("cancel_filter", None)
+        cl.user_session.set("rule_offer", None)
         if proposal != stamp:
             await _reply("Подборка уже изменилась. Фильтр не применял; уточните актуальные условия.")
             return "handled"
-        if no:
+        if no or query == '/decline-filter':
             await _reply("Оставил заявку и подборку без изменений.")
             return "handled"
-        return "apply"
+        return offer['delta']
+    command = navigation(text)
+    if command == '/help' or query.startswith('/debug'):
+        if query.startswith('/debug'):
+            cl.user_session.set('debug', True if query == '/debug on' else False if query == '/debug off' else not cl.user_session.get('debug'))
+        await _reply(HELP)
+        return 'handled'
+    if command in {'/reset','/undo'}:
+        history = cl.user_session.get('request_history') or []
+        if command == '/undo' and not history:
+            await _reply('В этом чате пока нет изменений для отмены.')
+            return 'handled'
+        restored = history.pop() if command == '/undo' else {}
+        cl.user_session.set('req', restored)
+        cl.user_session.set('turn_req_before', deepcopy(restored))
+        cl.user_session.set('request_history', history if command == '/undo' else [])
+        for key in ('last_options','last_question','last_field','pending','selected_card','rule_offer','cancel_filter',
+                    'comparison','trip_inputs','last_change','hotel_change_explanation','rule_topic','solo_minor'):
+            cl.user_session.set(key, None)
+        await _reply(('Вернул предыдущие параметры. ' if command == '/undo' else 'Начинаем новую заявку. ') +
+                     (_summary(restored) + '\n\n' if restored else '') + (_next_question(restored) or ('Для пересчёта нажмите «Продолжить подбор».',()))[0])
+        return 'handled'
     if query == "/rules":
         paths = sorted((Path(__file__).resolve().parents[1] / "data/documents").glob("*.md"))
         elements = [cl.Text(name=p.stem, content=p.read_text(encoding="utf-8"), display="side") for p in paths]
         await _send("Документы: " + ", ".join(e.name for e in elements), elements)
         return "handled"
-    if query == "/status":
-        await _reply(_summary(req) if req else "Параметры поездки ещё не заданы.")
+    if command == "/status":
+        await _send(english_summary(req)) if language == 'en' else await _reply(_summary(req) if req else "Параметры поездки ещё не заданы.")
         return "handled"
-    if query in {"/options", "/continue", "вернись к подбору", "вернуться к подбору", "покажи варианты"}:
+    if command == '/continue':
+        pending = cl.user_session.get('pending')
+        next_question = _next_question(req)
+        if pending or next_question:
+            question,fields = ((cl.user_session.get('last_question'),cl.user_session.get('last_field')) if pending else next_question)
+            cl.user_session.set('last_question',question)
+            cl.user_session.set('last_field',fields)
+            await _reply((_summary(req) + '\n\n' if req else '') + question)
+            return 'handled'
+        if not options:
+            return 'search'
         body = (_english_plan(req, options) if language == "en" else _format_options(options, [], req)) if options else "Подборки пока нет. Сначала подберём поездку."
         await _reply(body)
         return "handled"
     numbers = referenced_cards(text, shown=bool(options))
     cancellation = bool(re.search(r"отмен\w*|возврат\w*|cancell\w*|refund\w*", query))
     information = bool(re.search(r"\?|\b(?:каки\w*|условия|ограничения|можно|как|what|can|when)\b", text, re.I))
-    edits = bool(re.search(r"\b(?:оставь|подбери|измени\w*|убери|добав\w*|только возврат\w*|filter)\b", query))
+    edits = bool(re.search(r"\b(?:оставь|подбери|измени\w*|поменя\w*|увелич\w*|уменьш\w*|сниз\w*|подним\w*|повыс\w*|сократ\w*|убери|добав\w*|только возврат\w*|filter)\b", query))
     if cancellation and information and not edits:
         answer = await _answer_side(text.removeprefix("/rules "), req)
         if language == "en":
@@ -300,18 +401,6 @@ async def _card_turn(text, req, options):
             numbers = [selected[1]]
         if numbers:
             answer += "\n\n" + card_details(options, numbers, _package_comparison, language)
-        if (cl.user_session.get("last_rule_verified")
-                and not cl.user_session.get("pending") and not req.get("amenities", {}).get("free_cancellation_required")
-                and all(o.total <= req.get("budget_rub", 0) for o in options)):
-            cl.user_session.set("cancel_filter", stamp)
-            answer += ("\n\nKeep only hotels with free cancellation? Answer yes or no." if language == "en" else
-                       "\n\nОставить в подборке только отели с бесплатной отменой? Ответьте «да» или «нет»." if options else
-                       "\n\nПодборки пока нет. Начать подбор только отелей с бесплатной отменой?")
-            cl.user_session.set("reply_actions", [
-                cl.Action(name="policy_choice", payload={"stamp":stamp,"reply":reply}, label=label)
-                for reply,label in (("Да","Free hotel cancellation" if language=="en" else "С бесплатной отменой отеля"),
-                                    ("Нет","Leave unchanged" if language=="en" else "Оставить как есть"),
-                                    ("/status","My request" if language=="en" else "Моя заявка"))])
         await _reply(answer)
         return "handled"
     if numbers:
@@ -323,6 +412,7 @@ async def _card_turn(text, req, options):
         await _reply(await _answer_side(text[7:], req))
         return "handled"
     cl.user_session.set("cancel_filter", None)
+    cl.user_session.set("rule_offer", None)
     return None
 
 
@@ -394,6 +484,9 @@ async def _extract(text: str, req: dict, question: str | None, *, compare: bool 
         candidate = deepcopy(req)
         apply_delta(candidate, intent, text=normalized)
         if candidate != req and explicit_change:
+            embedded = re.findall(r'[^.!?]+\?',text)
+            if embedded:
+                cl.user_session.set('turn_rule_question',embedded[-1].strip())
             delta.side_question = None
         else:
             return TripRequestDelta(side_question=text)
@@ -425,9 +518,6 @@ def _next_question(req: dict, *, compact: bool = False) -> tuple[str, tuple[str,
     if req.get("end_date") and req.get("nights") is not None and req["nights"] <= 0:
         return "📅 Дата выезда должна быть позже даты заезда. Назовите правильные даты.", ("start_date", "end_date")
     needs_round_trip = need_flight and "round_trip" not in req
-    if need_flight and req.get("round_trip") is False:
-        return ("✈️ Записал перелёт в одну сторону. В каталоге нет отдельного тарифа в одну сторону. "
-                "Могу подобрать только отель или перелёт туда-обратно. Что выберете?"), ("round_trip", "flight_needed")
     needs_child = req.get("travelers_count", 0) > 1 and "with_child" not in req
     needs_baggage = need_flight and "baggage_required" not in req
     if compact and all(req.get(key) for key in ("nights", "travelers_count", "budget_rub")):
@@ -594,9 +684,13 @@ def _why(option, options: list, budget: int) -> str:
 
 def _package_comparison(option) -> str:
     included = "перелёт, отель и трансфер" if option.includes_transfer else "перелёт и отель"
+    separate = option.flight_total + option.hotel_total
+    premium = (option.total-separate)/separate if separate else None
+    detail = (f" Доплата за пакет — {option.total-separate} ₽, или {100*premium:.1f}%. "
+              f"Порог {100*TOUR_PREMIUM_MAX:g}% {'соблюдён' if premium <= TOUR_PREMIUM_MAX else 'превышен'}." if premium is not None else '')
     return (
         f"В пакет входят {included}. В каталоге указана только общая цена пакета. "
-        f"При раздельной покупке эти перелёт и отель стоят {option.flight_total + option.hotel_total} ₽ за всех."
+        f"При раздельной покупке эти перелёт и отель стоят {separate} ₽ за всех." + detail
     )
 
 
@@ -645,7 +739,7 @@ def _english_plan(req: dict, options: list) -> str:
     city = CITY_EN[req["destination"]]
     guests = req["travelers_count"]
     origin = req.get("origin_city", "").replace("St Petersburg", "Saint Petersburg")
-    route = "hotel only" if req.get("flight_needed") is False else f"from {origin}, round trip"
+    route = "hotel only" if req.get("flight_needed") is False else f"from {origin}, " + ('round trip' if req.get('round_trip') else 'one way')
     rows = [f"**Trip:** {city}, {req['start_date']} to {req['end_date']}, {guests} travellers, "
             f"{route}. Total budget {req['budget_rub']} RUB."]
     for i, option in enumerate(options, 1):
@@ -664,6 +758,7 @@ def _english_plan(req: dict, options: list) -> str:
         else:
             rooms = option.hotel.get("rooms_count", 1)
             rows.append(f"Hotel · {option.hotel['price_per_night_rub']} RUB per room per night × {req['nights']} nights × {rooms} rooms.")
+    rows.append('Catalog estimate. Confirm availability and final prices for the dates with the supplier. Return-flight pricing is not separately confirmed.' if req.get('round_trip') else 'Catalog estimate. Confirm availability and final prices for the dates with the supplier.')
     return "\n\n".join(rows)
 
 
@@ -684,11 +779,11 @@ async def start():
         temperature=0.2,
         timeout=30,
     ))
-    await cl.Message(content=(
+    await _send((
         "Привет! 👋 Я помогу подобрать поездку: перелёт и отель, а если едете на машине — только отель.\n\n"
         "Расскажите своими словами, что хотите 😊 Чего не укажете — переспрошу.\n\n"
         "Например: «Хочу в Сочи из Москвы, вдвоём на недельку, бюджет тысяч 120, с бассейном»."
-    )).send()
+    ))
 
 
 @cl.on_message
@@ -700,12 +795,20 @@ async def on_message(message: cl.Message):
         await _send("Бот не запущен — проверьте GIGACHAT_CREDENTIALS в .env.")
         return
 
+    cl.user_session.set('turn_notice', None)
+    cl.user_session.set('turn_rule_question',None)
+    cl.user_session.set('turn_req_before', deepcopy(req))
+    action_stamp = (message.metadata or {}).get('action_stamp')
+    if action_stamp and (action_stamp != _action_stamp() or message.metadata.get('action_reply') not in (cl.user_session.get('action_replies') or [])):
+        await _reply('Заявка обновилась. Используйте кнопки под последним ответом.')
+        return
+
     prev_question = cl.user_session.get("last_question")
     prev_field = cl.user_session.get("last_field")
     prev_budget = req.get("budget_rub")
     prev_travelers = req.get("travelers_count")
     prev_origin = req.get("origin_city") or req.get("origin_named")
-    text = message.content
+    text = (message.metadata or {}).get('action_reply') or message.content
     language = reply_language(text, cl.user_session.get("reply_language"))
     cl.user_session.set("reply_language", language)
     old_crisis = cl.user_session.get("crisis")
@@ -747,6 +850,43 @@ async def on_message(message: cl.Message):
     _chat_log("message", text=message.content, prev_question=prev_question)
     last_options = cl.user_session.get("last_options") or []
     query = text.casefold()
+    budget_decision = None
+    pending_budget = cl.user_session.get('pending')
+    if pending_budget and pending_budget[0] in {'raise','confirm_budget'}:
+        budget_decision, followup = budget_reply(text)
+        if query in {'/budget yes','/budget no'}:
+            budget_decision,followup = query.endswith('yes'),''
+        if budget_decision is not None and cl.user_session.get('rule_offer') and not query.startswith('/budget ') and not re.search(r'бюджет|подня|подним|повыс|увелич|установ',query):
+            await _reply('Сейчас есть два предложения: бюджет и фильтр. Выберите нужное кнопкой, чтобы я не изменил другое условие.')
+            return
+        if budget_decision is not None:
+            if budget_decision:
+                if pending_budget[0] == 'raise':
+                    req['budget_rub'] = pending_budget[1]
+                    req.pop('budget_per_person_rub',None)
+                else:
+                    req['budget_confirmed'] = True
+            cl.user_session.set('pending',None)
+            cl.user_session.set('last_question',None)
+            cl.user_session.set('last_field',None)
+            cl.user_session.set('rule_offer',None)
+            cl.user_session.set('cancel_filter',None)
+            prev_question,prev_field = None,None
+            cl.user_session.set('turn_notice',f"Бюджет {'установил' if budget_decision else 'оставил'} {req.get('budget_rub')} ₽.")
+            text = followup
+            query = text.casefold()
+            if not budget_decision and not text:
+                affordable = [o for o in last_options if o.total <= req.get('budget_rub',0)]
+                cl.user_session.set('last_options',affordable)
+                body = (_format_options(affordable,[],req) if affordable else
+                        'В этом лимите подходящего варианта нет. Можем сократить срок, изменить направление или требования. Что хотите изменить?')
+                await _reply(body)
+                return
+    mixed = re.split(r'(?<=[.!])\s+',text)
+    if len(mixed)>1 and mixed[-1].endswith('?') and re.search(r'\b(?:увелич|уменьш|сниз|подним|повыс|сократ|поменя|измени|добав|убери)\w*',mixed[0],re.I):
+        cl.user_session.set('turn_rule_question',mixed[-1])
+        text = ' '.join(mixed[:-1])
+        query = text.casefold()
     hotel_explanation = cl.user_session.get("hotel_change_explanation")
     if hotel_explanation and (
         re.fullmatch(r"\s*(?:(?:а\s+)?почему|в ч[её]м причина|что мешает|(?:and\s+)?why)[?.!\s]*", query)
@@ -768,11 +908,30 @@ async def on_message(message: cl.Message):
                      "попросите родителя или опекуна уточнить у авиакомпании правила сопровождения и документы. "
                      "До проверки я не могу подтвердить, что взрослый не нужен.")
         return
-    card_action = await _card_turn(text, req, last_options)
+    card_action = await _card_turn(text, req, last_options) if text else None
     if card_action == "handled":
         return
-    accepted_cancellation = card_action == "apply"
+    accepted_cancellation = isinstance(card_action, dict)
+    tour_question = bool(req.get('destination') and re.search(r'\b(?:тур|туры|пакет)\b',query)
+                         and re.search(r'предлага|покажи|како|есть|сравни',query)
+                         and not re.search(r'правил|услов|отмен|порог|процент|возврат',query))
     pending = cl.user_session.get("pending")
+    decision,_ = budget_reply(text)
+    if not pending and req.get('budget_rub') and (not prev_field or 'budget_rub' in prev_field):
+        if decision is False:
+            cl.user_session.set('last_question',None)
+            cl.user_session.set('last_field',None)
+            await _reply(f"Бюджет оставил {req['budget_rub']} ₽. Параметры заявки не менял.")
+            return
+        if decision is True and query.strip(' .!?') not in {'да','давай','yes'}:
+            question = f"На какую сумму установить бюджет? Сейчас {req['budget_rub']} ₽."
+            cl.user_session.set('last_question',question)
+            cl.user_session.set('last_field',('budget_rub','budget_currency'))
+            await _reply(question)
+            return
+    if cl.user_session.get('rule_topic') and re.match(r'\s*(?:(?:а|и)\s+)?(?:если\b|без него|what if|and if)',query) and not re.search(r'бюджет|лимит|измен|помен|увелич|уменьш|подним|повыс|сократ',query):
+        await _reply(await _answer_side(text,req))
+        return
     if not accepted_cancellation and not prev_question and not pending and last_options and re.fullmatch(r"\s*(?:да|yes)[.!?\s]*", query):
         await _reply("Уточните, что именно подтвердить или изменить. Сейчас показаны варианты в пределах бюджета.")
         return
@@ -862,6 +1021,11 @@ async def on_message(message: cl.Message):
     if policy:
         await _reply(policy)
         return
+    if re.search(r'\b(?:почему|зачем)\b.*\b(?:тур|пакет)\b',query) and last_options:
+        package = next((o for o in last_options if o.tour_id),None)
+        await _reply((f"В подборке есть пакет за {package.total} ₽. " + _package_comparison(package)) if package else
+                     'В текущей подборке пакета нет. ' + (cl.user_session.get('last_change') or 'На текущие даты и состав его цена не подтверждена; показан раздельный вариант.'))
+        return
     if re.search(r"\bкак (?:оформ\w*|брони\w*)\b", query) and re.search(r"\bрасскажи|не делай\b", query):
         await _reply("Сначала выберите вариант. Затем у поставщика проверьте наличие, окончательную цену, документы "
                      "и условия отмены. Оплату и бронирование оформляет поставщик.")
@@ -880,7 +1044,7 @@ async def on_message(message: cl.Message):
     delegation = bool(re.search(r"куда скажешь|(?:выбирай|решай) (?:вс[её] )?сам|выбери одно направление|"
                                 r"назначение оставляю на твой выбор|выбирай только из того|скажи,? куда ехать", query)) and not re.search(r"пока не надо|не выбирай", query)
     card_answer = None
-    if not compare_cities and not TRIP_RESET.search(query) and not hotel_change_intent(text):
+    if not compare_cities and not TRIP_RESET.search(query) and not hotel_change_intent(text) and not re.search(r'\b(?:правил\w*|документ\w*|регламент\w*|когда выбирать)\b',query):
         card_answer = catalog_answer(text, last_options, req)
         if card_answer is None and language == "en":
             card_answer = catalog_answer(normalized_english(text), last_options, req)
@@ -915,11 +1079,16 @@ async def on_message(message: cl.Message):
         draft = deepcopy(cached[0])
     recall = bool(req and TRIP_RECALL.search(query))
     trip_inputs = cl.user_session.get("trip_inputs") or []
-    async with cl.Step(name="Понимаю запрос") as step:
+    async with _step(name="Понимаю запрос") as step:
         try:
             if accepted_cancellation:
-                delta = TripRequestDelta(free_cancellation=True)
+                delta = TripRequestDelta(**card_action)
                 apply_delta(draft, delta)
+            elif budget_decision is not None and not text or card_action == 'search':
+                delta = TripRequestDelta(confirm=bool(budget_decision))
+            elif tour_question:
+                delta = TripRequestDelta(tour_requested=True)
+                apply_delta(draft,delta)
             elif confirmed_origin:
                 delta = TripRequestDelta(origin_city=confirmed_origin)
                 apply_delta(draft, delta)
@@ -1013,6 +1182,8 @@ async def on_message(message: cl.Message):
         await _reply(question)
         return
     request_changed = draft != req
+    if request_changed:
+        cl.user_session.set("rule_topic",None)
     fresh_request = not req.get("destination") or delta.reset
     req = draft
     cl.user_session.set("req", req)
@@ -1023,6 +1194,8 @@ async def on_message(message: cl.Message):
     cl.user_session.set("trip_inputs", trip_inputs)
     origin = req.get("origin_city") or req.get("origin_named")
     origin_note = ""
+    if delta.round_trip is False and req.get('flight_needed') is not False:
+        origin_note = 'Записал перелёт в одну сторону. Покажу ориентировочный расчёт по каталогу.\n\n'
     if prev_origin and origin and prev_origin != origin and req.get("flight_needed") is not False and not delta.reset:
         source = f"из {ORIGINS_GEN[origin]}" if origin in ORIGINS_GEN else f"из города «{origin}»"
         origin_note = f"Изменил город вылета. Теперь вылет {source}.\n\n"
@@ -1196,12 +1369,8 @@ async def on_message(message: cl.Message):
         return
 
     need_flight = req.get("flight_needed") is not False
-    if need_flight and req.get("round_trip") is False:
-        await _reply("✈️ В каталоге нет отдельного тарифа в одну сторону и цены обратного рейса, "
-                     "поэтому сравнить стоимость не могу. Могу подобрать только отель на те же даты.")
-        return
     hotel_change_note = ""
-    async with cl.Step(name="Подбираю варианты") as step:
+    async with _step(name="Подбираю варианты") as step:
         try:
             search = _priced_search(req, need_flight)
             if need_flight and not search["flights"]:
@@ -1294,11 +1463,11 @@ async def on_message(message: cl.Message):
         note += "🧳 С ребёнком багаж обязателен по правилам: учёл его в подборе, несмотря на «не нужен».\n\n"
 
     if not options:
+        cl.user_session.set('last_options',[])
         cheapest = min_feasible_total(search, merged, flight_needed=need_flight)
         if cheapest is not None:
             trial = {**search, "request": {**search["request"], "budget_rub": cheapest}}
             candidates = build_options(trial, merged) if need_flight else build_hotel_options(trial, merged)
-            cl.user_session.set("last_options", candidates[:1])
             question = (note + f"💡 В бюджете {req['budget_rub']} ₽ варианта нет. "
                         f"Минимально возможная цена под ваши условия — {cheapest} ₽ "
                         f"({round(cheapest / req['travelers_count'])} ₽ на человека).")
@@ -1358,6 +1527,10 @@ async def on_message(message: cl.Message):
         return
 
     cl.user_session.set("last_options", options)
+    note += ('Расчёт по каталогу ориентировочный. Наличие и окончательную цену на даты нужно подтвердить у поставщика. '
+             + ('Отдельная цена обратного перелёта в базе отсутствует. ' if need_flight and req.get('round_trip') else '') + '\n\n')
+    if tour_question and not any(option.tour_id for option in options):
+        note += f"На {req['nights']} ночей под текущие условия нет подтверждённого пакета в каталоге. Даты и длительность сохранил; ниже раздельный вариант.\n\n"
     if re.search(r"\b(?:именно пакет|пакет с трансфером).*\b(?:ноч|цен)", query) and not any(option.tour_id for option in options):
         note += "Для запрошенного срока и состава в каталоге нет подтверждённой цены пакета.\n\n"
     only_hotel_reason = ""
@@ -1394,15 +1567,14 @@ async def finish_session():
         await _web_rules.close()
 
 
-@cl.action_callback("policy_choice")
+@cl.action_callback("dialog_action")
 async def policy_choice(action: cl.Action):
-    req = cl.user_session.get("req") or {}
-    options = cl.user_session.get("last_options") or []
     stamp = action.payload.get("stamp")
-    if stamp != cl.user_session.get("cancel_filter") or stamp != fingerprint(req, options):
+    reply = action.payload.get('reply')
+    if not isinstance(reply,str):
         await _reply("Это предложение уже неактуально. Условия заявки не менял.")
         return
-    message = cl.Message(content=action.payload["reply"], type="user_message")
+    message = cl.Message(content=action.label, type="user_message", metadata={'action_stamp':stamp,'action_reply':reply})
     await message.send()
     from chainlit.config import config
     await config.code.on_message(message)

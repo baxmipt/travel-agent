@@ -8,6 +8,11 @@ MONTH = "|".join(MONTHS_EN)
 
 
 def reply_language(text: str, current: str | None) -> str:
+    if text.lstrip().startswith('/'):
+        _,_,argument = text.partition(' ')
+        if not re.search(r'[A-Za-zА-Яа-яЁё]',argument):
+            return current or 'ru'
+        text = argument
     if re.search(r"\b(?:in english|on english|на английском|по-английски)\b", text, re.I):
         return "en"
     if re.search(r"\b(?:по-русски|на русском|in russian)\b", text, re.I):
